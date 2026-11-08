@@ -1,0 +1,31 @@
+# requirements.txt
+# Python 3.11+ required.
+# Versions are lower bounds (>=). We will pin exact versions after the first full install works.
+
+# --- Core / config ---
+pydantic>=2.5
+python-dotenv>=1.0
+pyyaml>=6.0
+tenacity>=8.2
+tqdm>=4.66
+
+# --- Collection (M2, M3) ---
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+
+# --- Documents / OCR (M4) ---
+pymupdf>=1.23
+pdfplumber>=0.10
+pytesseract>=0.3.10
+
+# --- Retrieval / LLM / UI (weeks 2-4, added early so installs happen once) ---
+rank-bm25>=0.2.2
+rapidfuzz>=3.5
+google-generativeai>=0.5
+
+# --- Dev tools ---
+pytest>=8.0
+black>=24.0
+ruff>=0.3
+pre-commit>=3.6

@@ -1,0 +1,41 @@
+# .gitignore
+
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# --- Tool caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Data: keep folders, ignore contents for now ---
+data/raw/*
+!data/raw/.gitkeep
+data/text/*
+!data/text/.gitkeep
+data/db/*
+!data/db/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
