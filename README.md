@@ -1,52 +1,58 @@
 # Pharmeazor
 
-Evidence-based drug-safety assistant for pharmacists and health students.
-Project 2 of the RCR module (M1-IA, Université Constantine 2).
+Drug-safety assistant for pharmacists and health students (M1-IA, Université Constantine 2, module RCR).
 
-## What it does
-Pharmeazor reads drug documents (leaflets, RCPs, interaction tables) from
-several sources, cross-checks them, detects when sources disagree, and answers
-pharmacist questions in French with exact citations.
+The system collects drug documents from several sources, extracts their sections, normalizes drug names, detects contradictions between sources, and answers questions in French with exact citations. Every number in an answer is checked word for word against the cited passage.
 
-- **Collects** documents from multiple sources and keeps their provenance
-  (source, URL, collection date, language, authority level)
-- **Extracts** sections: indications, contraindications, posology, interactions
-- **Normalizes** drug names: brand name, DCI, ATC code, spelling variants
-- **Reconciles** sources: on conflict, the most reliable source wins and the
-  system says why
-- **Answers with evidence**: every claim is cited, every number is checked
-  word for word against the cited passage, and the system refuses
-  out-of-scope questions
-
-## Core rules
-1. The system never prescribes or diagnoses.
-2. Information without a source is never displayed. "No interaction found"
-   never means "safe".
-3. Test data is fictional. No real patient data.
-
-## Scope
-30 to 50 common drugs in three classes: analgesics and anti-inflammatories,
-common antibiotics, and antihypertensives.
-
-## Tech
-Python, SQLite, PyMuPDF, Tesseract, BM25 and multilingual embeddings,
-Google Gemini (common free model), Streamlit or Gradio.
-
-## Project status
-Week 1 of 4 (internal target). See `PROJECT_CONTEXT.md` for the full plan.
-
-## Setup
-    git clone https://github.com/OWNER/pharmeazor.git
-    cd pharmeazor
-    python -m venv .venv
-    source .venv/bin/activate        # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
-    cp .env.example .env             # add your own Gemini key; never commit it
+**Pharmeazor never prescribes or diagnoses.** Information without a source is never displayed. Test prescriptions are fictional only.
 
 ## Team
-M1 to M5, Université Constantine 2, Faculté NTIC.
 
-## Contributing
-Branch from `develop`, one task per branch, open a pull request with one
-review. Commit format: `type(area): message`. Log AI assistance in
-`AI_USAGE.md`.
+| Member | Role |
+|---|---|
+| M1 | Team lead, integrator (repo, schema, storage, orchestrator) |
+| M2 | Sources and compliance |
+| M3 | Web collectors |
+| M4 | Documents and OCR |
+| M5 | Data quality, LLM and evaluation |
+
+## Setup
+
+Requires Python 3.11+.
+
+```powershell
+git clone https://github.com/sbdev25/pharmeazor.git
+cd pharmeazor
+git checkout develop
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Then edit `.env` and fill in your own values. **Never commit `.env` and never share your API key.**
+
+## Repository structure
+configs/ sources, drug list, drug dictionary
+data/ raw documents, converted text, SQLite db (git-ignored contents)
+src/pharmeazor/ collect, convert, store, extract, normalize, retrieve, answer, verify, llm, app
+eval/ test questions, annotated disagreements, results
+docs/ source audit, coverage, contract, report chapters
+tests/ pytest tests
+
+
+## Workflow
+
+- Branches: `main` (demo-ready, tagged weekly), `develop` (integration), `feat/<area>-<topic>`, `fix/<topic>`, `docs/<topic>`.
+- One task = one issue = one branch = one PR into `develop`. One approving review is required.
+- Commit style: `type(area): message` (for example `feat(collect): add MEDAlgerie scraper`).
+- Declare every use of an AI tool in `AI_USAGE.md`.
+
+## Rules
+
+1. Read each source's terms of use and robots.txt **before** any automated collection. If a source forbids it, use it manually or drop it. Never bypass.
+2. No secrets in the repo.
+3. Only public texts, never personal or confidential data.
+4. Preserve the original wording of source texts.
+
+See `PROJECT_CONTEXT.md` for the full project context.
