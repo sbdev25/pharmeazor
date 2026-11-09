@@ -8,3 +8,5 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-08 | M1 | Claude | Drafted email to teacher | Edited recipients and placeholders, sent myself |
 | 2026-11-08 | M1 | Claude | Repo skeleton, .gitignore, requirements.txt, .env.example, README | Adapted commands to PowerShell, checked ignore rules with git check-ignore |
 | 2026-11-09 | M1 | Claude | Drafted DocumentRecord schema, collector contract and tests | Fixed line length and black formatting, ran 10 tests, can explain every field |
+| 2026-11-09 | M1 | Claude | Drafted SQLite documents table (store/db.py) and tests | Ran 10 tests plus ruff and black, can explain the UNIQUE content hash and duplicate skipping |
+| 2026-11-09 | M1 | Claude | Helped review M4's PDF converter PR (#30) | Ran the 12 tests, added pillow to requirements.txt, confirmed the mixed -> pdf-scan rule |
