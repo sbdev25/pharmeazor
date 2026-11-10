@@ -10,7 +10,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 |---|---|---|---|---|---|---|---|---|
 | 1 | Ministry nomenclature | 2 | www.miph.gov.dz, miph.gov.dz | Empty Disallow, both hosts (2026-11-09) | No terms page found | MANUAL | manual | ministry_robots_2026-11-09.txt, ministry_nowww_robots_2026-11-09.txt, ministry_terms_2026-11-09.png |
 | 2 | Pharm'Net | 4 | pharmnet-dz.com | `Allow: /`; only admin/account paths disallowed (2026-11-09) | No terms page found; private publisher; interactions stated to be demo data | MANUAL | manual | pharmnet_robots_2026-11-09.txt, pharmnet_footer_2026-11-09.txt, pharmnet_footer_2026-11-09.png |
-| 3 | MEDAlgérie | 4 | TODO | TODO | TODO | TODO | TODO | TODO |
+| 3 | MEDAlgérie | 4 | medal-dz.com, www.medal-dz.com | HTTP 404 on both hosts, no robots.txt (2026-11-09) | Terms page has no conditions; copyright notice (footer 2018) | MANUAL | manual | medalgerie_robots_2026-11-09.txt, medalgerie_www_robots_2026-11-09.txt, medalgerie_terms_2026-11-09.png, medalgerie_footer_2026-11-09.txt |
 | 4 | dzair-pharma | 4 | TODO | TODO | TODO | TODO | TODO | TODO |
 | 5 | ANPP RCP/leaflets | 1 | TODO | TODO | TODO | TODO | TODO | TODO |
 | 6 | ANSM Thésaurus | 3 | TODO | TODO | TODO | TODO | TODO | TODO |
@@ -43,8 +43,34 @@ Copy this block once per source.
 - license_notes: Private publisher (SARL E-SAHTI); no terms page found 2026-11-09, reuse unverified; site says interactions are demo data; manual sample only.
 - Open question for the teacher (via M1): May we use a small manual sample for identification/equivalents, or drop it? May we automate sites that state no terms?
 
+### 3. MEDAlgérie
+- Teacher's claim: written/verified by a health professionals committee; no API/download; registration offered. **Not confirmed on 2026-11-09:** login is not required to view product pages, and no API or download was seen.
+- Date checked: 2026-11-09
+- Domain: medal-dz.com (footer links to www.medal-dz.com, checked separately). Pages tested: `/search.php?marque=doliprane&filter=Nom+commercial` and `/medicament.php?id=4277`
+- robots.txt URL: https://medal-dz.com/robots.txt
+- robots.txt result: HTTP 404, the site has no robots.txt (no rules, which is not permission)
+- Checker output: both tested paths reported "allowed" only because no rules exist; no crawl-delay
+- Checker on www host (https://www.medal-dz.com/robots.txt): HTTP 404, no robots.txt. Both tested paths reported "allowed" only because no rules exist; no crawl-delay. Same result as the non-www host.
+- Terms page: "Conditions Générales d'Utilisation". It contains only a title and one sentence ("Medalgérie, la référence du médicament validé par les autorités de santé de référence."). No conditions on automation, reuse, registration or limits.
+- Footer (exact): "2018 All Rights Reserved © MED Algérie". Last visible year: 2018. Copyright is claimed.
+- Login: not required to view products. No message appeared after opening several pages.
+- Site's own claim (unverified): content is validated by reference health authorities. Authority level stays 4.
+- Decision: MANUAL. Reason: robots.txt returned 404 on both hosts (no rules, not permission). The terms page states no conditions, and the footer claims copyright, so reuse is unverified. Level 4, last visible year 2018. Small sample by hand only; no automation.
+- `license_notes`: Copyright claimed by MED Algérie (footer 2018); terms page states no conditions; no robots.txt (404); reuse unverified; manual sample only.
+- Open question for the teacher (via M1): medal-dz.com has no robots.txt, an empty terms page and a copyright notice. May we use a small manual sample, or should we drop it?
 ## Evidence index
 
 | File | What it is | Date |
 |---|---|---|
-| TODO | TODO | TODO |
+| ministry_robots_2026-11-09.txt | robots.txt of www.miph.gov.dz (HTTP 200, empty Disallow) | 2026-11-09 |
+| ministry_nowww_robots_2026-11-09.txt | robots.txt of miph.gov.dz (HTTP 200, empty Disallow) | 2026-11-09 |
+| ministry_terms_2026-11-09.png | Footer screenshot showing no terms page | 2026-11-09 |
+| pharmnet_robots_2026-11-09.txt | robots.txt of pharmnet-dz.com (HTTP 200) | 2026-11-09 |
+| pharmnet_footer_2026-11-09.txt | Footer text (publisher, demo-interactions statement) | 2026-11-09 |
+| pharmnet_footer_2026-11-09.png | Footer screenshot | 2026-11-09 |
+| medalgerie_robots_2026-11-09.txt | robots.txt of medal-dz.com (HTTP 404) | 2026-11-09 |
+| medalgerie_www_robots_2026-11-09.txt | robots.txt of www.medal-dz.com (HTTP 404) | 2026-11-09 |
+| medalgerie_terms_2026-11-09.txt | Text of the CGU page | 2026-11-09 |
+| medalgerie_terms_2026-11-09.png | Screenshot of the CGU page | 2026-11-09 |
+| medalgerie_footer_2026-11-09.txt | Footer text | 2026-11-09 |
+| medalgerie_footer_2026-11-09.png | Footer screenshot | 2026-11-09 |
