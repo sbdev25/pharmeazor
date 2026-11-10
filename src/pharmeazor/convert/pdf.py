@@ -142,7 +142,7 @@ def _classify(text: str) -> PageKind:
     return "text" if _count_non_whitespace(text) >= MIN_TEXT_CHARS else "scan"
 
 
-def _read_pages(path: str | Path) -> tuple[Path, list[str]]:
+def read_pages(path: str | Path) -> tuple[Path, list[str]]:
     """Return the path and the raw text layer of every page, unchanged."""
     pdf_path, doc = _open_document(path)
     try:
@@ -155,7 +155,7 @@ def _read_pages(path: str | Path) -> tuple[Path, list[str]]:
 
 def detect_page_kinds(path: str | Path) -> list[PageKind]:
     """Return "text" or "scan" for each page (index 0 is page 1)."""
-    _, texts = _read_pages(path)
+    _, texts = read_pages(path)
     return [_classify(text) for text in texts]
 
 
@@ -195,7 +195,7 @@ def convert_pdf(path: str | Path) -> str:
         ScannedPdfError: at least one page has no text layer. The caller
         should call ocr_pdf instead (see detect_pdf_kind).
     """
-    pdf_path, texts = _read_pages(path)
+    pdf_path, texts = read_pages(path)
     scan_pages = [number for number, text in enumerate(texts, start=1) if _classify(text) == "scan"]
     if scan_pages:
         logger.warning("%s: scan pages %s", pdf_path, scan_pages)
