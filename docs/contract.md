@@ -106,3 +106,21 @@ text of page 2
 ```
 
 Page numbers are 1-based. The page text is exactly what PyMuPDF returns. The only addition is one final newline when a page does not end with one, so that every marker starts on its own line. `split_pages(text)` parses this format back into pages. Its docstring says it also accepts
+
+### 5.1 OCR API
+
+Implemented in `src/pharmeazor/convert/ocr.py` (by M4).
+
+```python
+ocr_pdf(path: str | Path, langs: Sequence[str] = ("fra", "ara"), *, pages: Iterable[int] | None = None) -> str
+ocr_pdf_with_report(path, langs=("fra", "ara"), *, pages=None) -> tuple[str, list[PageReport]]
+```
+
+- `langs` is a sequence of Tesseract language codes, for example `["fra", "ara"]`. English is not in the default, so pass `["eng"]` (or `["fra", "eng"]`) for English leaflets.
+- The output uses the same `[[PAGE n]]` markers as `convert_pdf` (1-based, readable with `split_pages`).
+- By default only pages classed as `"scan"` are OCR'd. Pages with an embedded text layer keep that text, so a `"mixed"` PDF is handled in one call.
+- `ocr_pdf_with_report` also returns one `PageReport` per page (per-page confidence). `ocr_pdf` is a thin wrapper that drops it.
+- Tesseract is found at call time through `TESSERACT_CMD` (environment or `.env`), then `PATH`.
+- Errors: `TesseractNotFoundError`, `MissingLanguageError` and `OcrFailedError`, all subclasses of `OcrError`, which is a subclass of `PdfError`. Callers catch `PdfError`.
+- There is no cleaning and no digit repair here. That belongs to `clean.py`. OCR can misread digits, so scanned documents are stored as `pdf-scan` and their numbers need extra care in the number check.
+- Known gap: Arabic OCR is untested (the test needs a font file).
