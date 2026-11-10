@@ -11,3 +11,10 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-09 | M1 | Claude | Drafted SQLite documents table (store/db.py) and tests | Ran 10 tests plus ruff and black, can explain the UNIQUE content hash and duplicate skipping |
 | 2026-11-09 | M1 | Claude | Helped review M4's PDF converter PR (#30) | Ran the 12 tests, added pillow to requirements.txt, confirmed the mixed -> pdf-scan rule |
 | 2026-11-09 | M1 | Claude | Draft docs/contract.md (collector contract, schema, storage, PDF routing) | Cross-checked sections 2, 3 and 5 against models.py, db.py and pdf.py output; fixed non-empty field rules, ScannedPdfError attributes, doc_id rule |
+| 2026-11-09 | M2 | Claude | Planning M2 tasks, robots.txt explanation, setup script | Read project file, ran setup, verified folders created |
+| 2026-11-09 | M2 | Claude | Draft audit template and decision rules | Reviewed fields, will fill from real site visits |
+| 2026-11-09 | M2 | Claude | Interpret ministry robots.txt evidence and word the decision | Ran checker on both hosts, checked footer, filled audit row |
+| 2026-11-09 | M2 | Claude | Interpret Pharm'Net footer and robots evidence | Saved footer as evidence, flagged demo interactions, filled audit row |
+| 2026-11-09 | M2 | Claude | Finalize MEDAlgérie audit entry and evidence index | Ran checker on both hosts, verified evidence files exist, updated audit |
+| 2026-11-09 | M2 | Claude | Interpret dzair-pharma robots.txt and privacy policy | Ran checker on both hosts, saved evidence, filled audit row |
+| 2026-11-09 | M2 | Claude | Built scripts/check_robots.py (robots.txt checker) and offline tests | Ran 4 tests, ran it on the audited domains, read the code and can explain how 404 and 401/403 are handled |
