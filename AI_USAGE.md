@@ -11,3 +11,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-09 | M1 | Claude | Drafted SQLite documents table (store/db.py) and tests | Ran 10 tests plus ruff and black, can explain the UNIQUE content hash and duplicate skipping |
 | 2026-11-09 | M1 | Claude | Helped review M4's PDF converter PR (#30) | Ran the 12 tests, added pillow to requirements.txt, confirmed the mixed -> pdf-scan rule |
 | 2026-11-09 | M1 | Claude | Draft docs/contract.md (collector contract, schema, storage, PDF routing) | Cross-checked sections 2, 3 and 5 against models.py, db.py and pdf.py output; fixed non-empty field rules, ScannedPdfError attributes, doc_id rule |
+| 2026-11-10 | M5 | Claude | Drafted 40-name provisional drug list and CSV validation tests | Defined the columns, atc_code/form/dosage are empty (to be filled later), ran the tests |
