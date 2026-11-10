@@ -18,3 +18,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-09 | M2 | Claude | Finalize MEDAlgérie audit entry and evidence index | Ran checker on both hosts, verified evidence files exist, updated audit |
 | 2026-11-09 | M2 | Claude | Interpret dzair-pharma robots.txt and privacy policy | Ran checker on both hosts, saved evidence, filled audit row |
 | 2026-11-09 | M2 | Claude | Built scripts/check_robots.py (robots.txt checker) and offline tests | Ran 4 tests, ran it on the audited domains, read the code and can explain how 404 and 401/403 are handled |
+| 2026-11-10 | M2 | Claude | Interpret ANPP robots.txt evidence, manual sample and draft audit block 5 | Ran checker on 3 hosts, searched and opened 3 documents by hand, saved screenshots, recorded sample, can explain the provisional MANUAL decision |

@@ -12,7 +12,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 | 2 | Pharm'Net | 4 | pharmnet-dz.com | `Allow: /`; only admin/account paths disallowed (2026-11-09) | No terms page found; private publisher; interactions stated to be demo data | MANUAL | manual | pharmnet_robots_2026-11-09.txt, pharmnet_footer_2026-11-09.txt, pharmnet_footer_2026-11-09.png, pharmnet_terms_2026-11-09.txt, pharmnet_terms_2026-11-09.png |
 | 3 | MEDAlgérie | 4 | medal-dz.com, www.medal-dz.com | HTTP 404 on both hosts, no robots.txt (2026-11-09) | Terms page has no conditions; copyright notice (footer 2018) | MANUAL | manual | medalgerie_robots_2026-11-09.txt, medalgerie_www_robots_2026-11-09.txt, medalgerie_terms_2026-11-09.txt, medalgerie_footer_2026-11-09.txt |
 | 4 | dzair-pharma | 4 | www.dzair-pharma.net, dzair-pharma.net | HTTP 200 on both hosts: `*` disallows /admin, /api/, /diff; named AI crawlers disallowed entirely (2026-11-09) | No terms page verified; privacy policy silent on reuse | MANUAL | manual | dzairpharma_robots_2026-11-09.txt, dzairpharma_nowww_robots_2026-11-09.txt, dzairpharma_privacy_2026-11-09.txt, dzairpharma_footer_2026-11-09.txt |
-| 5 | ANPP RCP/leaflets | 1 | TODO | TODO | TODO | TODO | TODO | TODO |
+| 5 | ANPP RCP/leaflets | 1 | anpp.dz, www.anpp.dz, rcp.anpp.dz | HTTP 200 on all three hosts: rcp.anpp.dz empty `Disallow:`; anpp.dz and www.anpp.dz `Disallow: /wp-admin/` only (2026-11-10) | No terms or legal link found in footers; main footer claims copyright | MANUAL (provisional) | manual | anpp_robots_2026-11-10.txt, anpp_www_robots_2026-11-10.txt, anpp_rcp_robots_2026-11-10.txt, anpp_rcp_footer_2026-11-10.png, anpp_sample_2026-11-10.txt |
 | 6 | ANSM Thésaurus | 3 | TODO | TODO | TODO | TODO | TODO | TODO |
 | 7 | DailyMed / EMA | 3 | TODO | TODO | TODO | TODO | TODO | TODO |
 
@@ -73,6 +73,23 @@ Everything below is "verified" only if a date and an evidence file are given.
 - `license_notes`: Publisher DwaDZ; robots.txt blocks named AI crawlers; no terms found, privacy policy silent on reuse; reuse unverified; manual sample only, no /api/.
 - Open question for the teacher (via M1): dzair-pharma.net blocks AI crawlers in robots.txt and states no reuse terms. Should we drop it, or contact the publisher (admin@nomenclature-pharma.org) to ask permission?
 
+### 5. ANPP RCP/leaflets
+- Teacher's claim: official validated RCPs and leaflets via the agency's RCP search; coverage and access to be checked by us; priority source when available. **Partly confirmed on 2026-11-10:** a search platform exists at rcp.anpp.dz, no login prompt was seen, and searches returned results (see below). Coverage not verified. Official status of the site is per the teacher's table; we did not verify it independently.
+- Date checked: 2026-11-10
+- Domains: anpp.dz and www.anpp.dz (main site), rcp.anpp.dz (RCP platform, separate subdomain). Reached from https://anpp.dz/fr/ via Services en ligne -> RCP -> Rechercher.
+- Pages tested by the checker: `/fr/` on anpp.dz and www.anpp.dz; `/` and one PDF path on rcp.anpp.dz (see the PDF in the manual sample).
+- robots.txt exact lines:
+  - rcp.anpp.dz (HTTP 200): `User-agent: *`, `Disallow:` (empty)
+  - anpp.dz and www.anpp.dz (HTTP 200, same text): `User-agent: *`, `Disallow: /wp-admin/`, `Allow: /wp-admin/admin-ajax.php`, `Sitemap: https://anpp.dz/wp-sitemap.xml`
+- Checker output: all tested paths "allowed by robots.txt" on all three hosts; no crawl-delay stated. This is not permission: see terms.
+- Terms: no terms or legal link found in the footer of anpp.dz or of rcp.anpp.dz (observed 2026-11-10; anpp_rcp_footer_2026-11-10.png for rcp.anpp.dz). The anpp.dz footer shows "Droits d'auteur © 2026 ANPP. Tous droits réservés." Reuse conditions unverified.
+- Login: no login prompt seen on the search page.
+- Search behaviour (observed by hand): the page URL stays `https://rcp.anpp.dz/?utm_source=` after a search. "DOLIPRANE": 7 results, each with a "Voir le RCP" button. "paracetamol": nothing. "PARACÉTAMOL" (with accent): results shown (count not recorded). Misspelling "paricitamol": nothing. Search seems to need near-exact spelling, accents included (relevant for Week 2 name normalization).
+- Manual sample (3 documents opened by hand, not bulk; anpp_sample_2026-11-10.txt): DOLIPRANE (propharmal-spa, 7 pages), ASPIRINE (biopharm-spa, 17 pages), MAXILASE (propharmal-spa, 5 pages); all three with selectable text. This does not describe other documents; text vs scanned must be tested on the 10-drug sample (Task 5).
+- Decision: MANUAL (provisional). Reason: robots.txt blocks nothing relevant, but no terms were found and the site claims all rights reserved, so reuse is unverified. Level 1 is our highest-priority source, so a decision from the teacher is needed before any automated collection. Update to AUTOMATED only with the teacher's answer on file.
+- `license_notes`: ANPP (anpp.dz, rcp.anpp.dz); robots.txt allows all paths on rcp.anpp.dz; no terms or legal link found 2026-11-10; main site footer claims all rights reserved; reuse conditions unverified; manual sample only, no bulk download.
+- Open question for the teacher (via M1): rcp.anpp.dz has no robots.txt restrictions and no stated terms, and anpp.dz claims all rights reserved. May we automate a limited, polite collection (about 10 drugs, 1-3 s delay, cached) for the project, or should we collect by hand only? Is ANPP the official validating source you meant?
+
 ## Evidence index
 
 | File | What it is | Date |
@@ -97,3 +114,10 @@ Everything below is "verified" only if a date and an evidence file are given.
 | dzairpharma_privacy_2026-11-09.png | Screenshot of privacy policy | 2026-11-09 |
 | dzairpharma_footer_2026-11-09.txt | Footer text | 2026-11-09 |
 | dzairpharma_footer_2026-11-09.png | Footer screenshot | 2026-11-09 |
+| anpp_robots_2026-11-10.txt | robots.txt of anpp.dz (HTTP 200, Disallow /wp-admin/ only) | 2026-11-10 |
+| anpp_www_robots_2026-11-10.txt | robots.txt of www.anpp.dz (HTTP 200, same text) | 2026-11-10 |
+| anpp_rcp_robots_2026-11-10.txt | robots.txt of rcp.anpp.dz (HTTP 200, empty Disallow) | 2026-11-10 |
+| anpp_searchpage_2026-11-10.png | Screenshot of the rcp.anpp.dz search page | 2026-11-10 |
+| anpp_result_2026-11-10.png | Screenshot of a results list with "Voir le RCP" buttons | 2026-11-10 |
+| anpp_rcp_footer_2026-11-10.png | Screenshot of the rcp.anpp.dz footer | 2026-11-10 |
+| anpp_sample_2026-11-10.txt | Hand-recorded data of 3 documents opened manually | 2026-11-10 |
