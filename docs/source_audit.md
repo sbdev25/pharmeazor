@@ -10,7 +10,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 |---|---|---|---|---|---|---|---|---|
 | 1 | Ministry nomenclature | 2 | www.miph.gov.dz, miph.gov.dz | Empty Disallow, both hosts (2026-11-09) | No terms page found | MANUAL | manual | ministry_robots_2026-11-09.txt, ministry_nowww_robots_2026-11-09.txt, ministry_terms_2026-11-09.png, ministry_terms_2026-11-09.txt |
 | 2 | Pharm'Net | 4 | pharmnet-dz.com | `Allow: /`; only admin/account paths disallowed (2026-11-09) | No terms page found; private publisher; interactions stated to be demo data | MANUAL | manual | pharmnet_robots_2026-11-09.txt, pharmnet_footer_2026-11-09.txt, pharmnet_footer_2026-11-09.png, pharmnet_terms_2026-11-09.txt, pharmnet_terms_2026-11-09.png |
-| 3 | MEDAlgérie | 4 | medal-dz.com, www.medal-dz.com | HTTP 404 on both hosts, no robots.txt (2026-11-09) | Terms page has no conditions; copyright notice (footer 2018) | MANUAL | manual | medalgerie_robots_2026-11-09.txt, medalgerie_www_robots_2026-11-09.txt, medalgerie_terms_2026-11-09.png, medalgerie_footer_2026-11-09.txt |
+| 3 | MEDAlgérie | 4 | medal-dz.com, www.medal-dz.com | HTTP 404 on both hosts, no robots.txt (2026-11-09) | Terms page has no conditions; copyright notice (footer 2018) | MANUAL | manual | medalgerie_robots_2026-11-09.txt, medalgerie_www_robots_2026-11-09.txt, medalgerie_terms_2026-11-09.txt, medalgerie_footer_2026-11-09.txt |
 | 4 | dzair-pharma | 4 | www.dzair-pharma.net, dzair-pharma.net | HTTP 200 on both hosts: `*` disallows /admin, /api/, /diff; named AI crawlers disallowed entirely (2026-11-09) | No terms page verified; privacy policy silent on reuse | MANUAL | manual | dzairpharma_robots_2026-11-09.txt, dzairpharma_nowww_robots_2026-11-09.txt, dzairpharma_privacy_2026-11-09.txt, dzairpharma_footer_2026-11-09.txt |
 | 5 | ANPP RCP/leaflets | 1 | TODO | TODO | TODO | TODO | TODO | TODO |
 | 6 | ANSM Thésaurus | 3 | TODO | TODO | TODO | TODO | TODO | TODO |
@@ -25,7 +25,9 @@ Everything below is "verified" only if a date and an evidence file are given.
 - robots.txt exact lines (both hosts):
   User-agent: *
   Disallow:
+- Checker output: robots.txt of www.miph.gov.dz returned HTTP 200 (Yoast block: `User-agent: *`, empty `Disallow:`, sitemap https://miph.gov.dz/sitemap_index.xml); same result on miph.gov.dz. Checked 2026-11-09 (ministry_robots_2026-11-09.txt, ministry_nowww_robots_2026-11-09.txt). Empty Disallow means no paths are blocked for any bot; it is not a statement about reuse rights.
 - Terms: no terms or legal page found in footer (screenshot saved). Reuse unverified.
+- `license_notes`: Ministry of Pharmaceutical Industry list; no terms or legal page found 2026-11-09 (ministry_terms_2026-11-09.txt/.png); reuse conditions unverified; one file downloaded by hand; source and date recorded.
 - Decision: MANUAL (wording above)
 - Open question for the teacher (via M1): "The project file says the ministry's robots.txt forbids automated access, but on 2026-11-09 it did not on either host for the list page and the .xlsx. Which page did you mean, and may we reuse the list in the project?"
 
@@ -78,7 +80,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 | ministry_robots_2026-11-09.txt | robots.txt of www.miph.gov.dz (HTTP 200, empty Disallow) | 2026-11-09 |
 | ministry_nowww_robots_2026-11-09.txt | robots.txt of miph.gov.dz (HTTP 200, empty Disallow) | 2026-11-09 |
 | ministry_terms_2026-11-09.png | Footer screenshot showing no terms page | 2026-11-09 |
-| ministry_terms_2026-11-09.txt | Text note on the terms page check (see file) | 2026-11-09 |
+| ministry_terms_2026-11-09.txt | Note: terms page URL not found | 2026-11-09 |
 | pharmnet_robots_2026-11-09.txt | robots.txt of pharmnet-dz.com (HTTP 200) | 2026-11-09 |
 | pharmnet_footer_2026-11-09.txt | Footer text (publisher, demo-interactions statement) | 2026-11-09 |
 | pharmnet_footer_2026-11-09.png | Footer screenshot | 2026-11-09 |
@@ -87,14 +89,11 @@ Everything below is "verified" only if a date and an evidence file are given.
 | medalgerie_robots_2026-11-09.txt | robots.txt of medal-dz.com (HTTP 404) | 2026-11-09 |
 | medalgerie_www_robots_2026-11-09.txt | robots.txt of www.medal-dz.com (HTTP 404) | 2026-11-09 |
 | medalgerie_terms_2026-11-09.txt | Text of the CGU page | 2026-11-09 |
-| medalgerie_terms_2026-11-09.png | Screenshot of the CGU page | 2026-11-09 |
 | medalgerie_footer_2026-11-09.txt | Footer text | 2026-11-09 |
 | medalgerie_footer_2026-11-09.png | Footer screenshot | 2026-11-09 |
 | dzairpharma_robots_2026-11-09.txt | robots.txt of www.dzair-pharma.net (HTTP 200) | 2026-11-09 |
 | dzairpharma_nowww_robots_2026-11-09.txt | robots.txt of dzair-pharma.net (HTTP 200) | 2026-11-09 |
 | dzairpharma_privacy_2026-11-09.txt | DwaDZ privacy policy text | 2026-11-09 |
 | dzairpharma_privacy_2026-11-09.png | Screenshot of privacy policy | 2026-11-09 |
-| dzairpharma_privacy_02_2026-11-09.png | DESCRIBE | 2026-11-09 |
-| dzairpharma_privacy_03_2026-11-09.png | DESCRIBE | 2026-11-09 |
 | dzairpharma_footer_2026-11-09.txt | Footer text | 2026-11-09 |
 | dzairpharma_footer_2026-11-09.png | Footer screenshot | 2026-11-09 |
