@@ -1,15 +1,26 @@
-"""Sanity checks for the provisional drug list."""
+"""Sanity checks for configs/drug_list.csv (teacher's official list of 40)."""
 import csv
+import re
+from collections import Counter
 from pathlib import Path
 
 CSV_PATH = Path(__file__).resolve().parents[1] / "configs" / "drug_list.csv"
 EXPECTED_COLUMNS = [
-    "drug_id", "drug_name", "dci", "atc_code",
-    "class", "form", "dosage", "status",
+    "N°",
+    "Classe",
+    "DCI (nom de la substance)",
+    "Code ATC (indicatif)",
+    "Présent dans la nomenclature algérienne ?",
+    "Remarques",
 ]
-# Filled later from cited sources (nomenclature, ANSM...), never from memory.
-OPTIONAL_COLUMNS = {"atc_code", "form", "dosage"}
-CLASSES = {"analgesic_antiinflammatory", "antibiotic", "antihypertensive"}
+# Filled later by the team from cited sources, never from memory.
+OPTIONAL_COLUMNS = {"Présent dans la nomenclature algérienne ?", "Remarques"}
+EXPECTED_CLASS_COUNTS = {
+    "Antalgiques et anti-inflammatoires": 12,
+    "Antibiotiques": 14,
+    "Antihypertenseurs": 14,
+}
+ATC_PATTERN = re.compile(r"^[A-Z]\d{2}[A-Z]{2}\d{2}$")
 
 
 def load_rows() -> list[dict[str, str]]:
@@ -22,23 +33,29 @@ def test_header():
         assert next(csv.reader(f)) == EXPECTED_COLUMNS
 
 
-def test_size_in_scope():
-    assert 30 <= len(load_rows()) <= 50
+def test_exactly_40_drugs():
+    assert len(load_rows()) == 40
 
 
-def test_ids_and_names_unique():
+def test_numbers_and_dci_unique():
     rows = load_rows()
-    assert len({r["drug_id"] for r in rows}) == len(rows)
-    assert len({r["dci"].lower() for r in rows}) == len(rows)
+    assert [r["N°"] for r in rows] == [str(i) for i in range(1, 41)]
+    dcis = [r["DCI (nom de la substance)"].lower() for r in rows]
+    assert len(set(dcis)) == len(dcis)
 
 
-def test_classes_valid_and_all_present():
-    assert {r["class"] for r in load_rows()} == CLASSES
+def test_class_counts():
+    counts = Counter(r["Classe"] for r in load_rows())
+    assert dict(counts) == EXPECTED_CLASS_COUNTS
 
 
-def test_required_cells_filled_and_provisional():
+def test_atc_format():
+    for r in load_rows():
+        assert ATC_PATTERN.match(r["Code ATC (indicatif)"]), r
+
+
+def test_required_cells_filled():
     for r in load_rows():
         for col, value in r.items():
             if col not in OPTIONAL_COLUMNS:
                 assert value.strip(), (col, r)
-        assert r["status"] == "PROVISIONAL"
