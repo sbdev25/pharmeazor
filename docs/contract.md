@@ -105,7 +105,7 @@ text of page 1
 text of page 2
 ```
 
-Page numbers are 1-based. The page text is exactly what PyMuPDF returns. The only addition is one final newline when a page does not end with one, so that every marker starts on its own line. `split_pages(text)` parses this format back into pages. Its docstring says it also accepts
+Page numbers are 1-based. The page text is exactly what PyMuPDF returns. The only addition is one final newline when a page does not end with one, so that every marker starts on its own line. `split_pages(text)` parses this format back into pages. It accepts the output of both `convert_pdf` and `ocr_pdf` and returns a `dict[int, str]` mapping page number to page text, in page order.
 
 ### 5.1 OCR API
 
