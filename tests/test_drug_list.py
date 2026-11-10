@@ -1,4 +1,5 @@
 """Sanity checks for configs/drug_list.csv (teacher's official list of 40)."""
+
 import csv
 import re
 from collections import Counter
