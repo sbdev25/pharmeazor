@@ -13,7 +13,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 | 3 | MEDAlgérie | 4 | medal-dz.com, www.medal-dz.com | HTTP 404 on both hosts, no robots.txt (2026-11-09) | Terms page has no conditions; copyright notice (footer 2018) | MANUAL | manual | medalgerie_robots_2026-11-09.txt, medalgerie_www_robots_2026-11-09.txt, medalgerie_terms_2026-11-09.txt, medalgerie_footer_2026-11-09.txt |
 | 4 | dzair-pharma | 4 | www.dzair-pharma.net, dzair-pharma.net | HTTP 200 on both hosts: `*` disallows /admin, /api/, /diff; named AI crawlers disallowed entirely (2026-11-09) | No terms page verified; privacy policy silent on reuse | MANUAL | manual | dzairpharma_robots_2026-11-09.txt, dzairpharma_nowww_robots_2026-11-09.txt, dzairpharma_privacy_2026-11-09.txt, dzairpharma_footer_2026-11-09.txt |
 | 5 | ANPP RCP/leaflets | 1 | anpp.dz, www.anpp.dz, rcp.anpp.dz | HTTP 200 on all three hosts: rcp.anpp.dz empty `Disallow:`; anpp.dz and www.anpp.dz `Disallow: /wp-admin/` only (2026-11-10) | No terms or legal link found in footers; main footer claims copyright | MANUAL (provisional) | manual | anpp_robots_2026-11-10.txt, anpp_www_robots_2026-11-10.txt, anpp_rcp_robots_2026-11-10.txt, anpp_rcp_footer_2026-11-10.png, anpp_sample_2026-11-10.txt |
-| 6 | ANSM Thésaurus | 3 | TODO | TODO | TODO | TODO | TODO | TODO |
+| 6 | ANSM Thésaurus | 3 | ansm.sante.fr, www.ansm.sante.fr | HTTP 200 on both hosts: `User-agent: *`, `Allow: /` (2026-11-10) | Legal notice states reuse conditions (CRPA, no alteration, source and date); see detail | MANUAL | manual | ansm_robots_2026-11-10.txt, ansm_www_robots_2026-11-10.txt, ansm_thesaurus_page_2026-11-10.png, ansm_legal_2026-11-10.png |
 | 7 | DailyMed / EMA | 3 | TODO | TODO | TODO | TODO | TODO | TODO |
 
 ## Per-source detail
@@ -89,6 +89,21 @@ Everything below is "verified" only if a date and an evidence file are given.
 - Decision: MANUAL (provisional). Reason: robots.txt blocks nothing relevant, but no terms were found and the site claims all rights reserved, so reuse is unverified. Level 1 is our highest-priority source, so a decision from the teacher is needed before any automated collection. Update to AUTOMATED only with the teacher's answer on file.
 - `license_notes`: ANPP (anpp.dz, rcp.anpp.dz); robots.txt allows all paths on rcp.anpp.dz; no terms or legal link found 2026-11-10; main site footer claims all rights reserved; reuse conditions unverified; manual sample only, no bulk download.
 - Open question for the teacher (via M1): rcp.anpp.dz has no robots.txt restrictions and no stated terms, and anpp.dz claims all rights reserved. May we automate a limited, polite collection (about 10 drugs, 1-3 s delay, cached) for the project, or should we collect by hand only? Is ANPP the official validating source you meant?
+### 6. ANSM Thésaurus
+- Teacher's claim: ANSM interaction table in 4 levels (France); foreign source, complement only. **Partly confirmed on 2026-11-10:** a Thésaurus PDF exists on ansm.sante.fr. Format seen: PDF only; no spreadsheet, open data or API confirmed.
+- Date checked: 2026-11-10
+- Domains: ansm.sante.fr, www.ansm.sante.fr. Pages tested by the checker: `/page/mentions-legales` and the main Thésaurus PDF path.
+- Files (as noted by hand): main Thésaurus PDF `https://ansm.sante.fr/uploads/2023/09/15/20230915-thesaurus-interactions-medicamenteuses-septembre-2023.pdf` (downloaded by hand, 2.71 MB, 263 pages, selectable text; stored outside git); differential PDF `https://ansm.sante.fr/uploads/2024/01/18/20230915-thesaurus-differentiel-septembre-2023.pdf`; class index PDF `https://ansm.sante.fr/uploads/2023/09/15/20230915-thesaurus-index-des-classes-septembre-2023.pdf` (the last two not opened).
+- How reached: by using the search bar of the ANSM site (ansm.sante.fr), which led to a page with the files, then direct download (observed by hand, 2026-11-10). Exact click path not recorded.
+- Version: 15 septembre 2023.
+- robots.txt exact lines (both hosts, HTTP 200): `User-agent: *`, `Allow: /`.
+- Checker output: all tested paths "allowed by robots.txt"; no crawl-delay. This is not permission: see terms.
+- Terms (legal notice, https://ansm.sante.fr/page/mentions-legales, copied by hand): information is made available by ANSM and protected by copyright; reuse must respect articles L. 321-1 ff. of the CRPA; information must not be altered, its meaning not distorted, and its source and date of last update must be mentioned (art. L. 322-1 CRPA). Full text in ansm_legal_2026-11-10.png.
+- Login: not required to download the files (observed).
+ Update status: the PDF's introduction states that exhaustive interaction information depends on consulting the medicine's RCP in addition to the Thésaurus. An ANSM LinkedIn post (text copied by hand 2026-11-10; the post URL and date were not recorded) states that updating of the Thésaurus is ended, that the version of 15 September 2023 is the last one, that up-to-date interaction information is in each RCP and leaflet, and that discrepancies between the Thésaurus and RCPs were reported over time. Not verified on a page of ansm.sante.fr.
+- Decision: MANUAL. Reason: robots.txt allows all paths, but the legal notice sets reuse conditions (no alteration, source and date). Our use is a RAG knowledge base; whether it complies is for the teacher to confirm. Level 3, complement only. Every answer using it must show the version date (September 2023), not present it as current.
+- `license_notes`: ANSM Thésaurus, version 15 Sept 2023; ANSM legal notice (CRPA L. 321-1 ff.): no alteration, source and date of last update must be stated; original wording preserved; manual download 2026-11-10; no bulk collection.
+- Open question for the teacher (via M1): ANSM's legal notice allows reuse if information is not altered and source and date are cited. Does our use (parsing the table into rows and quoting passages in answers) satisfy it? Also, the Thésaurus is reportedly no longer updated (last version Sept 2023): is that acceptable for level-3 interaction data?
 
 ## Evidence index
 
@@ -121,3 +136,9 @@ Everything below is "verified" only if a date and an evidence file are given.
 | anpp_result_2026-11-10.png | Screenshot of a results list with "Voir le RCP" buttons | 2026-11-10 |
 | anpp_rcp_footer_2026-11-10.png | Screenshot of the rcp.anpp.dz footer | 2026-11-10 |
 | anpp_sample_2026-11-10.txt | Hand-recorded data of 3 documents opened manually | 2026-11-10 |
+
+| ansm_robots_2026-11-10.txt | robots.txt of ansm.sante.fr (HTTP 200, Allow: /) | 2026-11-10 |
+| ansm_www_robots_2026-11-10.txt | robots.txt of www.ansm.sante.fr (HTTP 200, Allow: /) | 2026-11-10 |
+| ansm_thesaurus_page_2026-11-10.png | Screenshot of the Thésaurus page | 2026-11-10 |
+| ansm_legal_2026-11-10.png | Screenshot of the legal notice | 2026-11-10 |
+| ansm_linkedin_2026-11-10.txt | Text of the ANSM LinkedIn post on the end of Thésaurus updates (URL and date noted inside) | 2026-11-10 |
