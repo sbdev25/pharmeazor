@@ -9,7 +9,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 | # | Source | Authority | Domain(s) checked | robots.txt result | Terms result | Decision | `robots_status` | Evidence |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Ministry nomenclature | 2 | www.miph.gov.dz, miph.gov.dz | Empty Disallow, both hosts (2026-11-09) | No terms page found | MANUAL | manual | ministry_robots_2026-11-09.txt, ministry_nowww_robots_2026-11-09.txt, ministry_terms_2026-11-09.png |
-| 2 | Pharm'Net | 4 | TODO | TODO | TODO | TODO | TODO | TODO |
+| 2 | Pharm'Net | 4 | pharmnet-dz.com | `Allow: /`; only admin/account paths disallowed (2026-11-09) | No terms page found; private publisher; interactions stated to be demo data | MANUAL | manual | pharmnet_robots_2026-11-09.txt, pharmnet_footer_2026-11-09.txt, pharmnet_footer_2026-11-09.png |
 | 3 | MEDAlgérie | 4 | TODO | TODO | TODO | TODO | TODO | TODO |
 | 4 | dzair-pharma | 4 | TODO | TODO | TODO | TODO | TODO | TODO |
 | 5 | ANPP RCP/leaflets | 1 | TODO | TODO | TODO | TODO | TODO | TODO |
@@ -31,7 +31,17 @@ Copy this block once per source.
 - Decision: MANUAL (wording above)
 - Open question for the teacher (via M1): "The project file says the ministry's robots.txt forbids automated access, but on 2026-11-09 it did not on either host for the list page and the .xlsx. Which page did you mean, and may we reuse the list in the project?"
 
-(Repeat for sources 2 to 7.)
+### 2. Pharm'Net
+- Teacher's claim: figures from 2017, terms not stated. **Terms still not found on 2026-11-09.**
+- Date checked: 2026-11-09
+- Domain: pharmnet-dz.com. Pages tested: /recherche.aspx and one drug page
+- robots.txt exact lines: `User-agent: *`, `Allow: /`, and `Disallow:` for /administration, /admin-utilisateurs, /admin-comptes, /admin-publicites, /admin-devis-labo, /mon-profil, /notifications, /tableau-de-bord, /connexion
+- Checker output: both tested paths allowed; no crawl-delay
+- Terms: no terms page found. Login not required for product pages.
+- Footer statements (site's own claims, unverified): published by SARL E-SAHTI; "connecté à la base officielle (nomenclature juillet 2026)"; interactions are "un jeu de démonstration" and do not replace the reference thesaurus.
+- Decision: MANUAL. Reason: robots.txt allows the tested pages, but no terms were found, the publisher is a private company, and reuse is unverified. Level 4. Small manual sample only. **Do not use its interactions.**
+- license_notes: Private publisher (SARL E-SAHTI); no terms page found 2026-11-09, reuse unverified; site says interactions are demo data; manual sample only.
+- Open question for the teacher (via M1): May we use a small manual sample for identification/equivalents, or drop it? May we automate sites that state no terms?
 
 ## Evidence index
 
