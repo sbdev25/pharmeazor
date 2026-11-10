@@ -8,19 +8,21 @@ Copy facts exactly as seen. Write "unknown" instead of guessing.
 ---
 
 ## 1. dzair-pharma.net
-- Audit decision from M2: (pending)
-- Home URL: 
-- Search URL pattern (example for "paracetamol"): 
-- Detail page URL pattern (example): 
-- Search type (GET link / form POST / JavaScript XHR):
-- Content visible in View Source? (yes / no / partly):
-- Login or registration needed? (yes / no):
-- Terms/legal page URL:
-- Sentence(s) about automated access/reuse (verbatim, with date read):
-- robots.txt seen in browser? (yes / no, and first lines if yes):
-- Kind of content on a detail page (e.g. DCI, ATC, equivalents, interactions): 
-- Content to drop (prices, ads, etc.):
-- Sample files saved: data/samples/dzair_pharma/
+Study date: 2026-11-10. Manual browsing only. No automated request made.
+
+### Audit status
+- Decision from M2: PENDING. No automated collection.
+
+### Access and compliance
+- Terms/legal page: none found (checked 2026-11-10).
+- robots.txt (read 2026-11-10): "User-Agent: *  Allow: /", Disallow: /admin, /api/, /diff. Canonical host: www.dzair-pharma.net.
+- robots.txt explicitly Disallows "/" for named AI crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-Web, anthropic-ai, Google-Extended, PerplexityBot, CCBot, Bytespider, among others) and SEO crawlers (SemrushBot, AhrefsBot). Clear signal: the site does not want its data collected for AI systems.
+- Our project feeds an LLM (Gemini): decision for M2/teacher. No workaround, no UA change.
+- Sitemap: https://www.dzair-pharma.net/sitemap-index.xml, listing 3 sitemaps (sitemap/0.xml, 1.xml, 2.xml). Content not yet checked.
+
+### Site structure
+- Search page URL: https://www.dzair-pharma.net/recherche?q=<term> (address bar changes, GET).
+- Typing in the search box makes the browser call /api/search/suggest?q=<term> (GET). This path is under the disallowed /api/: NOT to be called by any script.
 
 ## 2. MEDAlgérie
 - Audit decision from M2: (pending)
