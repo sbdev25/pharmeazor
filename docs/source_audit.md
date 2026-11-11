@@ -39,6 +39,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 - Checker output: both tested paths allowed; no crawl-delay
 - Terms: no terms page found. Login not required for product pages.
 - Footer statements (site's own claims, unverified): published by SARL E-SAHTI; "connecté à la base officielle (nomenclature juillet 2026)"; interactions are "un jeu de démonstration" and do not replace the reference thesaurus.
+
 - Decision: MANUAL. Reason: robots.txt allows the tested pages, but no terms were found, the publisher is a private company, and reuse is unverified. Level 4. Small manual sample only. **Do not use its interactions.**
 - license_notes: Private publisher (SARL E-SAHTI); no terms page found 2026-11-09, reuse unverified; site says interactions are demo data; manual sample only.
 - Open question for the teacher (via M1): May we use a small manual sample for identification/equivalents, or drop it? May we automate sites that state no terms?
@@ -69,9 +70,10 @@ Everything below is "verified" only if a date and an evidence file are given.
 - Publisher: DwaDZ. Contact in privacy policy: admin@nomenclature-pharma.org
 - Login: not required for drug pages.
 - Data source claim: nomenclature reportedly from the MIPH list (not verified on the site). Site shows "last data update 2026-04-01, nomenclature April 2026" (as observed). Copyright year: not confirmed.
+- Teammate report (not verified by M2, date not recorded): the site's search suggestions use `/api/search/suggest`, under the disallowed `/api/`; not used.
 - Decision: MANUAL. Reason: owner's robots.txt explicitly excludes AI and data-collection crawlers, and our use is a RAG knowledge base. No automation, no `/api/`. At most a small manual sample after confirmation. Possibly DROPPED, since seen fields largely duplicate the ministry list.
 - `license_notes`: Publisher DwaDZ; robots.txt blocks named AI crawlers; no terms found, privacy policy silent on reuse; reuse unverified; manual sample only, no /api/.
-- Open question for the teacher (via M1): dzair-pharma.net blocks AI crawlers in robots.txt and states no reuse terms. Should we drop it, or contact the publisher (admin@nomenclature-pharma.org) to ask permission?
+- Open question for the teacher (via M1):dzair-pharma.net: robots.txt explicitly disallows many AI crawlers (GPTBot, ClaudeBot, Claude-Web, anthropic-ai, Google-Extended, PerplexityBot, and others) and /api/, and no terms are stated. Our project builds a RAG knowledge base. We will not collect or use it unless you agree. Should we drop it, or ask the publisher (admin@nomenclature-pharma.org) for written permission?
 
 ### 5. ANPP RCP/leaflets
 - Teacher's claim: official validated RCPs and leaflets via the agency's RCP search; coverage and access to be checked by us; priority source when available. **Partly confirmed on 2026-11-10:** a search platform exists at rcp.anpp.dz, no login prompt was seen, and searches returned results (see below). Coverage not verified. Official status of the site is per the teacher's table; we did not verify it independently.
