@@ -14,7 +14,7 @@ Everything below is "verified" only if a date and an evidence file are given.
 | 4 | dzair-pharma | 4 | www.dzair-pharma.net, dzair-pharma.net | HTTP 200 on both hosts: `*` disallows /admin, /api/, /diff; named AI crawlers disallowed entirely (2026-11-09) | No terms page verified; privacy policy silent on reuse | MANUAL | manual | dzairpharma_robots_2026-11-09.txt, dzairpharma_nowww_robots_2026-11-09.txt, dzairpharma_privacy_2026-11-09.txt, dzairpharma_footer_2026-11-09.txt |
 | 5 | ANPP RCP/leaflets | 1 | anpp.dz, www.anpp.dz, rcp.anpp.dz | HTTP 200 on all three hosts: rcp.anpp.dz empty `Disallow:`; anpp.dz and www.anpp.dz `Disallow: /wp-admin/` only (2026-11-10) | No terms or legal link found in footers; main footer claims copyright | MANUAL (provisional) | manual | anpp_robots_2026-11-10.txt, anpp_www_robots_2026-11-10.txt, anpp_rcp_robots_2026-11-10.txt, anpp_rcp_footer_2026-11-10.png, anpp_sample_2026-11-10.txt |
 | 6 | ANSM Thésaurus | 3 | ansm.sante.fr, www.ansm.sante.fr | HTTP 200 on both hosts: `User-agent: *`, `Allow: /` (2026-11-10) | Legal notice states reuse conditions (CRPA, no alteration, source and date); see detail | MANUAL | manual | ansm_robots_2026-11-10.txt, ansm_www_robots_2026-11-10.txt, ansm_thesaurus_page_2026-11-10.png, ansm_legal_2026-11-10.png, ansm_linkedin_2026-11-10.txt |
-| 7 | DailyMed / EMA | 3 | TODO | TODO | TODO | TODO | TODO | TODO |
+| 7 | DailyMed / EMA | 3 | dailymed.nlm.nih.gov, www.dailymed.nlm.nih.gov, www.nlm.nih.gov, ema.europa.eu, www.ema.europa.eu | DailyMed: root /robots.txt redirects (302) to an HTML page, no standard robots.txt; a file at /dailymed/robots.txt states `Disallow: /archives/` (non-standard location). www.nlm.nih.gov and EMA (both hosts, identical): HTTP 200, tested paths not disallowed (2026-11-10) | DailyMed: NLM Web Policies, non-government content may be protected; EMA: legal notice allows reproduction with acknowledgement, excludes third-party content; see detail | MANUAL | manual | dailymed_robots_2026-11-10.txt, dailymed_www_robots_2026-11-10.txt, dailymed_robots_subpath_2026-11-10.txt, dailymed_robots_subpath_2026-11-10.png, dailymed_note_2026-11-10.txt, dailymed_page_2026-11-10.png, dailymed_terms_2026-11-10.png, nlm_robots_2026-11-10.txt, ema_robots_2026-11-10.txt, ema_www_robots_2026-11-10.txt, ema_note_2026-11-10.txt, ema_page_2026-11-10.png, ema_terms_2026-11-10.png |
 
 ## Per-source detail
 
@@ -104,6 +104,32 @@ Everything below is "verified" only if a date and an evidence file are given.
 - Decision: MANUAL. Reason: robots.txt allows all paths, but the legal notice sets reuse conditions (no alteration, source and date). Our use is a RAG knowledge base; whether it complies is for the teacher to confirm. Level 3, complement only. Every answer using it must show the version date (September 2023), not present it as current.
 - `license_notes`: ANSM Thésaurus, version 15 Sept 2023; ANSM legal notice (CRPA L. 321-1 ff.): no alteration, source and date of last update must be stated; original wording preserved; manual download 2026-11-10; no bulk collection.
 - Open question for the teacher (via M1): ANSM's legal notice allows reuse if information is not altered and source and date are cited. Does our use (parsing the table into rows and quoting passages in answers) satisfy it? Also, the Thésaurus is reportedly no longer updated (last version Sept 2023): is that acceptable for level-3 interaction data?
+### 7a. DailyMed (US, NLM)
+- Teacher's claim: US official leaflets; check reuse conditions; leaflets differ between countries. **Partly confirmed on 2026-11-10:** an HTML label page with PDF/XML links exists (example tested by hand: tramadol tablet, update date Nov 3, 2026); nothing downloaded.
+- Date checked: 2026-11-10
+- Domains: dailymed.nlm.nih.gov, www.dailymed.nlm.nih.gov, www.nlm.nih.gov (policies page). Pages: `/dailymed/`, one drugInfo.cfm label page, `/web_policies.html`.
+- robots.txt, host root (both hosts): `/robots.txt` answers HTTP 302 to `/dailymed/index.cfm` (HTML, text/html). No standard robots.txt is served at the root; the saved files `dailymed_robots_2026-11-10.txt` and `dailymed_www_robots_2026-11-10.txt` contain that HTML page, no `User-agent`/`Disallow` lines. The first tool version reported "allowed" only because no rules were parsed.
+- robots.txt, non-standard location: `/dailymed/robots.txt` (HTTP 200, no redirect, Content-Type text/html) contains `User-agent: *` and `Disallow: /archives/` (dailymed_robots_subpath_2026-11-10.txt, .png). Compliant crawlers read only the root file, so this is a note, not permission. Whether it applies to `/dailymed/archives/` is not confirmed. Our planned paths do not start with `/archives/`.
+- robots.txt, www.nlm.nih.gov: HTTP 200, `/web_policies.html` not disallowed (nlm_robots_2026-11-10.txt). This file does not govern dailymed.nlm.nih.gov.
+- Terms (NLM Web Policies, https://www.nlm.nih.gov/web_policies.html, read by hand): US government works are not copyrighted and may be freely used in the U.S.; non-government content may be protected; the user must determine and satisfy any restrictions (dailymed_terms_2026-11-10.png).
+- DailyMed's own statement: labels are submitted to the FDA by companies; the database is not a complete listing of FDA-regulated labeling. Reuse per label is therefore not settled.
+- API (https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm, v2, XML/JSON, GET, no login indicated): we do NOT use it.
+- Network note: some tool runs failed with a transient connection error from our machine (WinError 10051, connect timeout) and succeeded on retry; not a statement about the site.
+- Decision: MANUAL. Reason: no standard robots.txt at the root, an unexplained non-standard robots file, terms say third-party content may be protected, and labels come from companies. Level 3, complement only, never a substitute for the Algerian source.
+- `license_notes`: NLM/DailyMed; US government works not copyrighted per NLM Web Policies but third-party (company) content may be protected; no standard robots.txt (root redirects); non-standard file disallows /archives/; manual sample only 2026-11-10.
+- Open question for the teacher (via M1): DailyMed labels are submitted by companies and NLM says non-government content may be protected. May we use a small manual sample of labels, citing source and date?
+
+### 7b. EMA (EU)
+- Teacher's claim: EU official leaflets; check reuse conditions. **Partly confirmed on 2026-11-10:** an example page https://www.ema.europa.eu/en/medicines/human/EPAR/ozempic (HTML, product information PDF 1.34 MB, public summary PDF) and an Excel data download page exist; nothing downloaded.
+- Date checked: 2026-11-10
+- Domains: ema.europa.eu, www.ema.europa.eu. Pages: `/en/medicines`, the Ozempic EPAR page, `/en/about-us/about-website/legal-notice`.
+- robots.txt (HTTP 200 on both hosts, content identical after excluding header lines, compared 2026-11-10): `User-agent: *` with Disallow rules including `/search/`, `/admin/`, `/core/`, `/user/...`; a `Sitemap:` line; no Crawl-delay. The three tested paths are not disallowed. Not permission.
+- Legal notice (read by hand): reproduction allowed, commercial or not, if EMA is acknowledged as source; does not apply to third-party content (ema_terms_2026-11-10.png).
+- API (api.pms.ema.europa.eu): OAuth2 registration required, beta; its terms say not for business use. We never use it and create no account.
+- Coverage: EMA covers only centrally evaluated medicines.
+- Decision: MANUAL. Reason: reuse requires acknowledgement and excludes third-party content, coverage is partial, and leaflets differ by country. Level 3, complement only.
+- `license_notes`: EMA legal notice: reproduction allowed with EMA acknowledged as source, excludes third-party content; robots.txt does not disallow tested paths; centrally authorised medicines only; manual sample only 2026-11-10; no API, no account.
+- Open question for the teacher (via M1): EMA's legal notice permits reuse with acknowledgement. May we use a small manual sample of EPAR product information for the few of our 40 drugs it covers, citing source and date?
 
 ## Evidence index
 
@@ -142,3 +168,16 @@ Everything below is "verified" only if a date and an evidence file are given.
 | ansm_thesaurus_page_2026-11-10.png | Screenshot of the Thésaurus page | 2026-11-10 |
 | ansm_legal_2026-11-10.png | Screenshot of the legal notice | 2026-11-10 |
 | ansm_linkedin_2026-11-10.txt | Text of the ANSM LinkedIn post on the end of Thésaurus updates (URL and date noted inside) | 2026-11-10 |
+| dailymed_robots_2026-11-10.txt | Tool output for dailymed.nlm.nih.gov/robots.txt: 302 to HTML home page, no rules (full page stored, 79 KB) | 2026-11-10 |
+| dailymed_www_robots_2026-11-10.txt | Same for www.dailymed.nlm.nih.gov | 2026-11-10 |
+| dailymed_robots_subpath_2026-11-10.txt | /dailymed/robots.txt: `Disallow: /archives/` (one GET) | 2026-11-10 |
+| dailymed_robots_subpath_2026-11-10.png | Browser screenshot of /dailymed/robots.txt | 2026-11-10 |
+| dailymed_note_2026-11-10.txt | M2 observation note on DailyMed | 2026-11-10 |
+| dailymed_page_2026-11-10.png | Screenshot of DailyMed page | 2026-11-10 |
+| dailymed_terms_2026-11-10.png | Screenshot of NLM terms | 2026-11-10 |
+| nlm_robots_2026-11-10.txt | robots.txt of www.nlm.nih.gov (HTTP 200) | 2026-11-10 |
+| ema_robots_2026-11-10.txt | robots.txt of ema.europa.eu (HTTP 200) | 2026-11-10 |
+| ema_www_robots_2026-11-10.txt | robots.txt of www.ema.europa.eu (HTTP 200, same rules) | 2026-11-10 |
+| ema_note_2026-11-10.txt | M2 observation note on EMA | 2026-11-10 |
+| ema_page_2026-11-10.png | Screenshot of EMA page | 2026-11-10 |
+| ema_terms_2026-11-10.png | Screenshot of EMA legal notice | 2026-11-10 |

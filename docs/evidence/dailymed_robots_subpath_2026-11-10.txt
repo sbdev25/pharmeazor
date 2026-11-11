@@ -1,0 +1,8 @@
+Observation by M2, 2026-11-10 (one GET request to this robots file only, UA PharmeazorStudentBot/0.1)
+URL requested: https://dailymed.nlm.nih.gov/dailymed/robots.txt
+Final URL: https://dailymed.nlm.nih.gov/dailymed/robots.txt (no redirect)
+HTTP status: 200
+Content-Type: text/html; charset=utf-8
+----------------------------------------
+User-agent: *
+Disallow: /archives/

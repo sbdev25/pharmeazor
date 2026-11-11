@@ -20,3 +20,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-09 | M2 | Claude | Built scripts/check_robots.py (robots.txt checker) and offline tests | Ran 4 tests, ran it on the audited domains, read the code and can explain how 404 and 401/403 are handled |
 | 2026-11-10 | M2 | Claude | Interpret ANPP robots.txt evidence, manual sample and draft audit block 5 | Ran checker on 3 hosts, searched and opened 3 documents by hand, saved screenshots, recorded sample, can explain the provisional MANUAL decision |
 | 2026-11-10 | M2 | Claude | Interpret ANSM robots.txt, legal notice and manual download notes; draft audit block 6 | Ran checker on 2 hosts, downloaded one PDF by hand (kept out of git), copied legal notice, saved screenshots, can explain the MANUAL decision |
+| 2026-11-10 | M2 | Claude | Interpret robots outputs, draft source 7 audit blocks | Ran the checks, verified each claim against screenshots and notes, kept decision MANUAL |
