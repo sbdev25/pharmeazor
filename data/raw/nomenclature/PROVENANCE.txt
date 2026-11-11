@@ -1,0 +1,13 @@
+Source: Ministry of Pharmaceutical Industry (MIPH), list of registered medicines
+Page URL: https://www.miph.gov.dz/fr/liste-des-medicaments-enregistres-en-algerie/
+File URL: https://www.miph.gov.dz/fr/wp-content/uploads/2025/09/liste-des-medicaments-enrgistres-2025.xlsx
+File name: liste-des-medicaments-enrgistres-2025
+Downloaded by hand by M2 on: 2026-11-<day>
+Size: 119KB   SHA-256: Feuil1 — 577 rows, 25 columns; 564 non-empty rows
+Sheets / rows (as observed):8783a79f0b39d13391371fadfb597c5be35230c5bca417dea13ab929d7118e48
+Date shown on the page or in the file (if any): "2025" appears in the file name and upload path; no other date seen
+Sheet columns: see Task 4 notes
+Authority level: 2
+robots_status: manual
+Reuse: no terms page found (see docs/source_audit.md, source 1); reuse unverified
+Notes: single manual download, no automated access. Original file unmodified.

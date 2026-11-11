@@ -24,6 +24,10 @@ htmlcov/
 # --- Data: keep folders, ignore contents for now ---
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/nomenclature/
+data/raw/nomenclature/*
+!data/raw/nomenclature/PROVENANCE.txt
+!data/raw/nomenclature/.gitkeep
 data/text/*
 !data/text/.gitkeep
 data/db/*
