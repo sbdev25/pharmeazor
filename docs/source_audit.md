@@ -164,7 +164,6 @@ Everything below is "verified" only if a date and an evidence file are given.
 | anpp_result_2026-11-10.png | Screenshot of a results list with "Voir le RCP" buttons | 2026-11-10 |
 | anpp_rcp_footer_2026-11-10.png | Screenshot of the rcp.anpp.dz footer | 2026-11-10 |
 | anpp_sample_2026-11-10.txt | Hand-recorded data of 3 documents opened manually | 2026-11-10 |
-
 | ansm_robots_2026-11-10.txt | robots.txt of ansm.sante.fr (HTTP 200, Allow: /) | 2026-11-10 |
 | ansm_www_robots_2026-11-10.txt | robots.txt of www.ansm.sante.fr (HTTP 200, Allow: /) | 2026-11-10 |
 | ansm_thesaurus_page_2026-11-10.png | Screenshot of the Thésaurus page | 2026-11-10 |
