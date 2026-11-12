@@ -11,3 +11,9 @@ Authority level: 2
 robots_status: manual
 Reuse: no terms page found (see docs/source_audit.md, source 1); reuse unverified
 Notes: single manual download, no automated access. Original file unmodified.
+
+Parse check (2026-11-11): 560 data rows; 2 registration numbers appear twice in the source,
+kept as is, not merged: 235/14 H 222/25 (Excel rows 427, 428; brand differs only by a double space) 
+and 411/05 S 261/25 (Excel rows 119, 120; dosage 3MG vs 2,3MG). 
+Not verified whether these are source errors. registration_number
+ is not a unique key; use source_sheet_row.
