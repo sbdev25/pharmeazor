@@ -8,7 +8,7 @@ Copy facts exactly as seen. Write "unknown" instead of guessing.
 ---
 
 ## 1. dzair-pharma.net
-Study date: 2026-11-10. Manual browsing only. No automated request made.
+Study date: 2026-11-10 (robots.txt, sitemaps). Drug page source checked: 2026-11-12. Manual browsing only. No automated request made.
 
 ### Audit status
 - Decision from M2: PENDING. No automated collection.
@@ -17,12 +17,37 @@ Study date: 2026-11-10. Manual browsing only. No automated request made.
 - Terms/legal page: none found (checked 2026-11-10).
 - robots.txt (read 2026-11-10): "User-Agent: *  Allow: /", Disallow: /admin, /api/, /diff. Canonical host: www.dzair-pharma.net.
 - robots.txt explicitly Disallows "/" for named AI crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-Web, anthropic-ai, Google-Extended, PerplexityBot, CCBot, Bytespider, among others) and SEO crawlers (SemrushBot, AhrefsBot). Clear signal: the site does not want its data collected for AI systems.
-- Our project feeds an LLM (Gemini): decision for M2/teacher. No workaround, no UA change.
-- Sitemap: https://www.dzair-pharma.net/sitemap-index.xml, listing 3 sitemaps (sitemap/0.xml, 1.xml, 2.xml). Content not yet checked.
+- Our project feeds an LLM (openai/gpt-oss-120b via Groq): decision for M2/teacher. No workaround, no User-Agent change.
+- Sitemap index: https://www.dzair-pharma.net/sitemap-index.xml. Number of sitemaps listed: TO RE-CHECK (first note said 3, but sitemap/3.xml and 4.xml also exist).
 
 ### Site structure
-- Search page URL: https://www.dzair-pharma.net/recherche?q=<term> (address bar changes, GET).
+- Search page: https://www.dzair-pharma.net/recherche?q=<term> (GET, address bar changes).
 - Typing in the search box makes the browser call /api/search/suggest?q=<term> (GET). This path is under the disallowed /api/: NOT to be called by any script.
+- sitemap/0.xml: public section pages only (/recherche, /medicaments, /laboratoires, /substitution, /alertes, /veille, /demandes, /garde, /outils, /graphe and /graphe/demo/...).
+- sitemap/1.xml: "pharmacie de garde" pages per wilaya (FR and /ar/). Not relevant to the project.
+- sitemap/2.xml: content not checked yet.
+- sitemap/3.xml: individual drug pages, pattern /medicament/enregistrement/<id>/<slug> (first IDs seen: 1, 2, 3).
+- sitemap/4.xml: Arabic versions /ar/medicament/enregistrement/<id>/<slug> (IDs seen: 1897 to 1899).
+- Total number of drug pages: unknown.
+- "enregistrement" in the URL: appears in the page's route as a dynamic segment named "source" (value "enregistrement"). Meaning beyond that: unknown.
+- robots.txt does not disallow /medicament/, but the explicit AI-crawler blocks remain (decision pending, M2).
+- Site brand: "DwaDZ".
+
+### Drug page study: id 2, CETIRIPEX 10 mg (view-source, 2026-11-12)
+- "Indications" appears 6 times in the source: all in <meta> tags (description, og:description, twitter:description) and the same three repeated inside a Next.js script. None in the page body. It is SEO text only.
+- The page body IS in the initial HTML (server-rendered): tables Identification, Conditionnement, Fabricant, Dates & Enregistrement. Not an empty JS shell.
+- Fields present: DCI, brand name, registration number, product code, ATC (R06AE07), product type (Générique), manufacturing origin, form, route, dosage, packaging, list, prescription (HOP), stability, laboratory, registration date, end-of-validity date, nomenclature year, source version ("Aout 2026"), list of other drugs with the same DCI.
+- NO leaflet sections (no indications, contraindications, posology, adverse effects). The page itself states that the MIPH nomenclature publishes neither posology nor adverse effects.
+- Page props show interactions: null and rcp: false for this drug. Other drugs not checked.
+- External link "Chercher le RCP (ANPP)" points to https://rcp.anpp.dz/ (useful for M2's ANPP investigation).
+- Login: none visible on this page.
+- Footer statements: "moteur de recherche indépendant" on MIPH nomenclature data; "n'est pas le site officiel"; "Données à titre informatif uniquement. Consultez toujours les sources officielles". Source link: miph.gov.dz. Google AdSense ads present.
+- Data-quality flag: page shows "Médicament actif" while end-of-validity date is 2023-12-04 (the page itself says to verify renewal).
+- Site claims its data comes from the MIPH nomenclature (the site's own statement, not verified by us).
+
+### Conclusion so far
+- For this drug, the site mirrors nomenclature fields only. It adds no leaflet text. Authority level 4 (secondary, unofficial).
+- Recommendation to M2: do NOT collect automatically (AI-crawler Disallow). Options: written permission, manual use, or drop. Nomenclature data should come from the MIPH file M2 downloads.
 
 ## 2. MEDAlgérie
 - Audit decision from M2: (pending)
