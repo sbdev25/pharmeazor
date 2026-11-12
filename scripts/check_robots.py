@@ -8,6 +8,7 @@ This script only downloads robots.txt. It never fetches the tested pages.
 It records the final URL, redirects and Content-Type, and refuses to treat
 an HTML page as a robots.txt file ("allowed" would be misleading).
 """
+
 import argparse
 import logging
 import sys
