@@ -26,3 +26,6 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-12 | M4 | Claude | Design and draft convert/clean.py and tests/test_clean.py | Chose operation defaults, fixed the CRLF marker bug in the guard, ran all tests locally, verified NFKC and \d behaviour |
 | 2026-11-10 | M5 | Claude | Guide and code for the Groq LLM client (cache, call counter, retries, mocked tests) | Created the files myself, ran pytest and linters, ran the smoke test with my key |
 | 2026-11-13 | M4 | Claude | Wording of Arabic-unverified note and test procedure | Ran the manual Arabic test myself, recorded the results in docs/ocr_arabic_status.md |
+| 2026-11-09 | M3 | Claude | Guidance for manual site study + notes template | Filled notes from my own browser observations |
+| 2026-11-12 | M3 | Claude | Guided manual study of dzair-pharma page source, drafted site-notes section | Ran the view-source checks myself, pasted real output, verified the notes against it |
+| 2026-11-13 | M3 | Claude | Helped write MEDAlgérie notes section and align site decisions with M2's audit email | Checked robots.txt and terms page myself in the browser, reviewed git diff before committing |
