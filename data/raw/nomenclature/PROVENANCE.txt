@@ -4,9 +4,9 @@ File URL: https://www.miph.gov.dz/fr/wp-content/uploads/2025/09/liste-des-medica
 File name: liste-des-medicaments-enrgistres-2025
 Downloaded by hand by M2 on: 2026-11-<day>
 Size: 119KB   SHA-256: Feuil1 — 577 rows, 25 columns; 564 non-empty rows
-Sheets / rows (as observed):8783a79f0b39d13391371fadfb597c5be35230c5bca417dea13ab929d7118e48
+Sheets / rows (as observed): Feuil1; openpyxl reports max_row 577 / max_column 25 (includes empty/formatted cells); pandas finds the header at row 17 (1-based) and 560 data rows x 8 columns
 Date shown on the page or in the file (if any): "2025" appears in the file name and upload path; no other date seen
-Sheet columns: see Task 4 notes
+Columns: N, N°ENREGISTREMENT, CODE, DENOMINATION COMMUNE INTERNATIONALE, NOM DE MARQUE, FORME, DOSAGE, CONDITIONNEMENT. No route, class or date columns in this sheet.
 Authority level: 2
 robots_status: manual
 Reuse: no terms page found (see docs/source_audit.md, source 1); reuse unverified
