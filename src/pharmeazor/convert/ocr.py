@@ -19,7 +19,7 @@ What this module does NOT do (by design):
   Cleaning belongs to clean.py.
 - No handling of right-to-left text. Tesseract returns Arabic in logical
   order. We never reverse, reorder, or normalize it.
-  
+
 Arabic status: UNVERIFIED. The Arabic test in tests/test_ocr.py is skipped
 unless PHARMEAZOR_ARABIC_FONT and the 'ara' language pack are available, so
 no automatic result exists. Do not assume Arabic output is correct (letters,
