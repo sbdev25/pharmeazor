@@ -124,3 +124,41 @@ ocr_pdf_with_report(path, langs=("fra", "ara"), *, pages=None) -> tuple[str, lis
 - Errors: `TesseractNotFoundError`, `MissingLanguageError` and `OcrFailedError`, all subclasses of `OcrError`, which is a subclass of `PdfError`. Callers catch `PdfError`.
 - There is no cleaning and no digit repair here. That belongs to `clean.py`. OCR can misread digits, so scanned documents are stored as `pdf-scan` and their numbers need extra care in the number check.
 - Known gap: Arabic OCR is untested (the test needs a font file).
+
+## 6. Ingest API
+
+Implemented in `src/pharmeazor/store/ingest.py` (by M1). This is the only code that writes to `data/` and to the database. Collectors never do either (see sections 1 and 3).
+
+### 6.1 Entry point
+
+```python
+ingest_document(conn, raw_bytes: bytes, record: DocumentRecord, data_dir="data") -> IngestResult
+```
+
+- `conn` is an open connection from `store.db.connect(db_path)`.
+- `raw_bytes` is the original file, exactly as collected.
+- `record` is the collector's `DocumentRecord`. Collectors leave `doc_id` empty (section 1). Ingest always overwrites it with `"doc_" + hash[:12]`.
+- `IngestResult(status, doc_id, reason)` has `status` equal to `"new"`, `"duplicate"` or `"failed"`.
+
+### 6.2 Pipeline
+
+1. Save the raw bytes to `data/raw/<sha256(raw)[:16]>.<ext>` (`html`, `pdf`, or `csv` for `table`).
+2. Convert to text:
+   - `html`: tags removed with BeautifulSoup; `script`, `style` and `noscript` dropped; no other change to wording.
+   - `pdf-text`: `convert_pdf`, which adds `[[PAGE n]]` markers.
+   - If `convert_pdf` raises `ScannedPdfError` (some or all pages have no text layer), run `ocr_pdf(path, ("fra", "ara"))` and store the record with `format = "pdf-scan"`. This is the "mixed" decision from section 4. `ocr_pdf` OCRs only the scan pages and keeps the text layer of the others.
+   - `table`: decoded as UTF-8.
+3. Clean with `convert.clean.clean_text`. It must not change numbers or wording.
+4. Hash the cleaned text (SHA-256 of its UTF-8 bytes). If the hash is already in the database the result is `"duplicate"`, and the extra raw copy is removed if this call created it.
+5. Write the cleaned text to `data/text/<doc_id>.txt` (UTF-8, no newline translation), where `doc_id = "doc_" + hash[:12]`, then insert the record.
+### 6.3 Failures
+
+An unsupported format, a conversion error, or empty text after cleaning gives `status = "failed"`. The raw file moves to `data/raw/_failed/` and nothing is inserted, so the failure can be inspected and replayed.
+
+### 6.4 Replayability
+
+Deduplication is on the cleaned text. Running the same collection twice adds zero documents. Two files whose cleaned text differs, even only by surrounding whitespace, are stored as two documents (extra copies, never altered text).
+
+### 6.5 Hash stability
+
+The content hash depends on the cleaner. `CLEAN_VERSION` in `convert/clean.py` (currently `"1"`) must be bumped whenever the cleaning output changes. Changing it after real documents are stored changes their hashes, so the replay guarantee holds only within one cleaner version.
