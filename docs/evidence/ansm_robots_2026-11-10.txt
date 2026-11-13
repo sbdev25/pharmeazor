@@ -1,0 +1,6 @@
+URL: https://ansm.sante.fr/robots.txt
+Checked on: 2026-11-10
+HTTP status: 200
+----------------------------------------
+User-agent: *
+Allow: /
