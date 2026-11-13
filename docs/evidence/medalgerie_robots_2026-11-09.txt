@@ -1,0 +1,4 @@
+URL: https://medal-dz.com/robots.txt
+Checked on: 2026-11-09
+HTTP status: 404
+----------------------------------------

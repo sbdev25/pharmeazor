@@ -11,6 +11,17 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-09 | M1 | Claude | Drafted SQLite documents table (store/db.py) and tests | Ran 10 tests plus ruff and black, can explain the UNIQUE content hash and duplicate skipping |
 | 2026-11-09 | M1 | Claude | Helped review M4's PDF converter PR (#30) | Ran the 12 tests, added pillow to requirements.txt, confirmed the mixed -> pdf-scan rule |
 | 2026-11-09 | M1 | Claude | Draft docs/contract.md (collector contract, schema, storage, PDF routing) | Cross-checked sections 2, 3 and 5 against models.py, db.py and pdf.py output; fixed non-empty field rules, ScannedPdfError attributes, doc_id rule |
+| 2026-11-09 | M2 | Claude | Planning M2 tasks, robots.txt explanation, setup script | Read project file, ran setup, verified folders created |
+| 2026-11-09 | M2 | Claude | Draft audit template and decision rules | Reviewed fields, will fill from real site visits |
+| 2026-11-09 | M2 | Claude | Interpret ministry robots.txt evidence and word the decision | Ran checker on both hosts, checked footer, filled audit row |
+| 2026-11-09 | M2 | Claude | Interpret Pharm'Net footer and robots evidence | Saved footer as evidence, flagged demo interactions, filled audit row |
+| 2026-11-09 | M2 | Claude | Finalize MEDAlgérie audit entry and evidence index | Ran checker on both hosts, verified evidence files exist, updated audit |
+| 2026-11-09 | M2 | Claude | Interpret dzair-pharma robots.txt and privacy policy | Ran checker on both hosts, saved evidence, filled audit row |
+| 2026-11-09 | M2 | Claude | Built scripts/check_robots.py (robots.txt checker) and offline tests | Ran 4 tests, ran it on the audited domains, read the code and can explain how 404 and 401/403 are handled |
+| 2026-11-10 | M2 | Claude | Interpret ANPP robots.txt evidence, manual sample and draft audit block 5 | Ran checker on 3 hosts, searched and opened 3 documents by hand, saved screenshots, recorded sample, can explain the provisional MANUAL decision |
+| 2026-11-10 | M2 | Claude | Interpret ANSM robots.txt, legal notice and manual download notes; draft audit block 6 | Ran checker on 2 hosts, downloaded one PDF by hand (kept out of git), copied legal notice, saved screenshots, can explain the MANUAL decision |
+| 2026-11-10 | M2 | Claude | Interpret robots outputs, draft source 7 audit blocks | Ran the checks, verified each claim against screenshots and notes, kept decision MANUAL |
 | 2026-11-10 | M5 | Claude | Drafted 40-name provisional drug list and CSV validation tests | Defined the columns myself, left atc_code/form/dosage empty (to be filled from sources), checked names against the project file, ran the tests |
 | 2026-11-10 | M4 | Claude | Design and draft of convert/ocr.py and tests/test_ocr.py | Ran Tesseract probe on fictional scan, fixed ruff B905 (strict=True), ran 13 tests, checked marker format against convert_pdf |
 | 2026-11-10 | M5 | Claude | Guide and code for the Groq LLM client (cache, call counter, retries, mocked tests) | Created the files myself, ran pytest and linters, ran the smoke test with my key |
+
