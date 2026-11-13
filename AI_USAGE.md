@@ -26,3 +26,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-12 | M4 | Claude | Design and draft convert/clean.py and tests/test_clean.py | Chose operation defaults, fixed the CRLF marker bug in the guard, ran all tests locally, verified NFKC and \d behaviour |
 | 2026-11-10 | M5 | Claude | Guide and code for the Groq LLM client (cache, call counter, retries, mocked tests) | Created the files myself, ran pytest and linters, ran the smoke test with my key |
 | 2026-11-13 | M4 | Claude | Wording of Arabic-unverified note and test procedure | Ran the manual Arabic test myself, recorded the results in docs/ocr_arabic_status.md |
+| 2026-11-13 | M1 | Claude | Drafted store/ingest.py and tests/test_ingest.py | Ran the tests, fixed 3 failing tests (wrong ScannedPdfError arguments, invalid format value, duplicate-HTML test), replaced my own cleaner with M4's clean_text, verified 170 passed |
