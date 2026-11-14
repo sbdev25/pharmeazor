@@ -1,0 +1,3 @@
+drug_n,source,status,evidence,date,by
+*,ansm,pending,"ANSM interaction table not delivered: M4 absent (handoff 2026-11-14)",2026-11-14,M5
+*,ministry,pending,"nomenclature.csv exists (560 rows) but is in M2's open PR; waiting for M2's literal-match file",2026-11-14,M5
