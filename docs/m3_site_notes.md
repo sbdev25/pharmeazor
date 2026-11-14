@@ -11,7 +11,7 @@ Copy facts exactly as seen. Write "unknown" instead of guessing.
 Study date: 2026-11-10 (robots.txt, sitemaps). Drug page source checked: 2026-11-12. Manual browsing only. No automated request made.
 
 ### Audit status
-- Decision from M2: PENDING. No automated collection.
+- Decision: MANUAL: no collection and no use of its data (M2 audit summary, 2026-11-12).
 
 ### Access and compliance
 - Terms/legal page: none found (checked 2026-11-10).
@@ -30,13 +30,13 @@ Study date: 2026-11-10 (robots.txt, sitemaps). Drug page source checked: 2026-11
 - sitemap/4.xml: Arabic versions /ar/medicament/enregistrement/<id>/<slug> (IDs seen: 1897 to 1899).
 - Total number of drug pages: unknown.
 - "enregistrement" in the URL: appears in the page's route as a dynamic segment named "source" (value "enregistrement"). Meaning beyond that: unknown.
-- robots.txt does not disallow /medicament/, but the explicit AI-crawler blocks remain (decision pending, M2).
+- robots.txt does not disallow /medicament/, but the explicit AI-crawler blocks remain. M2 decision: MANUAL, never automated (robots.txt blocks named AI crawlers and /api/).
 - Site brand: "DwaDZ".
 
 ### Drug page study: id 2, CETIRIPEX 10 mg (view-source, 2026-11-12)
 - "Indications" appears 6 times in the source: all in <meta> tags (description, og:description, twitter:description) and the same three repeated inside a Next.js script. None in the page body. It is SEO text only.
 - The page body IS in the initial HTML (server-rendered): tables Identification, Conditionnement, Fabricant, Dates & Enregistrement. Not an empty JS shell.
-- Fields present: DCI, brand name, registration number, product code, ATC (R06AE07), product type (Générique), manufacturing origin, form, route, dosage, packaging, list, prescription (HOP), stability, laboratory, registration date, end-of-validity date, nomenclature year, source version ("Aout 2026"), list of other drugs with the same DCI.
+- Fields present: DCI, brand name, registration number, product code, ATC (value seen on site, not used), product type (Générique), manufacturing origin, form, route, dosage, packaging, list, prescription (HOP), stability, laboratory, registration date, end-of-validity date, nomenclature year, source version ("Aout 2026"), list of other drugs with the same DCI.
 - NO leaflet sections (no indications, contraindications, posology, adverse effects). The page itself states that the MIPH nomenclature publishes neither posology nor adverse effects.
 - Page props show interactions: null and rcp: false for this drug. Other drugs not checked.
 - External link "Chercher le RCP (ANPP)" points to https://rcp.anpp.dz/ (useful for M2's ANPP investigation).
@@ -47,28 +47,43 @@ Study date: 2026-11-10 (robots.txt, sitemaps). Drug page source checked: 2026-11
 
 ### Conclusion so far
 - For this drug, the site mirrors nomenclature fields only. It adds no leaflet text. Authority level 4 (secondary, unofficial).
-- Recommendation to M2: do NOT collect automatically (AI-crawler Disallow). Options: written permission, manual use, or drop. Nomenclature data should come from the MIPH file M2 downloads.
+- Aligned with M2's decision: no collection, no use of its data. Nomenclature data should come from the MIPH file M2 downloads.
 
-## 2. MEDAlgérie
-- Audit decision from M2: (pending)
-- Home URL: 
-- Search URL pattern (example for "paracetamol"): 
-- Detail page URL pattern (example): 
-- Search type (GET link / form POST / JavaScript XHR):
-- Content visible in View Source? (yes / no / partly):
-- Login or registration needed? (yes / no):
-- Terms/legal page URL:
-- Sentence(s) about automated access/reuse (verbatim, with date read):
-- robots.txt seen in browser? (yes / no, and first lines if yes):
-- Kind of content on a detail page (e.g. DCI, ATC, equivalents, interactions): 
-- Content to drop (prices, ads, etc.):
-- Sample files saved: data/samples/dzair_pharma/
+## 2. MEDAlgérie (medal-dz.com)
+Study date: 2026-11-12. All observations made manually in a browser. No automated request made.
+
+### Audit status
+- Decision: MANUAL (M2 audit summary email, received 2026-11-12). Final AUTOMATED status needs the teacher's answer and an AUTOMATED row in docs/source_audit.md.
+- No automated collection. Parsers only OFFLINE on pages saved by hand.
+
+### Access and compliance
+- Home URL: https://medal-dz.com/ (accessible without login).
+- Terms page: https://medal-dz.com/conditions.php ("Conditions Générales d'Utilisation"), viewed 2026-11-12. The page shows a single sentence: "Medalgérie, la référence du médicament validé par les autorités de santé de référence." (site's own claim, not verified by us). No text on automated access, scraping, data reuse or copyright was seen.
+- robots.txt: https://medal-dz.com/robots.txt returns "404 Not Found" ("The requested URL was not found on this server."), checked 2026-11-12 23:35. Absence of robots.txt is NOT permission.
+- Crawling permissions: unknown.
+- Registration: offered ("Inscrivez-vous", "S'identifier" buttons). Not done. Decision for M2/team (account terms may restrict collection).
+
+### Site structure (manual observation)
+- Search bar available without login. Filters: DCI, commercial name, class/subclass, laboratory; also dosage and form.
+- Navigation: Accueil, Présentation, Nos Services, Actualités, Contact.
+- Page type seen: .php pages (e.g. conditions.php).
+- Search URL pattern, request type (GET/POST/XHR), and content in view-source: unknown (not checked).
+
+### Drug detail pages
+- Login or registration required to see drug details. Not inspected. No attempt to bypass authentication.
+- Detail URL pattern and content: unknown.
+
+### Conclusion so far
+- Public part: homepage and search interface only. Drug details are behind login, so no sample pages can be saved without an account.
+- Source stays MANUAL. Nothing to parse offline until M2/team decide about registration.
 
 ## 3. Pharm'Net (pharmnet-dz.com)
 Study date: 2026-11-09. All observations made manually in a browser (Firefox DevTools). No automated request was made.
 
 ### Audit status
-- Decision from M2: PENDING. No automated collection until the decision is "automated".
+- Decision: MANUAL (M2 audit summary email, received 2026-11-12). No automated collection. Final AUTOMATED status needs the teacher's answer and an AUTOMATED row in docs/source_audit.md.
+- M2 confirmed: do not use Pharm'Net's interactions (the site says they are demo data).
+
 
 ### Access and compliance
 - Terms/legal page: none found (checked 2026-11-09). Only "Contact" (infos@pharmnet-dz.com) and "À propos" pages exist.
@@ -118,12 +133,16 @@ Study date: 2026-11-09. All observations made manually in a browser (Firefox Dev
 - Written permission could be requested from the site (via M2/M1) if automated collection is wanted.
 
 ### Open questions
-- M2: automated / manual / dropped for Pharm'Net?
-- M2: does nomenclature.csv contain an ID matching code_barre?
+- M2 decision: MANUAL (audit summary email, 2026-11-12). Done.
+- M2: nomenclature.csv has no code_barre column; matching by registration code is unverified.
 - To verify: Rcp/<code_barre>.pdf pattern, meaning of "type" (GE), notice coverage on a larger sample.
+- All checks above are manual only (browser). No scripts against the site (M2 decision).
 
 ---
 
-## Summary for M1/M2 (fill at end of D2)
+## Summary for M1/M2
 | Site | Looks scrapable? | Login needed? | Terms say about automation | Main risk |
 |---|---|---|---|---|
+| Pharm'Net | No (JS shell, Supabase backend) | Only for interactions | No terms page found | Interactions are demo data: never use |
+| dzair-pharma | No (decision: MANUAL) | No | No terms page; robots.txt blocks named AI crawlers and /api/ | Unofficial; no leaflet text |
+| MEDAlgérie | No (details behind login) | Yes, for drug details | Terms page has one sentence, nothing on automation; no robots.txt (404) | Account terms unknown |
