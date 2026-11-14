@@ -11,7 +11,7 @@ Copy facts exactly as seen. Write "unknown" instead of guessing.
 Study date: 2026-11-10 (robots.txt, sitemaps). Drug page source checked: 2026-11-12. Manual browsing only. No automated request made.
 
 ### Audit status
-- Decision: MANUAL: no collection and no use of its data (M2 audit summary, 2026-11-12). Possibly dropped.
+- Decision: MANUAL: no collection and no use of its data (M2 audit summary, 2026-11-12).
 
 ### Access and compliance
 - Terms/legal page: none found (checked 2026-11-10).
@@ -30,13 +30,13 @@ Study date: 2026-11-10 (robots.txt, sitemaps). Drug page source checked: 2026-11
 - sitemap/4.xml: Arabic versions /ar/medicament/enregistrement/<id>/<slug> (IDs seen: 1897 to 1899).
 - Total number of drug pages: unknown.
 - "enregistrement" in the URL: appears in the page's route as a dynamic segment named "source" (value "enregistrement"). Meaning beyond that: unknown.
-- robots.txt does not disallow /medicament/, but the explicit AI-crawler blocks remain (decision pending, M2).
+- robots.txt does not disallow /medicament/, but the explicit AI-crawler blocks remain. M2 decision: MANUAL, never automated (robots.txt blocks named AI crawlers and /api/).
 - Site brand: "DwaDZ".
 
 ### Drug page study: id 2, CETIRIPEX 10 mg (view-source, 2026-11-12)
 - "Indications" appears 6 times in the source: all in <meta> tags (description, og:description, twitter:description) and the same three repeated inside a Next.js script. None in the page body. It is SEO text only.
 - The page body IS in the initial HTML (server-rendered): tables Identification, Conditionnement, Fabricant, Dates & Enregistrement. Not an empty JS shell.
-- Fields present: DCI, brand name, registration number, product code, ATC (R06AE07), product type (Générique), manufacturing origin, form, route, dosage, packaging, list, prescription (HOP), stability, laboratory, registration date, end-of-validity date, nomenclature year, source version ("Aout 2026"), list of other drugs with the same DCI.
+- Fields present: DCI, brand name, registration number, product code, ATC (value seen on site, not used), product type (Générique), manufacturing origin, form, route, dosage, packaging, list, prescription (HOP), stability, laboratory, registration date, end-of-validity date, nomenclature year, source version ("Aout 2026"), list of other drugs with the same DCI.
 - NO leaflet sections (no indications, contraindications, posology, adverse effects). The page itself states that the MIPH nomenclature publishes neither posology nor adverse effects.
 - Page props show interactions: null and rcp: false for this drug. Other drugs not checked.
 - External link "Chercher le RCP (ANPP)" points to https://rcp.anpp.dz/ (useful for M2's ANPP investigation).
@@ -134,12 +134,15 @@ Study date: 2026-11-09. All observations made manually in a browser (Firefox Dev
 
 ### Open questions
 - M2 decision: MANUAL (audit summary email, 2026-11-12). Done.
-- M2: does nomenclature.csv contain an ID matching code_barre?
+- M2: nomenclature.csv has no code_barre column; matching by registration code is unverified.
 - To verify: Rcp/<code_barre>.pdf pattern, meaning of "type" (GE), notice coverage on a larger sample.
 - All checks above are manual only (browser). No scripts against the site (M2 decision).
 
 ---
 
-## Summary for M1/M2 (fill at end of D2)
+## Summary for M1/M2
 | Site | Looks scrapable? | Login needed? | Terms say about automation | Main risk |
 |---|---|---|---|---|
+| Pharm'Net | No (JS shell, Supabase backend) | Only for interactions | No terms page found | Interactions are demo data: never use |
+| dzair-pharma | No (decision: MANUAL) | No | No terms page; robots.txt blocks named AI crawlers and /api/ | Unofficial; no leaflet text |
+| MEDAlgérie | No (details behind login) | Yes, for drug details | Terms page has one sentence, nothing on automation; no robots.txt (404) | Account terms unknown |
