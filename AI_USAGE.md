@@ -22,3 +22,6 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-10 | M2 | Claude | Interpret ANSM robots.txt, legal notice and manual download notes; draft audit block 6 | Ran checker on 2 hosts, downloaded one PDF by hand (kept out of git), copied legal notice, saved screenshots, can explain the MANUAL decision |
 | 2026-11-10 | M2 | Claude | Interpret robots outputs, draft source 7 audit blocks | Ran the checks, verified each claim against screenshots and notes, kept decision MANUAL |
 | 2026-11-11 | M2 | Claude | Template for the nomenclature provenance note, gitignore exception | Filled every field myself from the downloaded file, checked with git check-ignore |
+| 2026-11-13 | M2 | Claude | Help adding configs/nomenclature.csv to the PR: diagnosing LF/CRLF hash mismatch (core.autocrlf), adding .gitattributes with -text | Ran the checks myself, verified the stored blob SHA-256 matches the source CSV (47e3284e...c1396), kept the CSV bytes unchanged |
+| 2026-11-13 | M2 | Claude | Fix PROVENANCE.txt (placeholder date, mixed SHA-256 field, mojibake) | Verified the xlsx SHA-256 and size myself before writing them, rewrote the file in VS Code |
+| 2026-11-13 | M2 | Claude | Draft replies to M3 (sample collection rules) and scan-sample request | Edited the text, nothing was collected |
