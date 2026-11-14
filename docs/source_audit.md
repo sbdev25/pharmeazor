@@ -66,10 +66,10 @@ Everything below is "verified" only if a date and an evidence file are given.
 - Domains: www.dzair-pharma.net, dzair-pharma.net. Pages tested: `/recherche` and `/medicament/enregistrement/1475/pratima-am-5mg-10mg-comprime`
 - robots.txt (both hosts, HTTP 200), exact rules for `User-Agent: *`: `Allow: /`, `Disallow: /admin`, `Disallow: /api/`, `Disallow: /diff`. Followed by separate blocks with `Disallow: /` for named bots including GPTBot, ChatGPT-User, OAI-SearchBot, CCBot, ClaudeBot, Claude-Web, anthropic-ai, Google-Extended, PerplexityBot, cohere-ai, Diffbot and others (full text in evidence file).
 - Checker output: both tested paths "allowed" under `*`; no crawl-delay. This is not permission: see decision.
-- Terms of use: no separate terms or legal page verified. Privacy policy (DwaDZ, last updated 22 Oct 2026) exists and says nothing on automation, copying or reuse of drug data; it states information is "à titre informatif" and not a diagnosis or prescription tool.
+- Terms of use: no separate terms or legal page verified. Privacy policy (DwaDZ, last updated 22 Oct 2026; see dzairpharma_privacy_2026-11-09.png) exists and says nothing on automation, copying or reuse of drug data; it states information is "à titre informatif" and not a diagnosis or prescription tool.
 - Publisher: DwaDZ. Contact in privacy policy: admin@nomenclature-pharma.org
 - Login: not required for drug pages.
-- Data source claim: nomenclature reportedly from the MIPH list (not verified on the site). Site shows "last data update 2026-04-01, nomenclature April 2026" (as observed). Copyright year: not confirmed.
+- Data source claim: nomenclature reportedly from the MIPH list (not verified on the site). Site shows "last data update 2026-04-01, nomenclature April 2026" (as observed; see dzairpharma_footer_2026-11-09.png). Copyright year: not confirmed.
 - Teammate report (not verified by M2, date not recorded): the site's search suggestions use `/api/search/suggest`, under the disallowed `/api/`; not used.
 - Decision: MANUAL. Reason: owner's robots.txt explicitly excludes AI and data-collection crawlers, and our use is a RAG knowledge base. No automation, no `/api/`. At most a small manual sample after confirmation. Possibly DROPPED, since seen fields largely duplicate the ministry list.
 - `license_notes`: Publisher DwaDZ; robots.txt blocks named AI crawlers; no terms found, privacy policy silent on reuse; reuse unverified; manual sample only, no /api/.
@@ -164,7 +164,6 @@ Everything below is "verified" only if a date and an evidence file are given.
 | anpp_result_2026-11-10.png | Screenshot of a results list with "Voir le RCP" buttons | 2026-11-10 |
 | anpp_rcp_footer_2026-11-10.png | Screenshot of the rcp.anpp.dz footer | 2026-11-10 |
 | anpp_sample_2026-11-10.txt | Hand-recorded data of 3 documents opened manually | 2026-11-10 |
-
 | ansm_robots_2026-11-10.txt | robots.txt of ansm.sante.fr (HTTP 200, Allow: /) | 2026-11-10 |
 | ansm_www_robots_2026-11-10.txt | robots.txt of www.ansm.sante.fr (HTTP 200, Allow: /) | 2026-11-10 |
 | ansm_thesaurus_page_2026-11-10.png | Screenshot of the Thésaurus page | 2026-11-10 |
