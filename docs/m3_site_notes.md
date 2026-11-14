@@ -86,7 +86,7 @@ Study date: 2026-11-09. All observations made manually in a browser (Firefox Dev
 
 
 ### Access and compliance
-- Terms/legal page: none found (checked 2026-11-09). Only "Contact" (infos@pharmnet-dz.com) and "À propos" pages exist.
+- Terms/legal page: none found (checked 2026-11-09 and again 2026-11-14). Only "Contact" (infos@pharmnet-dz.com) and "À propos" pages exist. 2026-11-14 recheck (logged out, manual browsing): sidebar has no CGU / Mentions légales / Confidentialité link; the bottom of the catalogue page has one line of plain text (no links) saying the interactions are a demonstration set. Evidence: 2 screenshots taken 2026-11-14 14:34 and 14:35, kept outside git (location to confirm with M2). "No terms page" is NOT permission (M2).
 - robots.txt (read 2026-11-09): "User-agent: *  Allow: /". Disallow only on private/admin paths (/administration, /admin-*, /mon-profil, /notifications, /tableau-de-bord, /connexion). /notice/ and /m-* are NOT disallowed. No Crawl-delay.
 - robots.txt covers pharmnet-dz.com only, not the supabase.co backend.
 - sitemap.xml: 7 public URLs only (home and public sections). No drug pages (/m-*), no notice files. The site publishes no public list of drug IDs.
