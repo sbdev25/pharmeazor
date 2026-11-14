@@ -1,5 +1,6 @@
 # src/pharmeazor/convert/nomenclature.py
 """Parse the ministry nomenclature .xlsx into a clean table (original wording kept)."""
+
 from __future__ import annotations
 
 import hashlib
