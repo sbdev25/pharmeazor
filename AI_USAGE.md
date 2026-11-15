@@ -34,3 +34,5 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-12 | M3 | Claude | Guided manual study of dzair-pharma page source, drafted site-notes section | Ran the view-source checks myself, pasted real output, verified the notes against it |
 | 2026-11-13 | M3 | Claude | Helped write MEDAlgérie notes section and align site decisions with M2's audit email | Checked robots.txt and terms page myself in the browser, reviewed git diff before committing |
 | 2026-11-13 | M1 | Claude | Drafted store/ingest.py and tests/test_ingest.py | Ran the tests, fixed 3 failing tests (wrong ScannedPdfError arguments, invalid format value, duplicate-HTML test), replaced my own cleaner with M4's clean_text, verified 170 passed |
+| 2026-11-14 | M5 | Claude | Design + draft of coverage-table generator and tests (issue #27) | Checked DB table/column names against the real DB, wrote evidence rows myself, ran tests and the script on real data |
+| 2026-11-15 | M5 | Claude | Wrote dictionary seed builder and tests (issue #25) | Ran tests on synthetic and real files, reviewed unmatched DCIs by hand, no ATC from memory |
