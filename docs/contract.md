@@ -37,8 +37,10 @@ Defined in `src/pharmeazor/store/models.py` (pydantic v2, `extra="forbid"`: unkn
 | `format` | `"html"` / `"pdf-text"` / `"pdf-scan"` / `"table"` | required | Kind of raw document (see section 4). |
 | `robots_status` | `"allowed"` / `"manual"` / `"n-a"` | required | Result of the source audit for this source. |
 | `license_notes` | str | `""` | Free-text reuse or licence notes. |
+| `source_version` | str or None | `None` | Optional (added 2026-11-17). Version or edition of the source document, free text, for example `ANSM Thésaurus, version 15 Sept 2023`. Set it whenever the source has a version date. It must stay visible in provenance and, later, in answers. |
 
 Empty strings for `drug_name`, `source_name` or `source_url` fail validation, and so does any unknown field name.
+Records created before `source_version` existed still validate (the field defaults to `None`).
 
 Illustrative example (made-up values, not a real collection):
 
