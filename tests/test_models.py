@@ -57,3 +57,22 @@ def test_unknown_field_rejected():
 def test_missing_required_field_rejected():
     with pytest.raises(ValidationError):
         DocumentRecord(drug_name="x")
+
+
+def test_source_version_defaults_to_none():
+    assert make().source_version is None
+
+
+def test_source_version_accepts_a_string():
+    rec = make(source_version="ANSM Thésaurus, version 15 Sept 2023")
+    assert rec.source_version == "ANSM Thésaurus, version 15 Sept 2023"
+
+
+def test_source_version_json_roundtrip():
+    rec = make(source_version="v1")
+    assert DocumentRecord.model_validate_json(rec.model_dump_json()) == rec
+
+
+def test_source_version_typo_still_rejected():
+    with pytest.raises(ValidationError):
+        make(source_versoin="typo")
