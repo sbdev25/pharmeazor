@@ -1,0 +1,8 @@
+Checked on: 2026-11-15, 11:28 PM
+
+Method: manual browser visit
+Checked by: M2
+Sites checked: anpp.dz footer, rcp.anpp.dz footer
+Result: no terms of use or legal notice link found on either site.
+Footer text seen on anpp.dz: Copyright © 2026 ANPP. All Rights Reserved
+Footer text seen on rcp.anpp.dz: © 2025 RCP. All Rights Reserved.
