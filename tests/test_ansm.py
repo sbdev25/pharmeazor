@@ -1,6 +1,3 @@
-# tests/test_ansm.py
-"""Tests for convert/ansm.py. All drug names and texts here are FICTIONAL."""
-
 import csv
 import io
 import re
@@ -9,14 +6,30 @@ from pathlib import Path
 import pymupdf
 import pytest
 
+from pharmeazor.convert import ansm as _ansm
 from pharmeazor.convert.ansm import (
     CSV_COLUMNS,
+    DEFAULT_VERSION,
     AnsmError,
-    parse_ansm_pages,
-    parse_ansm_pdf,
-    parse_ansm_tagged_pages,
     rows_to_csv_text,
 )
+from pharmeazor.convert.ansm_cli import main as cli_main
+
+# Fictional provenance, added to every call so older tests stay unchanged.
+_SRC = {"source_url": "https://example.invalid/fictional.pdf", "downloaded_at": "2026-01-01"}
+
+
+def parse_ansm_pages(pages, **kwargs):  # type: ignore[no-untyped-def]
+    return _ansm.parse_ansm_pages(pages, **{**_SRC, **kwargs})
+
+
+def parse_ansm_tagged_pages(pages, **kwargs):  # type: ignore[no-untyped-def]
+    return _ansm.parse_ansm_tagged_pages(pages, **{**_SRC, **kwargs})
+
+
+def parse_ansm_pdf(path, **kwargs):  # type: ignore[no-untyped-def]
+    return _ansm.parse_ansm_pdf(path, **{**_SRC, **kwargs})
+
 
 PAGE_COVER = "THESAURUS\nDES INTERACTIONS M\u00c9DICAMENTEUSES \nSEPTEMBRE 2023\n"
 PAGE_BLANK = " \n"
@@ -194,7 +207,7 @@ def test_empty_description_reported() -> None:
 
 def test_version_fields() -> None:
     default_rows, _ = parse_ansm_pages(PAGES)
-    assert default_rows[0].version == "SEPTEMBRE 2023"
+    assert default_rows[0].version == "15 Sept 2023"
     assert default_rows[0].version_note == ""
     rows, _ = parse_ansm_pages(PAGES, version_note="audit 2023-09-15")
     assert rows[0].version_note == "audit 2023-09-15"
@@ -455,3 +468,91 @@ def test_description_without_final_punctuation_is_reported() -> None:
     rows, report = parse_ansm_pages(pages)
     assert rows[0].description == "Texte coupe de la"
     assert [b.drug_b for b in report.unfinished_description_blocks] == ["B"]
+
+
+# ---------------------------------------------------------------------------
+# Provenance columns and CLI. Fictional data only.
+# ---------------------------------------------------------------------------
+
+
+def test_default_version_string() -> None:
+    assert DEFAULT_VERSION == "15 Sept 2023"
+
+
+def test_source_url_and_date_on_every_row() -> None:
+    rows, _ = parse_ansm_pages(PAGES)
+    assert all(r.source_url == _SRC["source_url"] for r in rows)
+    assert all(r.downloaded_at == _SRC["downloaded_at"] for r in rows)
+    assert CSV_COLUMNS[-2:] == ("source_url", "downloaded_at")
+    parsed = list(csv.DictReader(io.StringIO(rows_to_csv_text(rows), newline="")))
+    assert {p["source_url"] for p in parsed} == {_SRC["source_url"]}
+    assert {p["downloaded_at"] for p in parsed} == {_SRC["downloaded_at"]}
+
+
+def test_provenance_is_required() -> None:
+    with pytest.raises(TypeError):
+        _ansm.parse_ansm_pages(PAGES)  # type: ignore[call-arg]
+    with pytest.raises(ValueError):
+        parse_ansm_pages(PAGES, source_url="")
+    with pytest.raises(ValueError):
+        parse_ansm_pages(PAGES, downloaded_at="  ")
+
+
+def _make_fake_pdf(path: Path) -> None:
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        for y, size, text in [
+            (60, 8, "0"),
+            (90, 10, "ZORAXINE"),
+            (120, 8, "+ KALTRIMEX"),
+            (150, 7, "CONTRE-INDICATION"),
+            (180, 7, "Texte de 5 jours."),
+        ]:
+            page.insert_text((72, y), text, fontsize=size)
+        doc.save(str(path))
+
+
+def test_cli_writes_csv(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    pdf = tmp_path / "fake.pdf"
+    out = tmp_path / "out.csv"
+    _make_fake_pdf(pdf)
+    code = cli_main(
+        [
+            "--pdf", str(pdf),
+            "--out", str(out),
+            "--source-url", "https://example.invalid/x.pdf",
+            "--downloaded-at", "2026-01-01",
+        ]
+    )  # fmt: skip
+    assert code == 0
+    assert "rows: 1" in capsys.readouterr().out
+    parsed = list(csv.DictReader(out.open(encoding="utf-8-sig", newline="")))
+    assert parsed[0]["source_url"] == "https://example.invalid/x.pdf"
+    assert parsed[0]["downloaded_at"] == "2026-01-01"
+    assert parsed[0]["version"] == "15 Sept 2023"
+
+
+def test_cli_rejects_bad_date(tmp_path: Path) -> None:
+    with pytest.raises(SystemExit):
+        cli_main(
+            ["--pdf", "a.pdf", "--out", str(tmp_path / "o.csv"),
+             "--source-url", "u", "--downloaded-at", "today"]
+        )  # fmt: skip
+
+
+def test_cli_refuses_to_write_inside_git_tree(tmp_path: Path) -> None:
+    (tmp_path / ".git").mkdir()
+    code = cli_main(
+        ["--pdf", "a.pdf", "--out", str(tmp_path / "o.csv"),
+         "--source-url", "u", "--downloaded-at", "2026-01-01"]
+    )  # fmt: skip
+    assert code == 2
+    assert not (tmp_path / "o.csv").exists()
+
+
+def test_cli_missing_pdf_returns_error(tmp_path: Path) -> None:
+    code = cli_main(
+        ["--pdf", str(tmp_path / "nope.pdf"), "--out", str(tmp_path / "o.csv"),
+         "--source-url", "u", "--downloaded-at", "2026-01-01"]
+    )  # fmt: skip
+    assert code == 1
