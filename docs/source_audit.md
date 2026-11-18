@@ -44,14 +44,15 @@ No source is AUTOMATED. `robots_status` stays `manual` for all sources.
 ### 1. Ministry nomenclature
 - Teacher's claim: list page forbids automation via robots.txt. **Not confirmed on 2026-11-09.**
 - Date checked: 2026-11-09
-- Pages we need: https://www.miph.gov.dz/fr/liste-des-medicaments-enregistres-en-algerie/ and the .xlsx at /fr/wp-content/uploads/2025/09/liste-des-medicaments-enrgistres-2025.xlsx
+- Page of the current file: not recorded. The previous file came from https://www.miph.gov.dz/fr/liste-des-medicaments-enregistres-en-algerie/ (2025 file, 560 rows, SHA-256 8783a79f0b39d13391371fadfb597c5be35230c5bca417dea13ab929d7118e48, not the full nomenclature, superseded).
+- Current file (downloaded by hand 2026-11-18): https://www.miph.gov.dz/fr/wp-content/uploads/2026/09/clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx, national nomenclature at 31 August 2026, 1,252,820 bytes, SHA-256 950617aaf9fc1417be4fd9624a7f880c6aa753d91cbfa8d903a9646969c65dee. Details: data/raw/nomenclature/PROVENANCE.txt.
 - robots.txt exact lines (both hosts):
   User-agent: *
   Disallow:
 - Checker output: robots.txt of www.miph.gov.dz returned HTTP 200 (Yoast block: `User-agent: *`, empty `Disallow:`, sitemap https://miph.gov.dz/sitemap_index.xml); same result on miph.gov.dz. Checked 2026-11-09 (ministry_robots_2026-11-09.txt, ministry_nowww_robots_2026-11-09.txt). Empty Disallow means no paths are blocked for any bot; it is not a statement about reuse rights.
 - Terms: no terms or legal page found in footer (screenshot saved). Reuse unverified.
-- `license_notes`: Ministry of Pharmaceutical Industry list; no terms or legal page found 2026-11-09 (ministry_terms_2026-11-09.txt/.png); reuse conditions unverified; one file downloaded by hand; source and date recorded.
-- **Case 3 (conditions unclear).** robots.txt blocks nothing, but no terms exist, so we cannot say nothing forbids automation. Decision: MANUAL, minimal, study only. The file downloaded by hand is the name-normalization backbone (configs/nomenclature.csv). Never republish.
+- `license_notes`: Ministry of Pharmaceutical Industry list; no terms or legal page found 2026-11-09 (ministry_terms_2026-11-09.txt/.png); reuse conditions unverified; one file downloaded by hand (national nomenclature at 31 August 2026, downloaded 2026-11-18); source and date recorded.
+- **Case 3 (conditions unclear).** robots.txt blocked nothing on 2026-11-09 and no terms page was found, so we cannot say that nothing forbids automation. Decision: MANUAL, minimal, study only, never republish. The robots.txt and terms evidence is dated 2026-11-09 and was not repeated on the download date of the current file (2026-11-18). The file downloaded by hand is the name-normalization backbone (configs/nomenclature.csv, rebuilt from the 2026-08 file by the new parser: 5425 rows).
 - Open question for the teacher (via M1): "The project file says the ministry's robots.txt forbids automated access, but on 2026-11-09 it did not on either host for the list page and the .xlsx. Which page did you mean, and may we reuse the list in the project?" (still unanswered)
 
 ### 2. Pharm'Net
@@ -210,4 +211,4 @@ No source is AUTOMATED. `robots_status` stays `manual` for all sources.
 | ema_www_robots_2026-11-10.txt | robots.txt of www.ema.europa.eu (HTTP 200, same rules) | 2026-11-10 |
 | ema_note_2026-11-10.txt | M2 observation note on EMA | 2026-11-10 |
 | ema_page_2026-11-10.png | Screenshot of EMA page | 2026-11-10 |
-| ema_terms_2026-11-10.png | Screenshot of EMA legal notice | 2026-11-10 |git diff --stat docs/source_audit.md
+| ema_terms_2026-11-10.png | Screenshot of EMA legal notice | 2026-11-10 |
