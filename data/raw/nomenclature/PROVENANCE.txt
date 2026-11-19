@@ -1,29 +1,21 @@
-Source: Ministry of Pharmaceutical Industry (MIPH), list of registered medicines
-Page URL: https://www.miph.gov.dz/fr/liste-des-medicaments-enregistres-en-algerie/
-File URL: https://www.miph.gov.dz/fr/wp-content/uploads/2025/09/liste-des-medicaments-enrgistres-2025.xlsx
-File name: liste-des-medicaments-enrgistres-2025.xlsx
-Downloaded by hand by M2 on: 2026-11-11
-Size: 121,864 bytes
-SHA-256: 8783a79f0b39d13391371fadfb597c5be35230c5bca417dea13ab929d7118e48
-Sheets / rows (as observed): one sheet, Feuil1. openpyxl reports max_row 577 / max_column 25 (includes empty/formatted cells). pandas finds the header at row 17 (1-based) and 560 data rows x 8 columns.
-Date shown on the page or in the file (if any): "2025" appears in the file name and upload path; no other date seen.
-Columns (as in the source header): N, N-degree ENREGISTREMENT, CODE, DENOMINATION COMMUNE INTERNATIONALE, NOM DE MARQUE, FORME, DOSAGE, CONDITIONNEMENT.
-Not present in this sheet: route, class, dates. The task text asked for class and dates; they are not in the source and were not invented.
+=== CURRENT SOURCE (added 2026-11-17, corrected 2026-11-18) ===
+Source: Ministry of Pharmaceutical Industry (MIPH), national nomenclature of pharmaceutical products for human medicine
+Page URL: not recorded for this file (the previous file came from https://www.miph.gov.dz/fr/liste-des-medicaments-enregistres-en-algerie/)
+File URL: https://www.miph.gov.dz/fr/wp-content/uploads/2026/09/clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx
+File name: clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx
+Downloaded by hand by M2 on: 2026-11-18, about 10:47 local time (Algeria, UTC+1). The file was created on this machine at 2026-11-17 22:47:04 by the device clock, which is set to UTC-11; that equals 2026-11-18 09:47:04 UTC.
+Size: 1,252,820 bytes
+SHA-256: 950617aaf9fc1417be4fd9624a7f880c6aa753d91cbfa8d903a9646969c65dee
+File system modified time on this machine: 2026-11-09 09:46:50 (as shown; not verified as a server date)
+Sheets (as read by pandas with header=None):
+- "Nomenclature Aout 2026": 5441 rows x 36 columns. Title in the sheet: NOMENCLATURE NATIONALE DES PRODUITS PHARMACEUTIQUES A USAGE DE LA MEDECINE HUMAINE AU 31 AOUT 2026 ( 5425 DE ). Header at Excel row 16; 5425 data rows after it (parsed, matches the title).
+- "Non Renouveles " (the sheet name has a trailing space and an accent): 1503 rows x 18 columns. Title: LISTE DES PRODUITS PHARMACEUTIQUES A USAGE DE LA MEDECINE HUMAINE QUI N'ONT PAS FAIT L'OBJET DE RENOUVELLEMENT AU 31 AOUT 2026 ( 1491 DE ). Header at Excel row 12; 1491 rows after it (arithmetic from the sheet size, not parsed).
+- "Retraits": 2690 rows x 18 columns. Title: LISTE DES PRODUITS PHARMACEUTIQUES A USAGE DE LA MEDECINE HUMAINE FAISANT L'OBJET DE RETRAIT AU 31 AOUT 2026 ( 2679 DE ). Header at Excel row 11; 2679 rows after it (arithmetic from the sheet size, not parsed).
+Columns of the first sheet (as in the source header): N-degree, N-degree ENREGISTREMENT, CODE, DENOMINATION COMMUNE INTERNATIONALE, NOM DE MARQUE, FORME, DOSAGE, CONDITIONNEMENT, LISTE, P1, P2, OBS, LABORATOIRES DETENTEUR DE LA DECISION D'ENREGISTREMENT, PAYS DU LABORATOIRE DETENTEUR DE LA DECISION D'ENREGISTREMENT, DATE D'ENREGISTREMENT INITIAL, DATE D'ENREGISTREMENT FINAL, TYPE, STATUT, DUREE DE STABILITE.
+Meaning of "DE" in the sheet titles, of LISTE, P1, P2, TYPE and STATUT: not stated in the file; not interpreted here.
 Authority level: 2
 robots_status: manual
 Reuse: no terms page found (see docs/source_audit.md, source 1); reuse unverified. Question for the teacher is still open.
-Notes: single manual download, no automated access. Original xlsx unmodified and kept outside git.
-
-Parse check (2026-11-11): 560 data rows. 2 registration numbers appear twice in the source,
-kept as is, not merged:
-- 235/14 H 222/25 (Excel rows 427, 428; brand differs only by a double space)
-- 411/05 S 261/25 (Excel rows 119, 120; dosage 3MG vs 2,3MG)
-Not verified whether these are source errors. registration_number is not a unique key; use source_sheet_row.
-
-Derived file (added 2026-11-12): configs/nomenclature.csv, 560 rows x 11 columns, UTF-8 with BOM,
-produced by src/pharmeazor/convert/nomenclature.py. SHA-256 (verified identical to the local
-data/raw/nomenclature/nomenclature.csv): 47e3284e75469cbd4f32c5225f1ef3755765d46c9f9e9dd6abde9b80725c1396
-Each row carries source_file and source_sha256 columns.
-Source spelling variants kept as is, no correction: for example the same substance appears as
-"... TRIHYDRATE EXPRIME EN AMOXICILLINE" and "... TRIHYDRATEE EXPRIME EN AMOXICILLINE" (relevant for
-name normalization in week 2).
+Case 3 (unclear): manual, minimal, study only.
+Notes: single manual download, no automated access. Original xlsx unmodified and kept outside git in data/raw/nomenclature/.
+Derived file: configs/nomenclature.csv, produced by src/pharmeazor/convert/nomenclature.py from the first sheet only: 5425 rows, 23 columns, SHA-256 eb103b703e4aab1a4af8847399754d2f90acbd62ddfa389195686251135cde01. Whitespace trimmed only; codes (LISTE, P1, P2, TYPE, STATUT) kept as in the source. Sheets "Non Renouveles " and "Retraits" are not parsed. Replaces the earlier 560-row configs/nomenclature.csv (built from liste-des-medicaments-enrgistres-2025.xlsx, SHA-256 8783a79f0b39d13391371fadfb597c5be35230c5bca417dea13ab929d7118e48), which is superseded and must not be used; its provenance text is in git history. The derived table is committed in a separate PR (feat/config-nomenclature-2026).

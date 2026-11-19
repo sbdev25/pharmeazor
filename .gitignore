@@ -43,3 +43,10 @@ data/cache/*
 .idea/
 .DS_Store
 Thumbs.db
+# --- Data: hand-saved samples (files stay out of Git, manifest is committed) ---
+data/manual/*
+!data/manual/.gitkeep
+!data/manual/manifest*.csv
+
+# --- LibreOffice lock files ---
+.~lock.*
