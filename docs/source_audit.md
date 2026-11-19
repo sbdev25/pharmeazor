@@ -66,7 +66,7 @@ No source is AUTOMATED. `robots_status` stays `manual` for all sources.
 - Teacher's reply of 2026-11-14: small manual leaflet samples are accepted; excluding the demo interactions is accepted.
 - **Case 3 (conditions unclear).** robots.txt allows the tested pages, but no terms were found, the publisher is a private company, and reuse is unverified. Decision: MANUAL, small leaflet sample only, saved by hand outside Git with a manifest row each. Level 4. **Never use its interactions.**
 - `license_notes`: Private publisher (SARL E-SAHTI); no terms page found 2026-11-09, reuse unverified; site says interactions are demo data; manual sample only.
-- Open question for the teacher (via M1): May we automate sites that state no terms? (The question on a small manual sample is answered.)
+- Open question for the teacher (via M1): none left for Pharm'Net. The teacher's three-case rule of 2026-11-14 answers the automation question: with "no terms found" the evidence is unclear, so Pharm'Net, the ministry list and ANPP stay manual (case 3).
 
 ### 3. MEDAlgérie
 - Teacher's claim: written/verified by a health professionals committee; no API/download; registration offered. **Not confirmed on 2026-11-09:** login is not required to view product pages, and no API or download was seen.
