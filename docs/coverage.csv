@@ -1,0 +1,41 @@
+﻿N°,Classe,DCI,Nomenclature (Nomenclature Aout 2026),ANPP,ANSM Thésaurus,Pharm'Net,MEDAlgérie,dzair-pharma,DailyMed/EMA
+1,Antalgiques et anti-inflammatoires,paracétamol,89 rows / 37 brands,pending (M2 investigation),pending (parser not merged),leaflet found (image-based; needs OCR),not yet checked (no registration),not yet checked,not yet checked
+2,Antalgiques et anti-inflammatoires,ibuprofène,57 rows / 41 brands,pending (M2 investigation),pending (parser not merged),none found (manual check M3 2026-11-17),not yet checked (no registration),not yet checked,not yet checked
+3,Antalgiques et anti-inflammatoires,diclofénac,55 rows / 43 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+4,Antalgiques et anti-inflammatoires,kétoprofène,25 rows / 21 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+5,Antalgiques et anti-inflammatoires,naproxène,11 rows / 6 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+6,Antalgiques et anti-inflammatoires,acide acétylsalicylique,9 rows / 8 brands,pending (M2 investigation),pending (parser not merged),none found (manual check M3 2026-11-17),not yet checked (no registration),not yet checked,not yet checked
+7,Antalgiques et anti-inflammatoires,méloxicam,2 rows / 1 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+8,Antalgiques et anti-inflammatoires,piroxicam,22 rows / 16 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+9,Antalgiques et anti-inflammatoires,célécoxib,32 rows / 20 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+10,Antalgiques et anti-inflammatoires,tramadol,16 rows / 13 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+11,Antalgiques et anti-inflammatoires,paracétamol + codéine,none found (to verify),pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+12,Antalgiques et anti-inflammatoires,néfopam,1 rows / 1 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+13,Antibiotiques,amoxicilline,27 rows / 10 brands,pending (M2 investigation),pending (parser not merged),leaflet found (text PDF),not yet checked (no registration),not yet checked,not yet checked
+14,Antibiotiques,amoxicilline + acide clavulanique,none found (to verify),pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+15,Antibiotiques,céfixime,15 rows / 8 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+16,Antibiotiques,céfuroxime,15 rows / 9 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+17,Antibiotiques,ceftriaxone,3 rows / 3 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+18,Antibiotiques,azithromycine,21 rows / 15 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+19,Antibiotiques,clarithromycine,21 rows / 13 brands,pending (M2 investigation),pending (parser not merged),none found (manual check M3 2026-11-17),not yet checked (no registration),not yet checked,not yet checked
+20,Antibiotiques,ciprofloxacine,23 rows / 17 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+21,Antibiotiques,lévofloxacine,12 rows / 9 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+22,Antibiotiques,doxycycline,3 rows / 3 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+23,Antibiotiques,cotrimoxazole (sulfaméthoxazole + triméthoprime),none found (to verify),pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+24,Antibiotiques,métronidazole,33 rows / 25 brands,pending (M2 investigation),pending (parser not merged),none found (manual check M3 2026-11-17),not yet checked (no registration),not yet checked,not yet checked
+25,Antibiotiques,gentamicine,20 rows / 16 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+26,Antibiotiques,clindamycine,7 rows / 6 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+27,Antihypertenseurs,amlodipine,27 rows / 16 brands,pending (M2 investigation),pending (parser not merged),none found (manual check M3 2026-11-17),not yet checked (no registration),not yet checked,not yet checked
+28,Antihypertenseurs,nifédipine,none found (to verify),pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+29,Antihypertenseurs,périndopril,6 rows / 3 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+30,Antihypertenseurs,ramipril,20 rows / 7 brands,pending (M2 investigation),pending (parser not merged),leaflet found (image-based; needs OCR),not yet checked (no registration),not yet checked,not yet checked
+31,Antihypertenseurs,énalapril,2 rows / 1 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+32,Antihypertenseurs,losartan,12 rows / 8 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+33,Antihypertenseurs,valsartan,34 rows / 22 brands,pending (M2 investigation),pending (parser not merged),none found (manual check M3 2026-11-17),not yet checked (no registration),not yet checked,not yet checked
+34,Antihypertenseurs,bisoprolol,26 rows / 17 brands,pending (M2 investigation),pending (parser not merged),none found (manual check M3 2026-11-17),not yet checked (no registration),not yet checked,not yet checked
+35,Antihypertenseurs,aténolol,5 rows / 4 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+36,Antihypertenseurs,nébivolol,4 rows / 3 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+37,Antihypertenseurs,hydrochlorothiazide,none found (to verify),pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+38,Antihypertenseurs,indapamide,4 rows / 4 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+39,Antihypertenseurs,spironolactone,2 rows / 2 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
+40,Antihypertenseurs,méthyldopa,3 rows / 3 brands,pending (M2 investigation),pending (parser not merged),not yet checked,not yet checked (no registration),not yet checked,not yet checked
