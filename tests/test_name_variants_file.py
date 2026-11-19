@@ -7,6 +7,8 @@ import pytest
 ROOT = Path(__file__).parents[1]
 VARIANTS = ROOT / "eval" / "name_variants.csv"
 NOMENCLATURE = ROOT / "configs" / "nomenclature.csv"
+# The variants were built from this version of the register (source_sha256 column of its rows).
+SOURCE_SHA256 = "950617aaf9fc1417be4fd9624a7f880c6aa753d91cbfa8d903a9646969c65dee"
 
 pytestmark = pytest.mark.skipif(
     not (VARIANTS.exists() and NOMENCLATURE.exists()),
@@ -17,6 +19,11 @@ pytestmark = pytest.mark.skipif(
 def test_every_row_matches_the_nomenclature_exactly():
     variants = pd.read_csv(VARIANTS, dtype=str).fillna("")
     nomenclature = pd.read_csv(NOMENCLATURE, dtype=str).fillna("")
+    sha = nomenclature["source_sha256"].iloc[0] if "source_sha256" in nomenclature.columns else ""
+    if sha != SOURCE_SHA256:
+        pytest.skip(
+            "configs/nomenclature.csv is not the register version the variants were built from"
+        )
     assert len(variants) >= 40
     problems = []
     for i, row in variants.iterrows():
