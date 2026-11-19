@@ -1,4 +1,4 @@
-# tests/test_ocr.py
+
 """Tests for pharmeazor.convert.ocr. All PDFs are built here; text is fictional.
 
 Tests that need the Tesseract binary are skipped when it (or the French
@@ -202,15 +202,6 @@ def test_mixed_pdf_keeps_embedded_text(tmp_path: Path) -> None:
 
 
 @needs_tesseract
-@pytest.mark.skipif(
-    not (
-        os.environ.get("PHARMEAZOR_ARABIC_FONT")
-        and Path(os.environ["PHARMEAZOR_ARABIC_FONT"]).is_file()
-        and _tesseract_ok(["fra", "ara"])
-    ),
-    reason="needs PHARMEAZOR_ARABIC_FONT (a .ttf with Arabic) and the 'ara' pack",
-)
-@needs_tesseract
 def test_hidden_text_layer_uses_ocr(tmp_path: Path) -> None:
     # Create an image containing readable text.
     source = pymupdf.open()
@@ -250,6 +241,15 @@ def test_hidden_text_layer_uses_ocr(tmp_path: Path) -> None:
     assert "5 jours" in _norm(text)
 
 
+@needs_tesseract
+@pytest.mark.skipif(
+    not (
+        os.environ.get("PHARMEAZOR_ARABIC_FONT")
+        and Path(os.environ["PHARMEAZOR_ARABIC_FONT"]).is_file()
+        and _tesseract_ok(["fra", "ara"])
+    ),
+    reason="needs PHARMEAZOR_ARABIC_FONT (a .ttf with Arabic) and the 'ara' pack",
+)
 def test_french_and_arabic_page(tmp_path: Path) -> None:
     font = os.environ["PHARMEAZOR_ARABIC_FONT"]
     tmp = pymupdf.open()

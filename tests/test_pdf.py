@@ -27,7 +27,7 @@ from pharmeazor.convert.pdf import (
     extract_tables,
     split_pages,
 )
-
+# Fictional sentences, each well above MIN_TEXT_CHARS (30).
 TEXT_1 = "Exemple fictif : prendre 3 g par jour " "pendant 5 jours."
 TEXT_2 = "Deuxieme page fictive : 500 mg deux fois " "par jour, 10 comprimes."
 TEXT_3 = "Troisieme page fictive : duree maximale " "7 jours, 1 g par prise."
@@ -297,3 +297,50 @@ def test_extract_tables_rejects_page_out_of_range(
 
     with pytest.raises(ValueError):
         extract_tables(pdf, 5)
+
+
+def test_full_page_image_with_render_mode_3_text_is_scan(tmp_path):
+    pdf_path = tmp_path / "hidden_render_mode.pdf"
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+
+    image = Image.new("RGB", (100, 100), "white")
+    image_path = tmp_path / "page.png"
+    image.save(image_path)
+
+    page.insert_image(page.rect, filename=str(image_path))
+    page.insert_text(
+        (72, 100),
+        "This is a sufficiently long invisible text for testing.",
+        fontsize=12,
+        render_mode=3,
+    )
+
+    doc.save(pdf_path)
+    doc.close()
+
+    assert detect_page_kinds(pdf_path) == ["scan"]
+
+
+def test_full_page_image_with_visible_text_is_text(tmp_path):
+    pdf_path = tmp_path / "visible_text.pdf"
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+
+    image = Image.new("RGB", (100, 100), "white")
+    image_path = tmp_path / "page.png"
+    image.save(image_path)
+
+    page.insert_image(page.rect, filename=str(image_path))
+    page.insert_text(
+        (72, 100),
+        "This is a sufficiently long visible text for testing.",
+        fontsize=12,
+    )
+
+    doc.save(pdf_path)
+    doc.close()
+
+    assert detect_page_kinds(pdf_path) == ["text"]

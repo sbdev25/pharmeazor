@@ -164,7 +164,7 @@ def _has_visible_text(page: pymupdf.Page) -> bool:
     for block in data["blocks"]:
         for line in block.get("lines", []):
             for span in line.get("spans", []):
-                if span.get("text", "").strip() and span.get("alpha", 255) > 0:
+                if span.get("text", "").strip() and span["alpha"] > 0:
                     return True
 
     return False
