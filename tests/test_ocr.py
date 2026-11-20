@@ -1,4 +1,4 @@
-
+# tests/test_ocr.py
 """Tests for pharmeazor.convert.ocr. All PDFs are built here; text is fictional.
 
 Tests that need the Tesseract binary are skipped when it (or the French
