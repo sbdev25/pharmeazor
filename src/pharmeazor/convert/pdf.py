@@ -41,6 +41,10 @@ logger = logging.getLogger(__name__)
 # comparing the per-page counts of text pages and scan pages (see Step 4).
 MIN_TEXT_CHARS = 30
 
+# A large image covering most of a page is a strong scan indicator.
+# Small logos and icons should not trigger OCR.
+MIN_PAGE_IMAGE_COVERAGE = 0.50
+
 # Page marker: on its own line, before the text of each page.
 # n is 1-based and is the physical page index (as in a PDF viewer),
 # not the printed page label. Parse it only with PAGE_MARKER_RE.
@@ -142,6 +146,52 @@ def _classify(text: str) -> PageKind:
     return "text" if _count_non_whitespace(text) >= MIN_TEXT_CHARS else "scan"
 
 
+def _page_image_coverage(page: pymupdf.Page) -> float:
+    """Estimate how much of the page is covered by placed images."""
+    page_area = page.rect.get_area()
+    if page_area <= 0:
+        return 0.0
+
+    image_area = 0.0
+    for image in page.get_images(full=True):
+        xref = image[0]
+        if not xref:
+            continue
+
+        for rect in page.get_image_rects(xref):
+            visible_rect = rect & page.rect
+            if not visible_rect.is_empty:
+                image_area += visible_rect.get_area()
+
+    return min(image_area / page_area, 1.0)
+
+
+def _has_visible_text(page: pymupdf.Page) -> bool:
+    """Return True if the page contains at least one visible text span.
+
+    Requires a PyMuPDF version whose text spans expose the ``alpha`` field.
+    """
+    data = page.get_text("dict")
+    for block in data["blocks"]:
+        for line in block.get("lines", []):
+            for span in line.get("spans", []):
+                text = span.get("text", "").strip()
+                if not text:
+                    continue
+
+                alpha = span.get("alpha")
+                if alpha is None:
+                    raise RuntimeError(
+                        "Incompatible PyMuPDF version: text spans must expose "
+                        "the 'alpha' field. Please upgrade PyMuPDF."
+                    )
+
+                if alpha > 0:
+                    return True
+
+    return False
+
+
 def read_pages(path: str | Path) -> tuple[Path, list[str]]:
     """Return the path and the raw text layer of every page, unchanged."""
     pdf_path, doc = _open_document(path)
@@ -154,9 +204,38 @@ def read_pages(path: str | Path) -> tuple[Path, list[str]]:
 
 
 def detect_page_kinds(path: str | Path) -> list[PageKind]:
-    """Return "text" or "scan" for each page (index 0 is page 1)."""
-    _, texts = read_pages(path)
-    return [_classify(text) for text in texts]
+    """Return "text" or "scan" for each page (index 0 is page 1).
+
+    Pages with a large image and only invisible OCR text are classified
+    as "scan", even if their extracted text exceeds MIN_TEXT_CHARS.
+    """
+    pdf_path, doc = _open_document(path)
+    try:
+        kinds: list[PageKind] = []
+
+        for page in doc:
+            text = page.get_text("text")
+
+            # No meaningful text layer: definitely a scan.
+            if _count_non_whitespace(text) < MIN_TEXT_CHARS:
+                kinds.append("scan")
+                continue
+
+            image_coverage = _page_image_coverage(page)
+            has_visible_text = _has_visible_text(page)
+
+            # A large page image combined with an invisible text layer
+            # indicates a scanned page with hidden OCR text.
+            if image_coverage >= MIN_PAGE_IMAGE_COVERAGE and not has_visible_text:
+                kinds.append("scan")
+            else:
+                kinds.append("text")
+
+        return kinds
+    except Exception as exc:
+        raise CorruptPdfError(f"Cannot classify PDF pages: {pdf_path} ({exc})") from exc
+    finally:
+        doc.close()
 
 
 def detect_pdf_kind(path: str | Path) -> PdfKind:
@@ -192,11 +271,16 @@ def convert_pdf(path: str | Path) -> str:
     Raises:
         PdfNotFoundError, NotAPdfError, EncryptedPdfError, CorruptPdfError,
         EmptyPdfError: the file cannot be used.
-        ScannedPdfError: at least one page has no text layer. The caller
+        ScannedPdfError: at least one page needs OCR, including pages with
+        a large page image and an invisible OCR text layer. The caller
         should call ocr_pdf instead (see detect_pdf_kind).
     """
     pdf_path, texts = read_pages(path)
-    scan_pages = [number for number, text in enumerate(texts, start=1) if _classify(text) == "scan"]
+
+    # The PDF is opened again by detect_page_kinds to inspect image coverage
+    # and text visibility. This is acceptable for now.
+    kinds = detect_page_kinds(pdf_path)
+    scan_pages = [number for number, kind in enumerate(kinds, start=1) if kind == "scan"]
     if scan_pages:
         logger.warning("%s: scan pages %s", pdf_path, scan_pages)
         raise ScannedPdfError(pdf_path, scan_pages, len(texts))
