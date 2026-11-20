@@ -38,6 +38,8 @@ def saved(tmp_path):
     (tmp_path / "a.pdf").write_bytes(b"fictional bytes A")
     (tmp_path / "b.pdf").write_bytes(b"fictional bytes B")
     (tmp_path / "c.pdf").write_bytes(b"fictional bytes C")
+    (tmp_path / "d.pdf").write_bytes(b"fictional bytes D")
+    (tmp_path / "e.pdf").write_bytes(b"fictional bytes E")
     manifest = tmp_path / "manifest.csv"
     write_manifest(
         manifest,
@@ -45,6 +47,8 @@ def saved(tmp_path):
             row("a.pdf", "paracétamol"),
             row("b.pdf", "amoxicilline + acide clavulanique", source_version="version 01"),
             row("c.pdf", "paracétamol", source="dzair-pharma"),
+            row("d.pdf", "amoxicilline"),
+            row("e.pdf", "losartan + hydrochlorothiazide"),
         ],
     )
     return tmp_path, manifest
@@ -81,6 +85,26 @@ def test_drug_name_ignores_accents_and_case(saved):
     base, manifest = saved
     assert len(pharmnet.collect("PARACETAMOL", manifest, base)) == 1
     assert len(pharmnet.collect("  Paracétamol ", manifest, base)) == 1
+
+
+def test_a_drug_does_not_return_the_combination_that_contains_it(saved):
+    base, manifest = saved
+    single = pharmnet.collect("amoxicilline", manifest, base)
+    assert [raw for raw, _ in single] == [b"fictional bytes D"]
+    assert all(rec.drug_name == "amoxicilline" for _, rec in single)
+    combo = pharmnet.collect("amoxicilline + acide clavulanique", manifest, base)
+    assert [raw for raw, _ in combo] == [b"fictional bytes B"]
+    assert pharmnet.collect("losartan", manifest, base) == []
+    assert pharmnet.collect("hydrochlorothiazide", manifest, base) == []
+    both = pharmnet.collect("losartan + hydrochlorothiazide", manifest, base)
+    assert [raw for raw, _ in both] == [b"fictional bytes E"]
+
+
+def test_a_combination_alone_is_not_returned_for_its_first_drug(tmp_path):
+    (tmp_path / "a.pdf").write_bytes(b"x")
+    manifest = tmp_path / "manifest.csv"
+    write_manifest(manifest, [row("a.pdf", "amoxicilline + acide clavulanique")])
+    assert pharmnet.collect("amoxicilline", manifest, tmp_path) == []
 
 
 def test_other_sources_and_unknown_drugs_give_nothing(saved):
