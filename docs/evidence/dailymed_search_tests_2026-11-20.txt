@@ -1,0 +1,40 @@
+Checked on: 2026-11-20
+Method: manual browser search on https://dailymed.nlm.nih.gov/dailymed/ (no script, no tool)
+Checked by: M2
+Note: "0 results" means 0 results for that query on that date. It does not mean the drug is unavailable or unregistered.
+
+== paracetamol ==
+Query "ACETAMINOPHEN": 3 results
+
+== acide acetylsalicylique ==
+Query "ASPIRIN": 4 results
+
+== ibuprofene ==
+Query "IBUPROFEN": 1 result
+
+== clarithromycine ==
+Query "CLARITHROMYCIN": 5 results
+
+== amoxicilline ==
+Query "AMOXICILLIN": 1 result
+
+== valsartan ==
+Query "VALSARTAN": 4 results
+
+== amlodipine ==
+Query "AMLODIPINE": 1 result
+
+== bisoprolol ==
+Query "BISOPROLOL": 2 results
+
+== ketoprofene ==
+Query "KETOPROFEN": 1 result
+
+== azithromycine ==
+Query "AZITHROMYCIN": 2 results
+
+== ramipril ==
+Query "RAMIPRIL": 1 result
+
+== metronidazole ==
+Query "METRONIDAZOLE": 3 results
