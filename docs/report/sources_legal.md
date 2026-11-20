@@ -3,7 +3,7 @@
 Author: M2. Status: draft of 2026-11-15, corrected 2026-11-18 for the new ministry file. It rests on docs/source_audit.md and docs/anpp_finding.md, and will change when the teacher answers the open questions in section 6.
 ## 1. Purpose and method
 
-Pharmeazor builds a knowledge base from drug documents that other people publish. This chapter records, for each of the 7 sources, what we checked before using it, what we found, and why we collect it by hand or not at all.
+Pharmeazor builds a knowledge base from drug documents that other people publish. This chapter records, for each of the 8 sources (the audit groups DailyMed and EMA in one row), what we checked before using it, what we found, and why we collect it by hand or not at all.
 
 For every source we looked at four things, on a stated date, and saved the evidence in `docs/evidence/`:
 - the `robots.txt` of each host (copy of the file or screenshot);
@@ -16,7 +16,7 @@ We applied the teacher's three-case rule (reply of 2026-11-14):
 | Case | Situation | What we do |
 |---|---|---|
 | 1 | robots.txt or terms forbid automation | Manual collection, few documents; keep source, URL and date |
-| 2 | Nothing forbids it | Limited, respectful automation (cache, 1-3 s delay, no heavy crawling) with dated copies of robots.txt and terms in docs/evidence/ |
+| 2 | Nothing forbids it | Limited, respectful automation (cache, 1-3 s delay, no heavy crawling); M1 reviews any script first; dated copies of robots.txt and terms in docs/evidence/ |
 | 3 | Conditions unclear | Manual, minimal, study only, never republish, always show source and date |
 
 Two principles guided the readings:
@@ -42,8 +42,9 @@ No source is classified as automated, so no collector makes a live HTTP request.
 
 **ANPP (rcp.anpp.dz).** On 2026-11-10 robots.txt blocked nothing relevant (empty `Disallow:` on rcp.anpp.dz; only `/wp-admin/` on anpp.dz). No terms or legal link was found in the footers on 2026-11-10 and again on 2026-11-15, and both footers say "All Rights Reserved". We could not say that nothing forbids automation, so the source is case 3. It is also our only candidate for level 1, which is why we did not take a risk on it. We collected by hand (section 5).
 
-**Ministry nomenclature.** robots.txt was empty on both hosts (2026-11-09) and no terms page was found. The teacher's project file said the list page forbids robots; our own check did not confirm it. Case 3. We first downloaded a 560-row list (2026-11-11), which turned out not to be the full nomenclature and is superseded. The current file is the national nomenclature at 31 August 2026, downloaded by hand on 2026-11-18 (5425 rows in the main sheet; provenance in data/raw/nomenclature/PROVENANCE.txt). The robots.txt and terms evidence dates from 2026-11-09 and was not repeated on the download date. The table derived from it is used for name normalization only; it contains no posology, indications or side effects. The file also has two more sheets (not renewed, withdrawn products) that are not parsed yet.
-**ANSM Thésaurus.** robots.txt allows everything. The legal notice does not restrict automated access in the text we copied; it sets reuse conditions: no alteration, meaning not distorted, source and date of last update stated. That makes it case 2. We still downloaded the one PDF by hand (version of 15 September 2023, 263 pages). ANSM says this is the last version. The teacher accepted its use if the version date stays visible.
+**Ministry nomenclature.** robots.txt was empty on both hosts (2026-11-09) and no terms page was found. The teacher's project file said the list page forbids robots; our own check did not confirm it. Case 3. The file used is the national nomenclature at 31 August 2026, downloaded by hand on 2026-11-18 (5425 rows in the main sheet; provenance in data/raw/nomenclature/PROVENANCE.txt). The robots.txt and terms evidence dates from 2026-11-09 and was not repeated on the download date. The table derived from it is used for name normalization only; it contains no posology, indications or side effects. The file also has two more sheets (not renewed, withdrawn products) that are not parsed yet.
+
+**ANSM Thésaurus.** robots.txt allows everything. The legal notice, as we read it on 2026-11-10 (screenshot ansm_legal_2026-11-10.png), does not restrict automated access; it sets reuse conditions: no alteration, meaning not distorted, source and date of last update stated. That makes it case 2. We still downloaded the one PDF by hand (version of 15 September 2023, 263 pages). An ANSM LinkedIn post (https://www.linkedin.com/posts/th%C3%A9saurus-des-interactions-m%C3%A9dicamenteuses-share-7491513178405707776-6KFb/; post date not read, about 2026-08-07 judging by the post ID) says this is the last version. We have not verified this on ansm.sante.fr. The teacher accepted its use if the version date stays visible.
 
 **DailyMed.** The root `/robots.txt` redirects to an HTML page, so there is no standard robots.txt; a non-standard file at `/dailymed/robots.txt` says `Disallow: /archives/`. The NLM web policies say non-government content may be protected, and labels are submitted by companies. Case 3.
 
@@ -57,7 +58,7 @@ No source is classified as automated, so no collector makes a live HTTP request.
 
 ## 4. What we did not do
 
-- No live collection from any source; no collector script was written.
+- No document was collected by script. A robots.txt checker (scripts/check_robots.py) sent a few single requests to robots.txt files and policy pages on 2026-11-09 and 2026-11-10; every document was opened and saved by hand in the browser.
 - No registration or account creation (MEDAlgérie, EMA API).
 - No use of an API (DailyMed, EMA, dzair-pharma `/api/`).
 - No workaround of any robots.txt, terms, login or limit.
@@ -68,6 +69,8 @@ No source is classified as automated, so no collector makes a live HTTP request.
 Method: searches typed by hand in the public search page, results opened one at a time, PDFs saved by hand. No login, CAPTCHA or rate-limit message appeared. Full log: `docs/evidence/anpp_search_tests_2026-11-15.txt`.
 
 Results for the 10 pilot drugs: 7 found, 3 not found (0 results for the queries listed; this does not mean the drug is unregistered); 17 unique RCP documents. All have selectable text, and none is a scanned PDF. Each document title reads "Résumé des caractéristiques du produit". The reserves were also tested: ketoprofene found (1 document), azithromycine not found.
+
+Plain and combination documents (from the "notes" column of the manifest, plus our reading of the composition section of XAMADOL; other documents not tagged "combination" have not been checked against their composition section): paracetamol 5 documents (3 tagged combination: PANADOL EXTRA, RYNZA, XAMADOL), ibuprofene 1, acide acetylsalicylique 1, metronidazole 4 (2 tagged combination), valsartan 2 (both tagged combination with amlodipine, so no plain valsartan document), bisoprolol 2, amlodipine 2. Of the 17 documents, 7 are tagged combination. Valsartan therefore has no plain RCP in our sample, which matters for questions about the single substance.
 
 The collection stayed small and manual as case 3 requires. It exceeded our own target of 2-3 documents per drug for paracetamol, metronidazole and amlodipine, because the result lists were short.
 Brand names used in some of the queries came from the superseded 560-row list; the DCI queries and the 17 documents are not affected.
@@ -81,9 +84,10 @@ Brand names used in some of the queries came from the superseded 560-row list; t
   2. May we reuse the national nomenclature list downloaded by hand?
   3. MEDAlgérie: may we register for a sample, or stay without one?
   4. dzair-pharma: drop it, or ask the publisher for written permission?
-  5. May we automate sites that state no terms?
-  6. Is a pilot of 10 drugs acceptable for the requirement "3 sources including 1 official"?
-  7. What do the nomenclature columns LISTE, P1, P2, TYPE, STATUT and the sheets of not renewed and withdrawn products mean, and how should we treat them?
+  5. Is a pilot of 10 drugs acceptable for the requirement "3 sources including 1 official"?
+  6. What do the nomenclature columns LISTE, P1, P2, TYPE, STATUT and the sheets of not renewed and withdrawn products mean, and how should we treat them?
+
+The Pharm'Net question is closed: the teacher's three-case rule of 2026-11-14 answers it (case 3).
 
 ## 7. Rules for the system
 
