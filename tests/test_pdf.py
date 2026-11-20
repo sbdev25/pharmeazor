@@ -1,4 +1,4 @@
-﻿# tests/test_pdf.py
+# tests/test_pdf.py
 """Tests for pharmeazor.convert.pdf.
 
 All PDFs are built inside the tests with PyMuPDF (no binary files in Git).
@@ -75,7 +75,7 @@ def test_numbers_and_units_are_unchanged(tmp_path: Path) -> None:
 
 
 def test_accents_are_kept(tmp_path: Path) -> None:
-    text = "Texte fictif accentu├⌐ : ├⌐t├⌐, ├á jeun, 2 fois par jour."
+    text = "Texte fictif accentué : été, à jeun, 2 fois par jour."
     pdf = make_pdf(tmp_path / "accents.pdf", [text])
     assert text in convert_pdf(pdf)
 
@@ -120,6 +120,99 @@ def test_mixed_pdf_is_mixed(tmp_path: Path) -> None:
         convert_pdf(pdf)
     assert info.value.scan_pages == [2]
     assert info.value.total_pages == 3
+
+
+def test_full_page_image_with_hidden_text_is_scan(tmp_path: Path) -> None:
+    doc = pymupdf.open()
+    page = doc.new_page()
+
+    page.insert_image(page.rect, stream=_image_bytes())
+    page.insert_text(
+        (72, 100),
+        TEXT_1,
+        fontsize=11,
+        fill_opacity=0,
+    )
+
+    pdf = tmp_path / "hidden_text.pdf"
+    doc.save(str(pdf))
+    doc.close()
+
+    assert detect_page_kinds(pdf) == ["scan"]
+    assert detect_pdf_kind(pdf) == "pdf-scan"
+
+    with pytest.raises(ScannedPdfError):
+        convert_pdf(pdf)
+
+
+def test_small_image_does_not_trigger_scan_classification(
+    tmp_path: Path,
+) -> None:
+    doc = pymupdf.open()
+    page = doc.new_page()
+
+    page.insert_text((72, 100), TEXT_1, fontsize=11)
+    page.insert_image(
+        pymupdf.Rect(20, 20, 50, 50),
+        stream=_image_bytes(),
+    )
+
+    pdf = tmp_path / "small_image.pdf"
+    doc.save(str(pdf))
+    doc.close()
+
+    assert detect_page_kinds(pdf) == ["text"]
+
+
+def test_full_page_image_with_render_mode_3_text_is_scan(
+    tmp_path: Path,
+) -> None:
+    pdf = tmp_path / "hidden_render_mode.pdf"
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+
+    image = Image.new("RGB", (100, 100), "white")
+    image_path = tmp_path / "page.png"
+    image.save(image_path)
+
+    page.insert_image(page.rect, filename=str(image_path))
+    page.insert_text(
+        (72, 100),
+        "This is a sufficiently long invisible text for testing.",
+        fontsize=12,
+        render_mode=3,
+    )
+
+    doc.save(str(pdf))
+    doc.close()
+
+    assert detect_page_kinds(pdf) == ["scan"]
+
+
+def test_full_page_image_with_visible_text_is_text(
+    tmp_path: Path,
+) -> None:
+    pdf = tmp_path / "visible_text.pdf"
+
+    doc = pymupdf.open()
+    page = doc.new_page()
+
+    image = Image.new("RGB", (100, 100), "white")
+    image_path = tmp_path / "page.png"
+    image.save(image_path)
+
+    page.insert_image(page.rect, filename=str(image_path))
+    page.insert_text(
+        (72, 100),
+        "This is a sufficiently long visible text for testing.",
+        fontsize=12,
+    )
+
+    doc.save(str(pdf))
+    doc.close()
+
+    assert detect_page_kinds(pdf) == ["text"]
 
 
 # ---------- errors ----------

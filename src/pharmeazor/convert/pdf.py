@@ -167,13 +167,28 @@ def _page_image_coverage(page: pymupdf.Page) -> float:
 
 
 def _has_visible_text(page: pymupdf.Page) -> bool:
-    """Return True if the page contains at least one visible text span."""
+    """Return True if the page contains at least one visible text span.
+
+    Requires a PyMuPDF version whose text spans expose the ``alpha`` field.
+    """
     data = page.get_text("dict")
     for block in data["blocks"]:
         for line in block.get("lines", []):
             for span in line.get("spans", []):
-                if span.get("text", "").strip() and span["alpha"] > 0:
+                text = span.get("text", "").strip()
+                if not text:
+                    continue
+
+                alpha = span.get("alpha")
+                if alpha is None:
+                    raise RuntimeError(
+                        "Incompatible PyMuPDF version: text spans must expose "
+                        "the 'alpha' field. Please upgrade PyMuPDF."
+                    )
+
+                if alpha > 0:
                     return True
+
     return False
 
 
