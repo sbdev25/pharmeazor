@@ -20,6 +20,13 @@ What this module does NOT do (by design):
 - No handling of right-to-left text. Tesseract returns Arabic in logical
   order. We never reverse, reorder, or normalize it.
 
+Arabic status: UNVERIFIED. The Arabic test in tests/test_ocr.py is skipped
+unless PHARMEAZOR_ARABIC_FONT and the 'ara' language pack are available, so
+no automatic result exists. Do not assume Arabic output is correct (letters,
+Arabic-Indic digits, word order) until the manual check recorded in
+docs/ocr_arabic_status.md has been done. Never use Arabic OCR text as a
+drug fact without a human check.
+
 Tesseract is found at call time, not at import time, so this module can be
 imported on a machine without Tesseract.
 """

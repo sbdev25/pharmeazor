@@ -28,3 +28,4 @@ class DocumentRecord(BaseModel):
     format: DocFormat
     robots_status: RobotsStatus
     license_notes: str = ""
+    source_version: str | None = None

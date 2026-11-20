@@ -1,0 +1,59 @@
+Checked on: 2026-11-15
+Method: manual browser search on https://rcp.anpp.dz/ (no script, no tool)
+Checked by: M2
+Note: "0 results" means 0 results for that query on that date. It does not mean the drug is unregistered.
+
+== paracetamol ==
+Query "paracétamol": 0 results
+Query "paracetamol": 0 results
+Query "PARACETAMOL": 5 results (DOLIPRANE 2,4; PANADOL 1G; PANADOL EXTRA; RYNZA; XAMADOL)
+Query "DOLIPRANE": 7 results
+Query "doliprane": 7 results
+Sanity check "PARACETAMOL" after the 0-result drugs: search page worked normally
+
+== ibuprofene ==
+Query "IBUPROFENE": 1 result
+Query "ADFEN": 0 results
+Query "XYDOL": 0 results
+Query "ROVIL": 0 results
+
+== acide acetylsalicylique ==
+Query "ACIDE ACETYLSALICYLIQUE": 1 result
+Query "ASPIRINE": 1 result
+Query "ASPEGIC": 0 results
+
+== clarithromycine ==
+Query "CLARITHROMYCINE": 0 results
+Query "CLARITHROMYCINE NS": 0 results
+Query "CLARITHROMYCIN": 0 results
+
+== metronidazole ==
+Query "METRONIDAZOLE": 4 results
+
+== amoxicilline ==
+Query "AMOXICILLINE": 0 results
+Query "BIOPAMOX": 0 results
+Query "AMODEX": 0 results
+Query "AMOXICILLIN": 0 results
+
+== ramipril ==
+Query "RAMIPRIL": 0 results
+Query "TANATRIL": 0 results
+Query "TRIATEC": 0 results
+Query "RAMIPRIL BEKER": 0 results
+
+== valsartan ==
+Query "VALSARTAN": 2 results
+
+== bisoprolol ==
+Query "BISOPROLOL": 2 results
+
+== amlodipine ==
+Query "AMLODIPINE": 4 results (2 already counted under valsartan)
+
+== reserves ==
+Query "AZITHROMYCINE": 0 results
+Query "AZITHROMYCINE BEKER": 0 results
+Query "ZITROMICINE": 0 results
+Query "ZOTRIX": 0 results
+Query "KETOPROFENE": 1 result

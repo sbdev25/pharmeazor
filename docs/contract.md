@@ -37,8 +37,10 @@ Defined in `src/pharmeazor/store/models.py` (pydantic v2, `extra="forbid"`: unkn
 | `format` | `"html"` / `"pdf-text"` / `"pdf-scan"` / `"table"` | required | Kind of raw document (see section 4). |
 | `robots_status` | `"allowed"` / `"manual"` / `"n-a"` | required | Result of the source audit for this source. |
 | `license_notes` | str | `""` | Free-text reuse or licence notes. |
+| `source_version` | str or None | `None` | Optional (added 2026-11-17). Version or edition of the source document, free text, for example `ANSM Thésaurus, version 15 Sept 2023`. Set it whenever the source has a version date. It must stay visible in provenance and, later, in answers. |
 
 Empty strings for `drug_name`, `source_name` or `source_url` fail validation, and so does any unknown field name.
+Records created before `source_version` existed still validate (the field defaults to `None`).
 
 Illustrative example (made-up values, not a real collection):
 
@@ -124,3 +126,62 @@ ocr_pdf_with_report(path, langs=("fra", "ara"), *, pages=None) -> tuple[str, lis
 - Errors: `TesseractNotFoundError`, `MissingLanguageError` and `OcrFailedError`, all subclasses of `OcrError`, which is a subclass of `PdfError`. Callers catch `PdfError`.
 - There is no cleaning and no digit repair here. That belongs to `clean.py`. OCR can misread digits, so scanned documents are stored as `pdf-scan` and their numbers need extra care in the number check.
 - Known gap: Arabic OCR is untested (the test needs a font file).
+
+## 6. Ingest API
+
+Implemented in `src/pharmeazor/store/ingest.py` (by M1). This is the only code that writes to `data/` and to the database. Collectors never do either (see sections 1 and 3).
+
+### 6.1 Entry point
+
+```python
+ingest_document(conn, raw_bytes: bytes, record: DocumentRecord, data_dir="data") -> IngestResult
+```
+
+- `conn` is an open connection from `store.db.connect(db_path)`.
+- `raw_bytes` is the original file, exactly as collected.
+- `record` is the collector's `DocumentRecord`. Collectors leave `doc_id` empty (section 1). Ingest always overwrites it with `"doc_" + hash[:12]`.
+- `IngestResult(status, doc_id, reason)` has `status` equal to `"new"`, `"duplicate"` or `"failed"`.
+
+### 6.2 Pipeline
+
+1. Save the raw bytes to `data/raw/<sha256(raw)[:16]>.<ext>` (`html`, `pdf`, or `csv` for `table`).
+2. Convert to text:
+   - `html`: tags removed with BeautifulSoup; `script`, `style` and `noscript` dropped; no other change to wording.
+   - `pdf-text`: `convert_pdf`, which adds `[[PAGE n]]` markers.
+   - If `convert_pdf` raises `ScannedPdfError` (some or all pages have no text layer), run `ocr_pdf(path, ("fra", "ara"))` and store the record with `format = "pdf-scan"`. This is the "mixed" decision from section 4. `ocr_pdf` OCRs only the scan pages and keeps the text layer of the others.
+   - `table`: decoded as UTF-8.
+3. Clean with `convert.clean.clean_text`. It must not change numbers or wording.
+4. Hash the cleaned text (SHA-256 of its UTF-8 bytes). If the hash is already in the database the result is `"duplicate"`, and the extra raw copy is removed if this call created it.
+5. Write the cleaned text to `data/text/<doc_id>.txt` (UTF-8, no newline translation), where `doc_id = "doc_" + hash[:12]`, then insert the record.
+### 6.3 Failures
+
+An unsupported format, a conversion error, or empty text after cleaning gives `status = "failed"`. The raw file moves to `data/raw/_failed/` and nothing is inserted, so the failure can be inspected and replayed.
+
+### 6.4 Replayability
+
+Deduplication is on the cleaned text. Running the same collection twice adds zero documents. Two files whose cleaned text differs, even only by surrounding whitespace, are stored as two documents (extra copies, never altered text).
+
+### 6.5 Hash stability
+
+The content hash depends on the cleaner. `CLEAN_VERSION` in `convert/clean.py` (currently `"1"`) must be bumped whenever the cleaning output changes. Changing it after real documents are stored changes their hashes, so the replay guarantee holds only within one cleaner version.
+
+## 7. Manual ingest (`ingest_manual`)
+
+Hand-collected documents enter the database through a manifest CSV:
+
+    python -m pharmeazor.ingest_manual <manifest.csv> [--db PATH] [--data-dir data] [--base-dir .]
+
+The header is `docs/manifest_template.csv`. One row per file. Files stay out of Git (`data/manual/`); the manifest is committed.
+
+| Column | Rule |
+|---|---|
+| `file_path` | Relative to `--base-dir` (default: repo root) |
+| `drug` | DCI from `configs/drug_list.csv` (unit = DCI) |
+| `source` | Stored as `source_name`: `anpp`, `ansm`, `pharmnet`, ... |
+| `source_url`, `collected_at` | Required; date as ISO, e.g. `2026-11-17` |
+| `language`, `authority_level`, `format` | Same values as section 2 and section 4 |
+| `source_version` | Optional, e.g. `ANSM Thésaurus, version 15 Sept 2023` |
+| `doc_type` | `RCP`, `leaflet` or `combined`; stored in `license_notes` as `doc_type=<value>` (the schema has no such field) |
+| `notes` | Optional; appended to `license_notes` |
+
+`robots_status` is always `manual`. Behaviour: a bad row (missing file, invalid value) is reported and skipped; the run continues. Duplicates are skipped by the storage layer, so a second run reports `new=0`. Exit code: 0 if no row failed, 1 if any failed, 2 if the manifest is unusable. Rows are ingested in manifest order.

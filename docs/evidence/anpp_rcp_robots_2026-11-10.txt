@@ -1,0 +1,6 @@
+URL: https://rcp.anpp.dz/robots.txt
+Checked on: 2026-11-10
+HTTP status: 200
+----------------------------------------
+User-agent: *
+Disallow:
