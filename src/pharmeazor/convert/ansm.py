@@ -1,9 +1,13 @@
+# src/pharmeazor/convert/ansm.py
 """Parse the ANSM Thesaurus des interactions medicamenteuses (PDF text layer).
 
 Source: manually downloaded PDF (authority level 3, foreign, complement only).
 The PDF itself is never committed. Original wording is preserved: the only
 change made to text is stripping trailing spaces at line ends; lines of one
 description are joined with a newline. Nothing is corrected or completed.
+
+Every row carries the source URL and the download date (required, no
+default), because the ANSM legal notice asks for source and date to be shown.
 
 Layout handled (observed in the real PDF, PyMuPDF text, not tables):
 
@@ -40,8 +44,9 @@ import pymupdf
 
 logger = logging.getLogger(__name__)
 
-PARSER_VERSION = "3"
-DEFAULT_VERSION = "SEPTEMBRE 2023"
+PARSER_VERSION = "4"
+# Same string as the manifest column source_version (agreed with M1).
+DEFAULT_VERSION = "15 Sept 2023"
 
 # Heading style observed in the real PDF: every drug A heading is size 10.
 HEADING_SIZE = 10.0
@@ -66,6 +71,8 @@ CSV_COLUMNS = (
     "source_page",
     "version",
     "version_note",
+    "source_url",
+    "downloaded_at",
 )
 
 # Descriptions normally end with one of these. Others are reported, not changed.
@@ -107,6 +114,8 @@ class AnsmRow:
     source_page: int
     version: str
     version_note: str
+    source_url: str
+    downloaded_at: str
 
 
 @dataclass
@@ -256,19 +265,25 @@ def _flatten(pages: Sequence[Sequence[TaggedLine]], report: ParseReport) -> list
     return out
 
 
+@dataclass(frozen=True)
+class _Provenance:
+    version: str
+    version_note: str
+    source_url: str
+    downloaded_at: str
+
+
 class _Parser:
     def __init__(
         self,
         lines: list[_Line],
         report: ParseReport,
-        version: str,
-        version_note: str,
+        provenance: _Provenance,
         font_mode: bool,
     ) -> None:
         self._lines = lines
         self._report = report
-        self._version = version
-        self._version_note = version_note
+        self._prov = provenance
         self._font_mode = font_mode
         self._rows: list[AnsmRow] = []
         self._drug_a = ""
@@ -398,21 +413,36 @@ class _Parser:
                 level=block.level,
                 description=description,
                 source_page=block.page,
-                version=self._version,
-                version_note=self._version_note,
+                version=self._prov.version,
+                version_note=self._prov.version_note,
+                source_url=self._prov.source_url,
+                downloaded_at=self._prov.downloaded_at,
             )
         )
+
+
+def _make_provenance(
+    version: str, version_note: str, source_url: str, downloaded_at: str
+) -> _Provenance:
+    """Check the provenance values: source URL and date must never be blank."""
+    for name, value in (
+        ("version", version),
+        ("source_url", source_url),
+        ("downloaded_at", downloaded_at),
+    ):
+        if not value.strip():
+            raise ValueError(f"{name} is required and must not be blank")
+    return _Provenance(version, version_note, source_url, downloaded_at)
 
 
 def _run(
     pages: Sequence[Sequence[TaggedLine]],
     report: ParseReport,
     font_mode: bool,
-    version: str,
-    version_note: str,
+    provenance: _Provenance,
 ) -> tuple[list[AnsmRow], ParseReport]:
     lines = _flatten(pages, report)
-    rows = _Parser(lines, report, version, version_note, font_mode).run()
+    rows = _Parser(lines, report, provenance, font_mode).run()
     logger.info(
         "ANSM parse (%s headings): %d rows, %d composite, %d missing level, " "%d orphan lines",
         report.heading_source,
@@ -428,11 +458,15 @@ def parse_ansm_pages(
     pages: Sequence[str],
     version: str = DEFAULT_VERSION,
     version_note: str = "",
+    *,
+    source_url: str,
+    downloaded_at: str,
 ) -> tuple[list[AnsmRow], ParseReport]:
     """Parse plain page texts (index i = page i); headings use the caps rule."""
+    provenance = _make_provenance(version, version_note, source_url, downloaded_at)
     report = ParseReport(n_pages=len(pages), heading_source="text")
     tagged = [_tag_plain_text(text) for text in pages]
-    return _run(tagged, report, False, version, version_note)
+    return _run(tagged, report, False, provenance)
 
 
 def parse_ansm_tagged_pages(
@@ -440,12 +474,16 @@ def parse_ansm_tagged_pages(
     version: str = DEFAULT_VERSION,
     version_note: str = "",
     plain_text_mismatch_pages: Sequence[int] = (),
+    *,
+    source_url: str,
+    downloaded_at: str,
 ) -> tuple[list[AnsmRow], ParseReport]:
     """Parse pages of (text, is_heading) lines; headings come from the tags.
 
     Pages before the first page with a '+ ' line are front matter: their
     heading tags are ignored and their lines are reported as orphan lines.
     """
+    provenance = _make_provenance(version, version_note, source_url, downloaded_at)
     report = ParseReport(n_pages=len(pages), heading_source="font")
     report.plain_text_mismatch_pages = list(plain_text_mismatch_pages)
     front = _front_matter_pages(pages)
@@ -455,13 +493,7 @@ def parse_ansm_tagged_pages(
         [(text, False) for text, _ in page_lines] if page_index in front_set else list(page_lines)
         for page_index, page_lines in enumerate(pages)
     ]
-    return _run(
-        cleaned,
-        report,
-        True,
-        version,
-        version_note,
-    )
+    return _run(cleaned, report, True, provenance)
 
 
 def read_pdf_pages(path: Path) -> list[str]:
@@ -521,10 +553,20 @@ def parse_ansm_pdf(
     path: Path,
     version: str = DEFAULT_VERSION,
     version_note: str = "",
+    *,
+    source_url: str,
+    downloaded_at: str,
 ) -> tuple[list[AnsmRow], ParseReport]:
     """Parse the ANSM Thesaurus PDF at ``path`` (headings from font size)."""
     pages, mismatches = read_pdf_tagged_pages(path)
-    return parse_ansm_tagged_pages(pages, version, version_note, mismatches)
+    return parse_ansm_tagged_pages(
+        pages,
+        version,
+        version_note,
+        mismatches,
+        source_url=source_url,
+        downloaded_at=downloaded_at,
+    )
 
 
 def rows_to_csv_text(rows: Sequence[AnsmRow]) -> str:
@@ -544,6 +586,8 @@ def rows_to_csv_text(rows: Sequence[AnsmRow]) -> str:
                 str(row.source_page),
                 row.version,
                 row.version_note,
+                row.source_url,
+                row.downloaded_at,
             ]
         )
     return buffer.getvalue()
