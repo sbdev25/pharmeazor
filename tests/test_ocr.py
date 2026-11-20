@@ -202,6 +202,46 @@ def test_mixed_pdf_keeps_embedded_text(tmp_path: Path) -> None:
 
 
 @needs_tesseract
+def test_hidden_text_layer_uses_ocr(tmp_path: Path) -> None:
+    # Create an image containing readable text.
+    source = pymupdf.open()
+    source_page = source.new_page()
+    source_page.insert_text(
+        (72, 100),
+        SAMPLE,
+        fontsize=16,
+    )
+    pix = source_page.get_pixmap(dpi=300)
+    source.close()
+
+    # Create a PDF with the image and an invisible text layer.
+    doc = pymupdf.open()
+    page = doc.new_page()
+
+    page.insert_image(
+        page.rect,
+        pixmap=pix,
+    )
+
+    page.insert_text(
+        (72, 100),
+        SAMPLE,
+        fontsize=16,
+        fill_opacity=0,
+    )
+
+    pdf = tmp_path / "hidden_text.pdf"
+    doc.save(str(pdf))
+    doc.close()
+
+    text, report = ocr_pdf_with_report(pdf, ["fra"])
+
+    assert report[0].method == "ocr"
+    assert "3 g" in _norm(text)
+    assert "5 jours" in _norm(text)
+
+
+@needs_tesseract
 @pytest.mark.skipif(
     not (
         os.environ.get("PHARMEAZOR_ARABIC_FONT")

@@ -1,0 +1,13 @@
+drug_no,class,dci_drug_list,status_match,source_sheet_rows,role,remark
+1,Antalgiques et anti-inflammatoires,paracétamol,yes,39;40;42;44;45;46;47;48,pilot,
+2,Antalgiques et anti-inflammatoires,ibuprofène,yes,56;57;66;67;68;75;77,pilot,
+6,Antalgiques et anti-inflammatoires,acide acétylsalicylique,yes,310,pilot,
+19,Antibiotiques,clarithromycine,yes,369,pilot,
+24,Antibiotiques,métronidazole,yes,373;375,pilot,
+13,Antibiotiques,amoxicilline,to verify,377;378;381;382;383,pilot,salt/hydrate entries only; M5 decision pending
+30,Antihypertenseurs,ramipril,yes,128;129;130;131,pilot,
+33,Antihypertenseurs,valsartan,yes,134;135;136;137;146;147;148,pilot,
+34,Antihypertenseurs,bisoprolol,to verify,203;204;208,pilot,salt entry only; M5 decision pending
+27,Antihypertenseurs,amlodipine,to verify,123;124;125;126;168;169;170;182;183;185;186;187;188;189;190;191;192;193;195;196;197;198,pilot,22 rows incl. combinations; M5 decision pending
+4,Antalgiques et anti-inflammatoires,kétoprofène,yes,58;539,reserve,
+18,Antibiotiques,azithromycine,to verify,366;367;368;370;371;372,reserve,salt/hydrate entries only
