@@ -1,11 +1,12 @@
-dci,source,value
-paracétamol,Pharm'Net,leaflet found (image-based; needs OCR)
-ramipril,Pharm'Net,leaflet found (image-based; needs OCR)
-amoxicilline,Pharm'Net,leaflet found (text PDF)
-ibuprofène,Pharm'Net,none found (manual check M3 2026-11-17)
-acide acétylsalicylique,Pharm'Net,none found (manual check M3 2026-11-17)
-clarithromycine,Pharm'Net,none found (manual check M3 2026-11-17)
-métronidazole,Pharm'Net,none found (manual check M3 2026-11-17)
-valsartan,Pharm'Net,none found (manual check M3 2026-11-17)
-bisoprolol,Pharm'Net,none found (manual check M3 2026-11-17)
-amlodipine,Pharm'Net,none found (manual check M3 2026-11-17)
+drug,source,found,checked_by,checked_on,note
+clarithromycine,anpp,none found by hand,M2,2026-11-15,"0 results for CLARITHROMYCINE, CLARITHROMYCINE NS, CLARITHROMYCIN; not evidence of absence (docs/anpp_finding.md)"
+amoxicilline,anpp,none found by hand,M2,2026-11-15,"0 results for AMOXICILLINE, BIOPAMOX, AMODEX, AMOXICILLIN; not evidence of absence (docs/anpp_finding.md)"
+ramipril,anpp,none found by hand,M2,2026-11-15,"0 results for RAMIPRIL, TANATRIL, TRIATEC, RAMIPRIL BEKER; not evidence of absence (docs/anpp_finding.md)"
+valsartan,anpp,combinations only,M2,2026-11-15,"2 results, both amlodipine + valsartan combinations (EXFORGE, MIBRAVAL); no plain valsartan document; not collected (docs/anpp_finding.md)"
+ibuprofène,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
+acide acétylsalicylique,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
+clarithromycine,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
+métronidazole,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
+valsartan,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
+bisoprolol,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
+amlodipine,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
