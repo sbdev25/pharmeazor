@@ -88,3 +88,13 @@ def test_result_rejects_duplicate_sections() -> None:
 def test_result_rejects_name_both_found_and_not_found() -> None:
     with pytest.raises(ValidationError):
         SectionResult(sections=[make_section()], not_found=["posology"])
+
+
+def test_result_warnings_default_to_empty_list() -> None:
+    assert SectionResult().warnings == []
+
+
+def test_result_keeps_warnings() -> None:
+    message = "posology: two candidate headings (lines 12 and 40)"
+    result = SectionResult(not_found=["posology"], warnings=[message])
+    assert result.warnings == [message]

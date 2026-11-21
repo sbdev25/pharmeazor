@@ -69,6 +69,7 @@ class SectionResult(BaseModel):
     doc_id: str | None = None
     sections: list[Section] = Field(default_factory=list)
     not_found: list[SectionName] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _check_names(self) -> SectionResult:
