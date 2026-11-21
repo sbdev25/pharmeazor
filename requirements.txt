@@ -15,7 +15,7 @@ beautifulsoup4>=4.12
 lxml>=5.0
 
 # --- Documents / OCR (M4) ---
-pymupdf>=1.23
+pymupdf>=1.25.3
 pdfplumber>=0.10
 pytesseract>=0.3.10
 
