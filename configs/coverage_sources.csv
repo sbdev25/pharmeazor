@@ -1,0 +1,8 @@
+key,label,authority_level,kind
+anpp,ANPP,1,manifest
+nomenclature,Nomenclature,2,nomenclature
+ansm,ANSM Thésaurus,3,table
+dailymed_ema,DailyMed/EMA,3,manifest
+pharmnet,Pharm'Net,4,manifest
+medalgerie,MEDAlgérie,4,manifest
+dzairpharma,dzair-pharma,4,manifest

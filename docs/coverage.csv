@@ -1,71 +1,71 @@
 drug,source,authority_level,found,n_found,ingested,n_ingested,basis,note
-paracétamol,anpp,1,found,2,pending,0,manifest only (database not checked),2 in manifest; 0 on HOLD; formats: pdf-text
+paracétamol,anpp,1,found,2,pending,0,manifest only (db not found),2 in manifest; 0 on HOLD; formats: pdf-text
 paracétamol,nomenclature,2,literal match,89,no,0,the nomenclature is not ingested in the database,"89 exact DCI rows, 37 brands; 66 rows with a longer DCI string"
-paracétamol,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-paracétamol,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
-paracétamol,pharmnet,4,found,1,no,0,manifest only (database not checked),1 in manifest; 1 on HOLD; formats: pdf-scan
-paracétamol,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-paracétamol,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
-ibuprofène,anpp,1,found,1,pending,0,manifest only (database not checked),1 in manifest; 0 on HOLD; formats: pdf-text
+paracétamol,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+paracétamol,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+paracétamol,pharmnet,4,found,1,no,0,manifest only (db not found),1 in manifest; 1 on HOLD; formats: pdf-scan
+paracétamol,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+paracétamol,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+ibuprofène,anpp,1,found,1,pending,0,manifest only (db not found),1 in manifest; 0 on HOLD; formats: pdf-text
 ibuprofène,nomenclature,2,literal match,55,no,0,the nomenclature is not ingested in the database,"55 exact DCI rows, 39 brands; 11 rows with a longer DCI string"
-ibuprofène,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-ibuprofène,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
+ibuprofène,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+ibuprofène,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 ibuprofène,pharmnet,4,none found by hand,0,no,0,nothing collected,manual check of Pharm'Net brand pages (M3 report); not evidence of absence
-ibuprofène,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-ibuprofène,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
-acide acétylsalicylique,anpp,1,found,1,pending,0,manifest only (database not checked),1 in manifest; 0 on HOLD; formats: pdf-text
+ibuprofène,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+ibuprofène,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+acide acétylsalicylique,anpp,1,found,1,pending,0,manifest only (db not found),1 in manifest; 0 on HOLD; formats: pdf-text
 acide acétylsalicylique,nomenclature,2,literal match,8,no,0,the nomenclature is not ingested in the database,"8 exact DCI rows, 7 brands; 4 rows with a longer DCI string"
-acide acétylsalicylique,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-acide acétylsalicylique,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
+acide acétylsalicylique,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+acide acétylsalicylique,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 acide acétylsalicylique,pharmnet,4,none found by hand,0,no,0,nothing collected,manual check of Pharm'Net brand pages (M3 report); not evidence of absence
-acide acétylsalicylique,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-acide acétylsalicylique,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
+acide acétylsalicylique,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+acide acétylsalicylique,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 clarithromycine,anpp,1,none found by hand,0,no,0,nothing collected,"0 results for CLARITHROMYCINE, CLARITHROMYCINE NS, CLARITHROMYCIN; not evidence of absence (docs/anpp_finding.md)"
 clarithromycine,nomenclature,2,literal match,21,no,0,the nomenclature is not ingested in the database,"21 exact DCI rows, 13 brands; 0 rows with a longer DCI string"
-clarithromycine,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-clarithromycine,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
+clarithromycine,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+clarithromycine,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 clarithromycine,pharmnet,4,none found by hand,0,no,0,nothing collected,manual check of Pharm'Net brand pages (M3 report); not evidence of absence
-clarithromycine,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-clarithromycine,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
-métronidazole,anpp,1,found,2,pending,0,manifest only (database not checked),2 in manifest; 0 on HOLD; formats: pdf-text
+clarithromycine,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+clarithromycine,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+métronidazole,anpp,1,found,2,pending,0,manifest only (db not found),2 in manifest; 0 on HOLD; formats: pdf-text
 métronidazole,nomenclature,2,literal match,30,no,0,the nomenclature is not ingested in the database,"30 exact DCI rows, 24 brands; 21 rows with a longer DCI string"
-métronidazole,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-métronidazole,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
+métronidazole,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+métronidazole,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 métronidazole,pharmnet,4,none found by hand,0,no,0,nothing collected,manual check of Pharm'Net brand pages (M3 report); not evidence of absence
-métronidazole,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-métronidazole,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
+métronidazole,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+métronidazole,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 amoxicilline,anpp,1,none found by hand,0,no,0,nothing collected,"0 results for AMOXICILLINE, BIOPAMOX, AMODEX, AMOXICILLIN; not evidence of absence (docs/anpp_finding.md)"
 amoxicilline,nomenclature,2,longer forms only (to verify),0,no,0,the nomenclature is not ingested in the database,"0 exact DCI rows, 0 brands; 61 rows with a longer DCI string"
-amoxicilline,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-amoxicilline,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
-amoxicilline,pharmnet,4,found,1,pending,0,manifest only (database not checked),1 in manifest; 0 on HOLD; formats: pdf-text
-amoxicilline,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-amoxicilline,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
+amoxicilline,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+amoxicilline,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+amoxicilline,pharmnet,4,found,1,pending,0,manifest only (db not found),1 in manifest; 0 on HOLD; formats: pdf-text
+amoxicilline,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+amoxicilline,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 ramipril,anpp,1,none found by hand,0,no,0,nothing collected,"0 results for RAMIPRIL, TANATRIL, TRIATEC, RAMIPRIL BEKER; not evidence of absence (docs/anpp_finding.md)"
 ramipril,nomenclature,2,literal match,20,no,0,the nomenclature is not ingested in the database,"20 exact DCI rows, 7 brands; 9 rows with a longer DCI string"
-ramipril,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-ramipril,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
-ramipril,pharmnet,4,found,1,no,0,manifest only (database not checked),1 in manifest; 1 on HOLD; formats: pdf-scan
-ramipril,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-ramipril,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
-valsartan,anpp,1,combinations only,0,no,0,nothing collected,"2 results, both amlodipine + valsartan combinations (EXFORGE, MIBRAVAL); no plain valsartan document; not collected (docs/anpp_finding.md)"
+ramipril,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+ramipril,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+ramipril,pharmnet,4,found,1,no,0,manifest only (db not found),1 in manifest; 1 on HOLD; formats: pdf-scan
+ramipril,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+ramipril,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+valsartan,anpp,1,none found by hand,0,no,0,nothing collected,"no plain valsartan document: the 2 results were amlodipine + valsartan combinations (EXFORGE, MIBRAVAL), not collected (docs/anpp_finding.md)"
 valsartan,nomenclature,2,literal match,34,no,0,the nomenclature is not ingested in the database,"34 exact DCI rows, 22 brands; 82 rows with a longer DCI string"
-valsartan,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-valsartan,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
+valsartan,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+valsartan,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 valsartan,pharmnet,4,none found by hand,0,no,0,nothing collected,manual check of Pharm'Net brand pages (M3 report); not evidence of absence
-valsartan,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-valsartan,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
-bisoprolol,anpp,1,found,2,pending,0,manifest only (database not checked),2 in manifest; 0 on HOLD; formats: pdf-text
+valsartan,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+valsartan,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+bisoprolol,anpp,1,found,2,pending,0,manifest only (db not found),2 in manifest; 0 on HOLD; formats: pdf-text
 bisoprolol,nomenclature,2,longer forms only (to verify),0,no,0,the nomenclature is not ingested in the database,"0 exact DCI rows, 0 brands; 30 rows with a longer DCI string"
-bisoprolol,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-bisoprolol,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
+bisoprolol,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+bisoprolol,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 bisoprolol,pharmnet,4,none found by hand,0,no,0,nothing collected,manual check of Pharm'Net brand pages (M3 report); not evidence of absence
-bisoprolol,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-bisoprolol,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
-amlodipine,anpp,1,found,2,pending,0,manifest only (database not checked),2 in manifest; 0 on HOLD; formats: pdf-text
+bisoprolol,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+bisoprolol,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+amlodipine,anpp,1,found,2,pending,0,manifest only (db not found),2 in manifest; 0 on HOLD; formats: pdf-text
 amlodipine,nomenclature,2,longer forms only (to verify),0,no,0,the nomenclature is not ingested in the database,"0 exact DCI rows, 0 brands; 106 rows with a longer DCI string"
-amlodipine,ansm,3,table not delivered,0,no,0,nothing collected,interactions_ansm.csv not delivered yet (M4); the table is not ingested
-amlodipine,dailymed_ema,3,not checked,0,no,0,nothing collected,not checked
+amlodipine,ansm,3,table (not per drug),0,no,0,not in the database,the ANSM Thésaurus table is not ingested
+amlodipine,dailymed_ema,3,not checked,0,no,0,nothing collected,no manifest row and no manual fact
 amlodipine,pharmnet,4,none found by hand,0,no,0,nothing collected,manual check of Pharm'Net brand pages (M3 report); not evidence of absence
-amlodipine,medalgerie,4,not checked,0,no,0,nothing collected,not checked: no registration until the teacher answers
-amlodipine,dzairpharma,4,not checked,0,no,0,nothing collected,"not checked: manual, minimal use only"
+amlodipine,medalgerie,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact
+amlodipine,dzairpharma,4,not checked,0,no,0,nothing collected,no manifest row and no manual fact

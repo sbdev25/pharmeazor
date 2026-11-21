@@ -2,7 +2,7 @@ drug,source,found,checked_by,checked_on,note
 clarithromycine,anpp,none found by hand,M2,2026-11-15,"0 results for CLARITHROMYCINE, CLARITHROMYCINE NS, CLARITHROMYCIN; not evidence of absence (docs/anpp_finding.md)"
 amoxicilline,anpp,none found by hand,M2,2026-11-15,"0 results for AMOXICILLINE, BIOPAMOX, AMODEX, AMOXICILLIN; not evidence of absence (docs/anpp_finding.md)"
 ramipril,anpp,none found by hand,M2,2026-11-15,"0 results for RAMIPRIL, TANATRIL, TRIATEC, RAMIPRIL BEKER; not evidence of absence (docs/anpp_finding.md)"
-valsartan,anpp,combinations only,M2,2026-11-15,"2 results, both amlodipine + valsartan combinations (EXFORGE, MIBRAVAL); no plain valsartan document; not collected (docs/anpp_finding.md)"
+valsartan,anpp,none found by hand,M2,2026-11-15,"no plain valsartan document: the 2 results were amlodipine + valsartan combinations (EXFORGE, MIBRAVAL), not collected (docs/anpp_finding.md)"
 ibuprofène,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
 acide acétylsalicylique,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
 clarithromycine,pharmnet,none found by hand,M3,2026-11-17,"manual check of Pharm'Net brand pages (M3 report); not evidence of absence"
