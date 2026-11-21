@@ -238,8 +238,8 @@ def main():
             "à ceux de la nomenclature ?",
             [AMLO],
             cite,
-            f"{NOT_INGESTED} for the nomenclature side ({nomen}); the ANPP amlodipine RCP are "
-            "ingested. Compare name, strength and form only: the ministry list has no "
+            f"Partly ingested (2026-11-20): the ANPP amlodipine RCP are ingested; {nomen} "
+            "Compare name, strength and form only: the ministry list has no "
             "posology or contraindications.",
         ),
     ]
