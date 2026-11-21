@@ -165,3 +165,33 @@ def test_without_duplicates_nothing_is_dropped() -> None:
     assert result.candidates == found
     assert result.ambiguous == {}
     assert result.warnings == []
+
+
+def test_lone_number_line_above_a_title_moves_heading_start() -> None:
+    text = "intro\n4.2.\nPosologie et mode d'administration\nbody\n"
+    [candidate] = find_candidates({1: text})
+    assert candidate.method == "title"
+    assert candidate.raw_line == "Posologie et mode d'administration"
+    assert text[candidate.heading_start : candidate.body_start] == (
+        "4.2.\nPosologie et mode d'administration\n"
+    )
+    assert text[candidate.body_start :] == "body\n"
+
+
+def test_lone_number_that_does_not_match_the_heading_is_ignored() -> None:
+    text = "4.7.\nContre-indications\nbody\n"
+    [candidate] = find_candidates({1: text})
+    assert text[candidate.heading_start :].startswith("Contre-indications")
+
+
+def test_lone_number_separated_by_a_blank_line_is_not_used() -> None:
+    text = "4.2.\n\nPosologie et mode d'administration\nbody\n"
+    [candidate] = find_candidates({1: text})
+    assert text[candidate.heading_start :].startswith("Posologie")
+
+
+def test_numbered_heading_ignores_a_number_line_above_it() -> None:
+    text = "4.2.\n4.2. Posologie et mode d'administration :\nbody\n"
+    [candidate] = find_candidates({1: text})
+    assert candidate.method == "numbered"
+    assert text[candidate.heading_start :].startswith("4.2. Posologie")

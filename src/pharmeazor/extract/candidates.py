@@ -8,6 +8,7 @@ with duplicates conservatively.
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from dataclasses import dataclass
 
@@ -19,15 +20,20 @@ from pharmeazor.extract.heading_table import (
 from pharmeazor.extract.headings import parse_heading_line
 from pharmeazor.extract.models import SectionMethod, SectionName
 
+_LONE_NUMBER_RE = re.compile(r"\s*(\d{1,2}\.\d{1,2})\.?\s*")
+
 
 @dataclass(frozen=True)
 class Candidate:
     entry: HeadingEntry
     method: SectionMethod
     page: int
-    heading_start: int  # offset of the heading line in that page's text
-    body_start: int  # offset just after the heading line's newline
-    raw_line: str  # heading line as written, surrounding whitespace removed
+    # Offset where the heading starts in that page's text. For an unnumbered
+    # title written under its own number line ("4.2." then the title), this is
+    # the number line, so the previous section ends before the number.
+    heading_start: int
+    body_start: int  # offset just after the title line's newline
+    raw_line: str  # title line as written, surrounding whitespace removed
     title_exact: bool  # True when the whole title equals the table title
 
 
@@ -51,33 +57,50 @@ def _match_line(line: str) -> tuple[HeadingEntry, SectionMethod, bool] | None:
     return entry, "title", True
 
 
+def _is_lone_number(line: str, number: str) -> bool:
+    """True when the line holds only the given section number (e.g. "4.2.")."""
+    match = _LONE_NUMBER_RE.fullmatch(line)
+    return match is not None and match.group(1) == number
+
+
 def find_candidates(pages: dict[int, str]) -> list[Candidate]:
     """Return heading candidates in document order.
 
     Numbered line: the number must be in the table and the title must open
     with one of the entry's stems. Unnumbered line: the whole title must
-    match. Anything else is ignored.
+    match; if the line directly above it (same page) holds only that
+    heading's number, the heading starts at that number line. Anything else is
+    ignored.
     """
     found: list[Candidate] = []
     for page in sorted(pages):
         text = pages[page]
         offset = 0
+        previous: tuple[int, str] | None = None  # (start offset, line)
         for line in text.split("\n"):
             line_end = offset + len(line)
             match = _match_line(line)
             if match is not None:
                 entry, method, exact = match
+                heading_start = offset
+                if (
+                    method == "title"
+                    and previous is not None
+                    and _is_lone_number(previous[1], entry.number)
+                ):
+                    heading_start = previous[0]
                 found.append(
                     Candidate(
                         entry=entry,
                         method=method,
                         page=page,
-                        heading_start=offset,
+                        heading_start=heading_start,
                         body_start=min(line_end + 1, len(text)),
                         raw_line=line.strip(),
                         title_exact=exact,
                     )
                 )
+            previous = (offset, line)
             offset = line_end + 1
     return found
 

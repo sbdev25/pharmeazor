@@ -175,3 +175,15 @@ def test_repeated_names_are_collapsed() -> None:
     text = doc("4.2 Posologie et mode d'administration\nA\n4.3 Contre-indications\nB\n")
     result = find_sections(text, names=("posology", "posology"))
     assert [s.name for s in result.sections] == ["posology"]
+
+
+def test_split_number_line_is_not_left_in_the_previous_section() -> None:
+    text = doc(
+        "4.1.\nIndications th\u00e9rapeutiques\nA\n" "4.2.\nPosologie et mode d'administration\nB\n"
+    )
+    result = find_sections(text, names=("indications", "posology"))
+    indications = result.get("indications")
+    posology = result.get("posology")
+    assert indications is not None and indications.text == "A\n"
+    assert posology is not None and posology.text == "B\n"
+    assert posology.matched_heading == "Posologie et mode d'administration"
