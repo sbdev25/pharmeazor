@@ -61,3 +61,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-11-22 | M1 | Claude | Reviewed the Pharm'Net scan ingestion test and wrote the OCR exclusion note | Compared the OCR text with the PDF table by hand, ran the scratch ingestion, decided the exclusion |
 | 2026-11-22 | M1 | Claude | Designed the DB-driven coverage table and the hand-facts file | Ran the script on my DB, checked each cell against the DB listing and evidence notes |
 | 2026-11-22 | M1 | Claude | Designed the DB-driven coverage table and the hand-facts file | Ran the script on my DB, checked each cell against the DB listing and evidence notes |
+| 2026-11-22 | M1 | Claude | Planned and checked the ANSM table ingestion (hash, BOM check, scratch dry run, replays) | Verified the CSV hash and row count myself, ran the scratch ingestion twice, then the real ingestion with ANPP and ministry replays (new=0) |
