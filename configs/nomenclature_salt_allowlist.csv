@@ -1,0 +1,13 @@
+﻿drug,dci_string,status,remark
+amoxicilline,AMOXICILLINE TRIHYDRATEE EXPRIME EN AMOXICILLINE,include,12 rows
+amoxicilline,AMOXICILLINE TRIHYDRATE EXPRIME EN AMOXICILLINE,include,8 rows
+amoxicilline,AMOXICILLINE TRIHYDRATE E EXPRIME EN AMOXICILLINE ANHYDRE,include,2 rows; probable typo in source kept as written
+amoxicilline,AMOXICILLINE TRIHYDRATEE (AMOXICILLINE),include,1 row
+amoxicilline,AMOXICILLINE SOUS FORME TRIHYDRATEE,include,1 row
+amoxicilline,AMOXICILLINE SODIQUE (AMOXICILLINE),hold,1 row; different salt; M1 to decide
+amoxicilline,AMOXICILLINE SODIQUE EXPRIME EN AMOXICILLINE,hold,1 row; different salt; M1 to decide
+amoxicilline,AMOXICILLINE SODIQUE,hold,1 row; different salt; M1 to decide
+bisoprolol,BISOPROLOL FUMARATE,include,26 rows
+amlodipine,AMLODIPINE BESILATE EXPRIME EN AMLODIPINE,include,15 rows
+amlodipine,AMLODIPINE SOUS  FORME BESYLATE,include,11 rows; double space kept as in source
+amlodipine,AMLODIPINE BESILATE (AMLODIPINE),include,1 row
