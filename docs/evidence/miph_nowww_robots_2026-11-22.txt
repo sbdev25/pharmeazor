@@ -1,0 +1,13 @@
+Source URL: https://miph.gov.dz/robots.txt
+Checked on: 2026-11-22
+Method: manual browser (no script, no tool)
+Checked by: M2
+
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://miph.gov.dz/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK

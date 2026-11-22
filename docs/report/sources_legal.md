@@ -42,7 +42,7 @@ No source is classified as automated, so no collector makes a live HTTP request.
 
 **ANPP (rcp.anpp.dz).** On 2026-11-10 robots.txt blocked nothing relevant (empty `Disallow:` on rcp.anpp.dz; only `/wp-admin/` on anpp.dz). No terms or legal link was found in the footers on 2026-11-10 and again on 2026-11-15, and both footers say "All Rights Reserved". We could not say that nothing forbids automation, so the source is case 3. It is also our only candidate for level 1, which is why we did not take a risk on it. We collected by hand (section 5).
 
-**Ministry nomenclature.** robots.txt on both hosts (www.miph.gov.dz and miph.gov.dz) contained only a Yoast block with an empty `Disallow:` (nothing forbidden) on 2026-11-09; the www host returned the same text on 2026-11-20. No terms page was found on 2026-11-09 nor on 2026-11-20. The teacher's project file said the list page forbids robots; our own check did not confirm it. Case 3. The file used is the national nomenclature at 31 August 2026, downloaded by hand (the provenance record gives 2026-11-18; the file's modified time is 2026-11-09 and M2 states it was first saved on that date, but no download record confirms it; 5425 rows in the main sheet; provenance in data/raw/nomenclature/PROVENANCE.txt). The table derived from it is used for name normalization only; it contains no posology, indications or side effects. The file also has two more sheets (not renewed, withdrawn products) that are not parsed yet.
+**Ministry nomenclature.** robots.txt on both hosts (www.miph.gov.dz and miph.gov.dz) contained only a Yoast block with an empty `Disallow:` (nothing forbidden) on 2026-11-09; the www host returned the same text on 2026-11-20. No terms page was found on 2026-11-09 nor on 2026-11-20. The teacher's project file said the list page forbids robots; our own check did not confirm it. Case 3. The file used is the national nomenclature at 31 August 2026, downloaded by hand (by M2 on 2026-11-18, as recorded in PROVENANCE.txt. The superseded 560-row file has no established download date ("date non établie"): a file modified time is not a download date. File clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx, SHA-256 950617AAF9FC1417BE4FD9624A7F880C6AA753D91CBFA8D903A9646969C65DEE, computed by M2 on 2026-11-22 on the local copy, not independently verified by M1; 5425 rows in the main sheet; provenance in data/raw/nomenclature/PROVENANCE.txt). The table derived from it is used for name normalization only; it contains no posology, indications or side effects. The file also has two more sheets (not renewed, withdrawn products) that are not parsed yet.
 
 **ANSM Thésaurus.** robots.txt allows everything. The legal notice, as we read it on 2026-11-10 (screenshot ansm_legal_2026-11-10.png), does not restrict automated access; it sets reuse conditions: no alteration, meaning not distorted, source and date of last update stated. That makes it case 2. We still downloaded the one PDF by hand (version of 15 September 2023, 263 pages). An ANSM LinkedIn post (https://www.linkedin.com/posts/th%C3%A9saurus-des-interactions-m%C3%A9dicamenteuses-share-7491513178405707776-6KFb/; post date not read, about 2026-08-07 judging by the post ID) says this is the last version. We have not verified this on ansm.sante.fr. The teacher accepted its use if the version date stays visible.
 
@@ -84,6 +84,14 @@ The ANPP search page gave different results depending on letter case: "paracéta
 The collection stayed small and manual as case 3 requires. It exceeded our own target of 2-3 documents per drug for paracetamol, metronidazole and amlodipine, because the result lists were short.
 Brand names used in some of the queries came from the superseded 560-row list; the DCI queries and the 17 documents are not affected.
 
+### 5.1 What is in the database (per M1's counts of 2026-11-22)
+
+- ANPP (level 1, pdf-text): 10 documents on 6 DCI (paracétamol 2, ibuprofène 1, acide acétylsalicylique 1, métronidazole 2, bisoprolol 2, amlodipine 2).
+- Ministry nomenclature (level 2, table): 10 documents, one per pilot drug.
+- Pharm'Net (level 4): amoxicilline 1 (BIOPAMOX, 32 pages). The DOLIPRANE and TRIATEC scans were found but excluded after OCR tests.
+- ANSM and DailyMed: nothing ingested.
+- clarithromycine, amoxicilline and ramipril: not found on ANPP (0 results for the queries listed on 2026-11-15), never "unregistered".
+
 ## 6. Limits, team decisions and open questions
 
 - Our readings are based on the evidence of 2026-11-09, 2026-11-10, 2026-11-15 and 2026-11-20. Conditions can change.
@@ -99,23 +107,22 @@ The teacher's reply sets a three-case rule for every source:
 
 Other points of the same reply: excluding the Pharm'Net demo data is right; the ANSM 2023 data is usable if the version date stays visible in the provenance and in the answers; small manual samples are accepted to build and test parsers and OCR; the requirement stays at least 3 sources including one official, automating where allowed.
 
-The reply does not name ANPP. Classifying ANPP as case 3 is our own application of the rule to our evidence, not a teacher decision.
+The reply of 2026-11-14 does not name ANPP. A separate reply from the teacher, dated [à confirmer], confirms ANPP as case 3 (as reported by M1). The teacher's instruction for the drug list (date [à confirmer]): for each drug, answer oui, non or à vérifier in the column "Présent dans la nomenclature algérienne ?"; note in "Remarques" what is useful (form or dosage absent, brand name met, source consulted); confirm the ATC codes with an official source. The list is a starting point, not a source of medical truth.
+
+The teacher also gave an instruction for the official 40-drug list (date [à confirmer]): for each drug, answer oui, non or à vérifier in the column "Présent dans la nomenclature algérienne ?"; note in "Remarques" what is useful (form or dosage absent, brand name met, source consulted); confirm the ATC codes with an official source. The list is a starting point, not a source of medical truth. "À vérifier" is a provisional state, to be turned into oui or non by checking.
 
 ### 6.2 Team decisions
 
 - dzair-pharma is dropped: no collection, manual and minimal study only.
+- MEDAlgérie: no registration; study only, unless the teacher gives a dated yes.
 - Nomenclature columns LISTE, P1, P2, TYPE, STATUT and the extra sheets (not renewed, withdrawn): M2 documents what the file contains (names, distinct values, counts) in a study note; we do not interpret them.
 - Products from the sheets of withdrawn and not renewed products are never shown as registered equivalents.
 
-### 6.3 Questions for the teacher, not yet answered
+### 6.3 Question for the teacher, not yet answered
 
-1. May we automate a limited, polite collection from ANPP, and is ANPP the official source he meant?
-2. May we reuse the national nomenclature list downloaded by hand?
-3. MEDAlgérie: may we register for a sample, or stay without one?
-4. Is a pilot of 10 drugs acceptable for the requirement "3 sources including 1 official"?
-5. What do the nomenclature columns LISTE, P1, P2, TYPE, STATUT and the extra sheets mean?
+1. May we reuse the national nomenclature list downloaded by hand?
 
-The Pharm'Net question is closed: the teacher's three-case rule answers it (case 3).
+Answered: the pilot of 10 drugs is accepted for the requirement "3 sources including 1 official" (as reported by M1). The Pharm'Net question is closed: the teacher's three-case rule answers it (case 3).
 
 ## 7. Rules for the system
 
