@@ -181,7 +181,7 @@ The header is `docs/manifest_template.csv`. One row per file. Files stay out of 
 | `source_url`, `collected_at` | Required; date as ISO, e.g. `2026-11-17` |
 | `language`, `authority_level`, `format` | Same values as section 2 and section 4 |
 | `source_version` | Optional, e.g. `ANSM Thésaurus, version 15 Sept 2023` |
-| `doc_type` | `RCP`, `leaflet` or `combined`; stored in `license_notes` as `doc_type=<value>` (the schema has no such field) |
+| `doc_type` | `RCP`, `leaflet`, `combined` or `table` (`table` is for extracts of a structured list such as the ministry nomenclature); stored in `license_notes` as `doc_type=<value>` (the schema has no such field) |
 | `notes` | Optional; appended to `license_notes` |
 
 `robots_status` is always `manual`. Behaviour: a bad row (missing file, invalid value) is reported and skipped; the run continues. Duplicates are skipped by the storage layer, so a second run reports `new=0`. Exit code: 0 if no row failed, 1 if any failed, 2 if the manifest is unusable. Rows are ingested in manifest order.
