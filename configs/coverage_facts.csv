@@ -1,0 +1,17 @@
+﻿drug,source,status,evidence,checked_on
+paracétamol,pharmnet,found; excluded (OCR),docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md,2026-11-22
+ramipril,pharmnet,found; excluded (OCR),docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md,2026-11-22
+clarithromycine,anpp,not found by hand,M2 queries 2026-11-15,2026-11-15
+amoxicilline,anpp,not found by hand,M2 queries 2026-11-15,2026-11-15
+ramipril,anpp,not found by hand,M2 queries 2026-11-15,2026-11-15
+valsartan,anpp,no plain document (combinations only; not ingested),M2 queries 2026-11-15,2026-11-15
+paracétamol,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+ibuprofène,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+acide acétylsalicylique,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+clarithromycine,dailymed,found by hand; not ingested (on hold; file-to-URL links unverified),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+métronidazole,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+amoxicilline,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+ramipril,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+valsartan,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+bisoprolol,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+amlodipine,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
