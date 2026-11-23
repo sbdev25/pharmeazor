@@ -100,3 +100,67 @@ def ansm_passages(text: str, doc_id: str) -> list[Passage]:
             )
         )
     return passages
+
+
+MAX_PASSAGE_CHARS = 1200
+
+
+def _split_text(text: str, limit: int = MAX_PASSAGE_CHARS) -> list[str]:
+    """Split on blank lines, then pack paragraphs up to `limit` characters.
+
+    A single paragraph longer than `limit` is split at line boundaries.
+    Characters are never changed.
+    """
+    blocks: list[str] = []
+    for paragraph in text.split("\n\n"):
+        if not paragraph.strip():
+            continue
+        if len(paragraph) <= limit:
+            blocks.append(paragraph.strip())
+            continue
+        current: list[str] = []
+        size = 0
+        for line in paragraph.split("\n"):
+            if current and size + len(line) + 1 > limit:
+                blocks.append("\n".join(current).strip())
+                current, size = [], 0
+            current.append(line)
+            size += len(line) + 1
+        if "".join(current).strip():
+            blocks.append("\n".join(current).strip())
+    packed: list[str] = []
+    for block in blocks:
+        if packed and len(packed[-1]) + len(block) + 2 <= limit:
+            packed[-1] = packed[-1] + "\n\n" + block
+        else:
+            packed.append(block)
+    return packed
+
+
+def anpp_passages(text: str, doc_id: str) -> tuple[list[Passage], list[str]]:
+    """Passages from the sections found by find_sections.
+
+    Returns (passages, not_found_section_names). Missing or ambiguous
+    sections give no passage; nothing is guessed.
+    """
+    from pharmeazor.extract.finder import find_sections
+
+    result = find_sections(text, doc_id=doc_id)
+    passages: list[Passage] = []
+    index = 0
+    for section in result.sections:
+        for piece in section.pieces:
+            for chunk in _split_text(piece.text):
+                index += 1
+                passages.append(
+                    Passage(
+                        passage_id=passage_id(doc_id, index),
+                        doc_id=doc_id,
+                        kind="section",
+                        section=section.name,
+                        page=piece.page,
+                        locator=f"page={piece.page}; heading={section.matched_heading}",
+                        text=chunk,
+                    )
+                )
+    return passages, list(result.not_found)

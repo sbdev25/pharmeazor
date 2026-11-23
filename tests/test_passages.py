@@ -70,3 +70,21 @@ def test_ministry_row_passage_skips_provenance_columns():
     assert "abc" not in result[0].text
     assert result[0].kind == "nomenclature_row"
     assert result[0].locator.endswith("row_number=7")
+
+
+def test_split_text_keeps_every_character_and_respects_limit():
+    from pharmeazor.retrieve.passages import _split_text
+
+    text = "Para one 500 mg.\n\n" + "\n".join(f"Line {i} 12.5 mg" for i in range(200))
+    parts = _split_text(text, limit=300)
+    assert all(len(p) <= 300 for p in parts)
+    joined = " ".join(parts)
+    for i in range(200):
+        assert f"Line {i} 12.5 mg" in joined
+    assert "Para one 500 mg." in joined
+
+
+def test_split_text_empty_gives_nothing():
+    from pharmeazor.retrieve.passages import _split_text
+
+    assert _split_text("  \n\n \n") == []
