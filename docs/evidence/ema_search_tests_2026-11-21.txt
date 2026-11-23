@@ -1,6 +1,7 @@
 Checked on: 2026-11-21
 Method: manual browser search (no script, no tool)
 Search page URL: https://www.ema.europa.eu/fr/search
+Search filter used: documents ("Include documents"), as reported by M2; no other filter recorded.
 Checked by: M2
 Note: counts are the totals shown by the site search for the queries listed. Every result was checked one by one for its INN field.
 Note: non-matching results are counted but not listed individually. A result is accepted only if its INN field matches the drug alone ("matching by INN").
