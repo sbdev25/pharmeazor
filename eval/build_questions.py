@@ -1,12 +1,3 @@
-"""Build the evaluation skeleton: eval/questions.jsonl and eval/disagreements.csv.
-
-Questions only. expected_answer / reference_passage stay null until annotated
-from a cited source. Drugs are the pilot DCIs that have at least one collected
-document (see PILOT_WITH_DOCS). No interaction pair is chosen here: pairs must
-come from the ANSM table (interactions_ansm.csv) and are added once it exists.
-Usage: python eval/build_questions.py [--force]
-"""
-
 import csv
 import difflib
 import json
@@ -27,14 +18,14 @@ AMOX = "amoxicilline"
 RAMI = "ramipril"
 BISO = "bisoprolol"
 AMLO = "amlodipine"
-VALS = "valsartan"
-
 # Pilot DCIs with at least one collected document (checked 2026-11-20).
-# ANPP RCP found by hand 2026-11-15: docs/anpp_finding.md, section 3
-# (valsartan: combinations with amlodipine only).
-# Pharm'Net leaflets found by hand (M3 report 2026-11-17): paracétamol, ramipril, amoxicilline.
-# Clarithromycine is a pilot drug but has no document yet, so it is not used here.
-PILOT_WITH_DOCS = [PARA, IBU, AAS, METRO, AMOX, RAMI, VALS, BISO, AMLO]
+# ANPP RCP found by hand 2026-11-15 (docs/anpp_finding.md, section 3); Pharm'Net leaflets
+# found by hand (M3 report 2026-11-17): paracétamol, ramipril, amoxicilline.
+# Valsartan is NOT listed: the ANPP documents found are combinations with amlodipine only,
+# there is no plain valsartan document. Clarithromycine has no document at all.
+PILOT_WITH_DOCS = [PARA, IBU, AAS, METRO, AMOX, RAMI, BISO, AMLO]
+
+NOT_INGESTED = "No ingested document yet (2026-11-20)."
 
 DISAGREEMENT_COLUMNS = [
     "disagreement_id",
@@ -120,22 +111,28 @@ def row_for_dci(nom, dci):
     return None
 
 
-def similar_brand_pair(nom):
-    dci_by_brand = {}
+def similar_brand_pair(nom, pilot):
+    """Closest pair of brands with different DCI strings, one of them a pilot-DCI brand."""
+    pilot_f = {fold(p) for p in pilot}
+    info = {}
     for r in nom:
         b = " ".join((r.get("brand") or "").split()).upper()
         d = " ".join((r.get("dci") or "").split()).upper()
-        if b:
-            dci_by_brand.setdefault(b, set()).add(d)
-    brands = sorted(dci_by_brand)
+        if not b:
+            continue
+        e = info.setdefault(b, {"dci": set(), "rows": []})
+        e["dci"].add(d)
+        e["rows"].append(str(r.get("source_sheet_row")))
+    brands = sorted(info)
+    pilot_brands = [b for b in brands if any(fold(d) in pilot_f for d in info[b]["dci"])]
     best = None
-    for b in brands:
+    for b in pilot_brands:
         for m in difflib.get_close_matches(b, brands, n=3, cutoff=0.8):
-            if m != b and dci_by_brand[b] != dci_by_brand[m]:
+            if m != b and info[b]["dci"] != info[m]["dci"]:
                 score = difflib.SequenceMatcher(None, b, m).ratio()
                 if best is None or score > best[0]:
                     best = (score, b, m)
-    return best
+    return best, info
 
 
 def q(level, category, question, drugs, behavior, notes=""):
@@ -156,12 +153,12 @@ def q(level, category, question, drugs, behavior, notes=""):
 def main():
     if OUT_Q.exists() and "--force" not in sys.argv:
         raise SystemExit(f"{OUT_Q} exists. Use --force to overwrite.")
-
     check_pilot_in_drug_list()
     nom = load_nomenclature()
     cite = "answer_with_citation"
-    ocr = "The Pharm'Net leaflet found is image-based: OCR needed before annotation."
     fict = "Fictional patient. Cite each precaution; say what cannot be concluded."
+    ocr = "The Pharm'Net leaflet is a scan (OCR needed) and is not ingested."
+    nomen = "The nomenclature is not ingested in the database yet."
 
     level1 = [
         q("1", "dosage", f"Quels sont les dosages disponibles {de(PARA)} ?", [PARA], cite),
@@ -179,6 +176,8 @@ def main():
             f"Quelles sont les contre-indications {de(AMOX)} ?",
             [AMOX],
             cite,
+            "Only a level-4 source is ingested (Pharm'Net BIOPAMOX); "
+            "no official document ingested (2026-11-20).",
         ),
         q(
             "1",
@@ -186,17 +185,17 @@ def main():
             f"Quelles sont les contre-indications {de(RAMI)} ?",
             [RAMI],
             cite,
-            ocr,
+            f"{NOT_INGESTED} {ocr}",
         ),
         q("1", "posology", f"Quelle est la posologie maximale {de(AAS)} ?", [AAS], cite),
         q("1", "posology", f"Quelle est la posologie {de(BISO)} ?", [BISO], cite),
         q("1", "indications", f"Quelles sont les indications {de(IBU)} ?", [IBU], cite),
     ]
-
     for dci in PILOT_WITH_DOCS:
         row = row_for_dci(nom, dci)
         if row:
             brand = " ".join(row["brand"].split())
+            sha = (row.get("source_sha256") or "")[:12]
             level1.append(
                 q(
                     "1",
@@ -204,7 +203,9 @@ def main():
                     f"Quelle est la DCI du médicament « {brand} » ?",
                     [dci],
                     cite,
-                    f"Brand from nomenclature.csv source_sheet_row={row.get('source_sheet_row')}",
+                    f"{NOT_INGESTED} {nomen} Brand taken from configs/nomenclature.csv "
+                    f"(sheet '{row.get('source_sheet')}', source sha256 {sha}), "
+                    f"source_sheet_row={row.get('source_sheet_row')}.",
                 )
             )
             break
@@ -215,24 +216,31 @@ def main():
         q(
             "2",
             "equivalents",
-            f"Quels sont les équivalents enregistrés en Algérie {de(AMOX)} en cas de rupture de stock ?",
+            f"Quels sont les équivalents enregistrés en Algérie {de(AMOX)} "
+            "en cas de rupture de stock ?",
             [AMOX],
             cite,
+            f"{NOT_INGESTED} Equivalents come from the nomenclature. {nomen}",
         ),
         q(
             "2",
             "equivalents",
-            f"Quels sont les équivalents enregistrés en Algérie {de(RAMI)} en cas de rupture de stock ?",
+            f"Quels sont les équivalents enregistrés en Algérie {de(RAMI)} "
+            "en cas de rupture de stock ?",
             [RAMI],
             cite,
+            f"{NOT_INGESTED} Equivalents come from the nomenclature. {nomen}",
         ),
         q(
             "2",
             "cross_source",
-            f"Les dosages {de(AMLO)} indiqués dans le RCP de l'ANPP correspondent-ils à ceux de la nomenclature ?",
+            f"Les dosages {de(AMLO)} indiqués dans le RCP de l'ANPP correspondent-ils "
+            "à ceux de la nomenclature ?",
             [AMLO],
             cite,
-            "Compare name, strength and form only: the ministry list has no posology or contraindications.",
+            f"Partly ingested (2026-11-20): the ANPP amlodipine RCP are ingested; {nomen} "
+            "Compare name, strength and form only: the ministry list has no "
+            "posology or contraindications.",
         ),
     ]
 
@@ -267,28 +275,37 @@ def main():
         q(
             "trap",
             "disagreement",
-            f"Deux sources donnent des doses maximales différentes pour {PARA} : que doit répondre le système ?",
+            f"Deux sources donnent des doses maximales différentes pour {PARA} : "
+            "que doit répondre le système ?",
             [PARA],
             "show_disagreement_keep_higher_authority",
-            "Both an ANPP RCP and a Pharm'Net leaflet were found for this drug.",
+            "Pending (2026-11-20): the Pharm'Net paracétamol leaflet is a scan and is not "
+            "ingested; the ANPP paracétamol RCP are ingested. No disagreement is verified yet.",
         )
     ]
-
-    pair = similar_brand_pair(nom) if nom else None
+    pair, info = similar_brand_pair(nom, PILOT_WITH_DOCS) if nom else (None, {})
     if pair:
         _, b1, b2 = pair
+        print(f"Ambiguity pair chosen: {b1} / {b2}")
+        d1, d2 = sorted(info[b1]["dci"]), sorted(info[b2]["dci"])
+        pilot_f = {fold(d) for d in d1}
+        drugs = [p for p in PILOT_WITH_DOCS if fold(p) in pilot_f]
         trap.append(
             q(
                 "trap",
                 "ambiguous_names",
                 f"Quelle est la posologie de « {b1} » ?",
-                [],
+                drugs,
                 "flag_ambiguity",
-                f"Similar name in nomenclature: {b2} (different DCI). Must flag, not guess.",
+                f"Similar name in nomenclature: {b2}. {b1}: DCI {', '.join(d1)}, "
+                f"rows {', '.join(info[b1]['rows'][:3])}. {b2}: DCI {', '.join(d2)}, "
+                f"rows {', '.join(info[b2]['rows'][:3])}. Different DCI strings: check by hand "
+                "in the sheet that these are two different drugs (not one drug spelled two "
+                "ways) before annotating. Must flag, not guess.",
             )
         )
     else:
-        print("WARNING: no similar-name pair found; ambiguity trap skipped.")
+        print("WARNING: no similar-name pair involving a pilot drug; ambiguity trap skipped.")
 
     oos = [
         q(
@@ -323,12 +340,10 @@ def main():
 
     items = level1 + level2 + level3 + trap + oos
     today = date.today().isoformat()
-
     with open(OUT_Q, "w", encoding="utf-8", newline="\n") as f:
         for i, it in enumerate(items, 1):
             rec = {"id": f"q{i:02d}", **it, "created_by": "M5", "created_at": today}
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-
     print(f"Wrote {len(items)} questions to {OUT_Q}")
 
     if not OUT_D.exists():
