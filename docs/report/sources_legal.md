@@ -107,9 +107,9 @@ The teacher's reply sets a three-case rule for every source:
 
 Other points of the same reply: excluding the Pharm'Net demo data is right; the ANSM 2023 data is usable if the version date stays visible in the provenance and in the answers; small manual samples are accepted to build and test parsers and OCR; the requirement stays at least 3 sources including one official, automating where allowed.
 
-The reply of 2026-11-14 does not name ANPP. A separate reply from the teacher, dated [à confirmer], confirms ANPP as case 3 (as reported by M1). The teacher's instruction for the drug list (date [à confirmer]): for each drug, answer oui, non or à vérifier in the column "Présent dans la nomenclature algérienne ?"; note in "Remarques" what is useful (form or dosage absent, brand name met, source consulted); confirm the ATC codes with an official source. The list is a starting point, not a source of medical truth.
+Teacher reply of 2026-11-14: three-case rule. It does not name ANPP. ANPP is treated as case 3 by team decision, because its conditions are unclear (manual, minimal, study only, never republished, source and date always shown). No separate ANPP-specific reply from the teacher is documented.
 
-The teacher also gave an instruction for the official 40-drug list (date [à confirmer]): for each drug, answer oui, non or à vérifier in the column "Présent dans la nomenclature algérienne ?"; note in "Remarques" what is useful (form or dosage absent, brand name met, source consulted); confirm the ATC codes with an official source. The list is a starting point, not a source of medical truth. "À vérifier" is a provisional state, to be turned into oui or non by checking.
+Drug-list instruction. Source: platform resources page, drug-list instructions (« choisissez oui, non ou à vérifier dans la colonne "Présent dans la nomenclature algérienne ?" »). Standing instruction, undated. It applies to the drug list only, not to sources. The drug list is a starting point, not a source of medical truth; ATC codes are confirmed with an official source.
 
 ### 6.2 Team decisions
 
@@ -131,3 +131,5 @@ Answered: the pilot of 10 drugs is accepted for the requirement "3 sources inclu
 - Any answer built on the ANSM Thésaurus shows the version date (September 2023) and does not present it as current.
 - The original wording of source texts is kept; we never alter it.
 - Lower-trust sources are always flagged as such. Nothing is republished.
+- Any answer that uses a document from the European Medicines Agency (EMA) names the agency, gives the document URL and the month and year of access, and states that this is European information that can differ from the Algerian one. The officially adopted Algerian text prevails.
+- EMA documents are level 3, a complement only. Our EMA search was done by hand on 2026-11-21. The two ibuprofène documents found there are out of scope for the 3-source gate and are not counted as a source for ibuprofène in the report.
