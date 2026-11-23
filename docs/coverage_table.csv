@@ -1,0 +1,61 @@
+drug,source,status,n_docs,evidence
+paracétamol,anpp,ingested (2),2,
+paracétamol,ministry,ingested (1; plain DCI),1,
+paracétamol,pharmnet,found; excluded (OCR),0,docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md
+paracétamol,ansm,ingested; interactions only; 4 pairs under this name,0,
+paracétamol,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+paracétamol,ema,source absente (no document recorded),0,
+ibuprofène,anpp,ingested (1),1,
+ibuprofène,ministry,ingested (1; plain DCI),1,
+ibuprofène,pharmnet,source absente (no document recorded),0,
+ibuprofène,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
+ibuprofène,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+ibuprofène,ema,source absente (no document recorded),0,
+acide acétylsalicylique,anpp,ingested (1),1,
+acide acétylsalicylique,ministry,ingested (1; plain DCI),1,
+acide acétylsalicylique,pharmnet,source absente (no document recorded),0,
+acide acétylsalicylique,ansm,ingested; interactions only; 34 pairs under this name,0,
+acide acétylsalicylique,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+acide acétylsalicylique,ema,source absente (no document recorded),0,
+clarithromycine,anpp,not found by hand,0,M2 queries 2026-11-15
+clarithromycine,ministry,ingested (1; plain DCI),1,
+clarithromycine,pharmnet,source absente (no document recorded),0,
+clarithromycine,ansm,ingested; interactions only; 34 pairs under this name,0,
+clarithromycine,dailymed,found by hand; not ingested (on hold; file-to-URL links unverified),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+clarithromycine,ema,source absente (no document recorded),0,
+métronidazole,anpp,ingested (2),2,
+métronidazole,ministry,ingested (1; plain DCI),1,
+métronidazole,pharmnet,source absente (no document recorded),0,
+métronidazole,ansm,ingested; interactions only; 12 pairs under this name,0,
+métronidazole,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+métronidazole,ema,source absente (no document recorded),0,
+amoxicilline,anpp,not found by hand,0,M2 queries 2026-11-15
+amoxicilline,ministry,ingested (1; salt form),1,
+amoxicilline,pharmnet,ingested (1),1,
+amoxicilline,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
+amoxicilline,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+amoxicilline,ema,source absente (no document recorded),0,
+ramipril,anpp,not found by hand,0,M2 queries 2026-11-15
+ramipril,ministry,ingested (1; plain DCI),1,
+ramipril,pharmnet,found; excluded (OCR),0,docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md
+ramipril,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
+ramipril,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+ramipril,ema,source absente (no document recorded),0,
+valsartan,anpp,no plain document (combinations only; not ingested),0,M2 queries 2026-11-15
+valsartan,ministry,ingested (1; plain DCI),1,
+valsartan,pharmnet,source absente (no document recorded),0,
+valsartan,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
+valsartan,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+valsartan,ema,source absente (no document recorded),0,
+bisoprolol,anpp,ingested (2),2,
+bisoprolol,ministry,ingested (1; salt form),1,
+bisoprolol,pharmnet,source absente (no document recorded),0,
+bisoprolol,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
+bisoprolol,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+bisoprolol,ema,source absente (no document recorded),0,
+amlodipine,anpp,ingested (2),2,
+amlodipine,ministry,ingested (1; salt form),1,
+amlodipine,pharmnet,source absente (no document recorded),0,
+amlodipine,ansm,ingested; interactions only; 2 pairs under this name,0,
+amlodipine,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
+amlodipine,ema,source absente (no document recorded),0,
