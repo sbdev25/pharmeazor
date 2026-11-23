@@ -1,7 +1,17 @@
 Checked on: 2026-11-20
 Method: manual browser search on https://dailymed.nlm.nih.gov/dailymed/ (no script, no tool)
+Search filter used: Human Drugs (the only filter M2 reports; no other filter recorded)
+Queries were typed in capitals, one per drug. "Found" = results at active-ingredient level only.
 Checked by: M2
 Note: "0 results" means 0 results for that query on that date. It does not mean the drug is unavailable or unregistered.
+
+== Selection and saving of PDFs ==
+From these results M2 kept 14 US labels, read page by page (see data/manual/manifest_dailymed.csv).
+Each PDF was saved one by one in the browser, then copied to the data/manual folder.
+All saved files show CreationTime 2026-11-20 21:00:34 because of that batch copy.
+LastWriteTime was not verified after the copy.
+Not kept: ketoprofene (1), azithromycine (2), the topical metronidazole gels (2), and duplicate labels
+of aspirin, clarithromycin, paracetamol and valsartan. These are out of the 14-row sample.
 
 == paracetamol ==
 Query "ACETAMINOPHEN": 3 results
