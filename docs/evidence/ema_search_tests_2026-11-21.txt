@@ -38,7 +38,7 @@ Total results: 3; matching by INN: 0
 
 == valsartan ==
 Queries: "valsartan"
-Total results: 33; matching by INN (valsartan alone): 0
+Total results: 12; matching by INN (valsartan alone): 0
 Combination products seen:
 - amlodipine; valsartan: Dafiro, Copalia, Exforge (3 products, status Authorised, saved as combination documents)
 - sacubitril; valsartan: seen, not saved (outside the plain-substance scope; sacubitril is not in the national nomenclature)
