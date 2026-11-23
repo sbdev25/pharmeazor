@@ -6,7 +6,9 @@
 
 The PDF and the CSV carry ANSM text and stay OUT of Git. For safety the CLI
 refuses to write the CSV inside a git working tree (use --allow-in-repo only
-if you know the path is git-ignored).
+if you know the path is git-ignored). It also refuses to overwrite the PDF,
+and it does not create the output folder: a missing folder is an error.
+The CSV is written as UTF-8 without a byte order mark.
 """
 
 import argparse
@@ -29,6 +31,14 @@ logger = logging.getLogger(__name__)
 def _inside_git_tree(path: Path) -> bool:
     """True if any parent folder of ``path`` contains a .git entry."""
     return any((parent / ".git").exists() for parent in path.resolve().parents)
+
+
+def _same_file(first: Path, second: Path) -> bool:
+    """True if both paths point to the same file (aliases like sub/.. included)."""
+    try:
+        return first.samefile(second)
+    except OSError:  # one of the two does not exist (yet)
+        return first.resolve() == second.resolve()
 
 
 def _iso_date(value: str) -> str:
@@ -55,8 +65,17 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if _same_file(args.out, args.pdf):
+        print(f"refused: --out and --pdf are the same file: {args.out}", file=sys.stderr)
+        return 2
     if not args.allow_in_repo and _inside_git_tree(args.out):
         print(f"refused: {args.out} is inside a git working tree", file=sys.stderr)
+        return 2
+    if args.out.is_dir():
+        print(f"error: --out is a folder, give a file path: {args.out}", file=sys.stderr)
+        return 2
+    if not args.out.parent.is_dir():
+        print(f"error: output folder does not exist: {args.out.parent}", file=sys.stderr)
         return 2
     try:
         rows, report = parse_ansm_pdf(
@@ -69,7 +88,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (AnsmError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    args.out.write_text(rows_to_csv_text(rows), encoding="utf-8-sig", newline="")
+    # UTF-8 without BOM. Readers that use utf-8-sig still read this file.
+    args.out.write_text(rows_to_csv_text(rows), encoding="utf-8", newline="")
     print("\n".join(report.summary_lines()))
     print(f"wrote {len(rows)} rows to {args.out}")
     return 0
