@@ -61,3 +61,7 @@ Total results: 3; matching by INN: 0
 Queries: "azithromycine"; "azithromycin"
 Total results: 15; matching by INN: 1 (INN shown on that result: azithromycin)
 The matching result is an Article 31 referral document (Annex I), not a product information document. Not saved.
+
+== Corrections and notes (added 2026-11-23) ==
+Correction of a typing error: the valsartan total was written 33 in the log of 2026-11-21. Search "valsartan" re-run by M2 on 2026-11-23 with the filter "Include documents": 12 results. The 33 belongs to the separate search "acide acétylsalicylique" (2026-11-21), rechecked and correct.
+OCR: pages 12 and 16 (ibuprofène: Vlustozik and Pedea) and pages 26 and 51 (Dafiro, Copalia, Exforge) were OCR'd by the converter in the dry runs of 2026-11-22. Headings only (M2's reading, 2026-11-23). Not cited, not used as evidence.

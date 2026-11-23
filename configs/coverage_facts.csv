@@ -15,3 +15,5 @@ ramipril,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_s
 valsartan,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
 bisoprolol,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
 amlodipine,dailymed,found by hand; not ingested (on hold),docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+ibuprofène,ema,present; out of scope (Vlustozik; not the oral form in the pilot per M1),docs/evidence/ema_search_tests_2026-11-21.txt,2026-11-21
+ibuprofène,ema,present; out of scope (Pedea; not the oral form in the pilot per M1),docs/evidence/ema_search_tests_2026-11-21.txt,2026-11-21
