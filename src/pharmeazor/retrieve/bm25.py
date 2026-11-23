@@ -12,6 +12,9 @@ from rank_bm25 import BM25Okapi
 _TOKEN_RE = re.compile(r"[a-z0-9]+(?:[.,][0-9]+)?")
 _ANSM_NAME_RE = re.compile(r"^drug_[ab]:[ \t]*(.*)$", re.MULTILINE)
 
+# (source_name, section); a section of None means any section of that source.
+Scope = list[tuple[str, str | None]]
+
 
 def fold(text: str) -> str:
     """Lowercase and drop accents."""
@@ -47,18 +50,36 @@ def matches_drug(passage: dict, drugs: list[str]) -> bool:
     return fold(passage.get("drug_name") or "").strip() in wanted
 
 
+def in_scope(passage: dict, scope: Scope) -> bool:
+    """True if the passage's source (and section, when given) is listed in scope.
+
+    Empty scope: everything matches (no restriction).
+    """
+    if not scope:
+        return True
+    source = passage.get("source_name")
+    section = passage.get("section")
+    return any(s == source and (sec is None or sec == section) for s, sec in scope)
+
+
 class Bm25Index:
     def __init__(self, passages: list[dict]):
         self.passages = passages
         self._bm25 = BM25Okapi([tokenize(p["text"]) for p in passages])
 
     def top_k(
-        self, query: str, k: int = 3, drugs: list[str] | None = None
+        self,
+        query: str,
+        k: int = 3,
+        drugs: list[str] | None = None,
+        scope: Scope | None = None,
     ) -> list[tuple[dict, float]]:
-        """Score the whole corpus, then keep only passages matching `drugs` (if any)."""
+        """Score the whole corpus, then keep only passages matching `drugs` and `scope`."""
         scores = self._bm25.get_scores(tokenize(query))
         candidates = range(len(scores))
         if drugs:
             candidates = [i for i in candidates if matches_drug(self.passages[i], drugs)]
+        if scope:
+            candidates = [i for i in candidates if in_scope(self.passages[i], scope)]
         order = sorted(candidates, key=lambda i: scores[i], reverse=True)[:k]
         return [(self.passages[i], float(scores[i])) for i in order]
