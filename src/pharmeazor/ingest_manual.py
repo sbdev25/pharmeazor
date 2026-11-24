@@ -38,7 +38,7 @@ REQUIRED_COLUMNS = (
     "doc_type",
     "notes",
 )
-DOC_TYPES = ("RCP", "leaflet", "combined")
+DOC_TYPES = ("RCP", "leaflet", "combined", "table")
 
 
 class ManifestError(ValueError):

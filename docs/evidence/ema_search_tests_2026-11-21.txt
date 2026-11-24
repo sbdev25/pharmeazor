@@ -1,0 +1,68 @@
+Checked on: 2026-11-21
+Method: manual browser search (no script, no tool)
+Search page URL: https://www.ema.europa.eu/fr/search
+Search filter used: documents ("Include documents"), as reported by M2; no other filter recorded.
+Checked by: M2
+Note: counts are the totals shown by the site search for the queries listed. Every result was checked one by one for its INN field.
+Note: non-matching results are counted but not listed individually. A result is accepted only if its INN field matches the drug alone ("matching by INN").
+Note: "matching by INN: 0" does not mean the drug is not authorised. It means no result with that INN on this date for these queries.
+Note: queries in English (the INN) were tried in addition to the French spelling from configs/pilot_set.csv.
+
+== paracétamol ==
+Queries: "paracétamol"; "paracetamol"
+Total results: 73; matching by INN: 0
+
+== ibuprofène ==
+Queries: "ibuprofène"
+Total results: 5; matching by INN: 2 (Vlustozik, Pedea; INN ibuprofen, status Authorised)
+
+== acide acétylsalicylique ==
+Queries: "acide acétylsalicylique"; "acetylsalicylic acid"; "aspirin"
+Total results (all queries): 33; matching by INN: 0
+
+== clarithromycine ==
+Queries: "clarithromycine"; "clarithromycin"
+Total results: 4; matching by INN: 0
+
+== métronidazole ==
+Queries: "métronidazole"; "metronidazole"
+Total results: 3; matching by INN: 0
+
+== amoxicilline ==
+Queries: "amoxicilline"; "amoxicillin"
+Total results: 2; matching by INN: 0
+
+== ramipril ==
+Queries: "ramipril" (same spelling in French and English)
+Total results: 3; matching by INN: 0
+
+== valsartan ==
+Queries: "valsartan"
+Total results: 12; matching by INN (valsartan alone): 0
+Combination products seen:
+- amlodipine; valsartan: Dafiro, Copalia, Exforge (3 products, status Authorised, saved as combination documents)
+- sacubitril; valsartan: seen, not saved (outside the plain-substance scope; sacubitril: 0 rows with this name in dci or brand of configs/nomenclature.csv, 5425 rows, first sheet only; checked by script on 2026-11-24)
+
+
+== bisoprolol ==
+Queries: "bisoprolol" (same spelling in French and English)
+Total results: 0
+
+== amlodipine ==
+Queries: "amlodipine" (same spelling in French and English)
+Total results: 23; matching by INN: 0
+Combination products seen: amlodipine; valsartan (Dafiro, Copalia, Exforge)
+
+== kétoprofène (reserve) ==
+Queries: "kétoprofène"; "ketoprofen"
+Total results: 3; matching by INN: 0
+
+== azithromycine (reserve) ==
+Queries: "azithromycine"; "azithromycin"
+Total results: 15; matching by INN: 1 (INN shown on that result: azithromycin)
+The matching result is an Article 31 referral document (Annex I), not a product information document. Not saved.
+
+== Corrections and notes (added 2026-11-23) ==
+Correction of a typing error: the valsartan total was written 33 in the log of 2026-11-21. Search "valsartan" re-run by M2 on 2026-11-23 with the filter "Include documents": 12 results. The 33 belongs to the separate search "acide acétylsalicylique" (2026-11-21), rechecked and correct.
+OCR: pages 12 and 16 (ibuprofène: Vlustozik and Pedea) and pages 26 and 51 (Dafiro, Copalia, Exforge) were OCR'd by the converter in the dry runs of 2026-11-22. Headings only (M2's reading, 2026-11-23). Not cited, not used as evidence.
+Dafiro, Copalia and Exforge are combination products (amlodipine + valsartan): never filed under a plain DCI and never counted in the 3-source gate (M2, 2026-11-23).
