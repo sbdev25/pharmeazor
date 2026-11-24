@@ -50,3 +50,5 @@ data/manual/*
 
 # --- LibreOffice lock files ---
 .~lock.*
+configs/drug_dictionary.csv
+docs/ambiguity_nomenclature.csv

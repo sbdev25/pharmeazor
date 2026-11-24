@@ -32,11 +32,14 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
 
 def ansm_pairs(rows: list[dict[str, str]], drug: str) -> int:
-    """Pairs whose drug_a or drug_b contains the drug as a whole word (name match only)."""
+    """Distinct unordered pairs whose drug_a or drug_b contains the drug as a whole word."""
     pattern = re.compile(rf"\b{re.escape(fold(drug))}\b")
-    return sum(
-        1 for r in rows if pattern.search(fold(r["drug_a"])) or pattern.search(fold(r["drug_b"]))
-    )
+    pairs = {
+        frozenset((fold(r["drug_a"]), fold(r["drug_b"])))
+        for r in rows
+        if pattern.search(fold(r["drug_a"])) or pattern.search(fold(r["drug_b"]))
+    }
+    return len(pairs)
 
 
 def db_status(source: str, notes: list[str]) -> str:
@@ -75,7 +78,7 @@ def build(pilot, db, facts, ansm_rows, ansm_in_db):
                 else:
                     n = ansm_pairs(ansm_rows, drug)
                     status = (
-                        f"ingested; interactions only; {n} pairs under this name"
+                        f"ingested; interactions only; {n} distinct pairs under this name"
                         if n
                         else NO_ANSM_NAME
                     )
