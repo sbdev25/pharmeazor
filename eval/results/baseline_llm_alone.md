@@ -6,7 +6,11 @@
 - Questions: 10, one per pilot drug from configs/pilot_set.csv (role = pilot).
 - No source, no retrieval: the model answers alone.
 
-**Model answers are NOT shown here and are NOT drug facts.** 
+**Model answers are NOT shown here and are NOT drug facts.** This file records
+only whether the model answered, refused, errored, or was served from cache,
+and the number of calls used. Any real answer must come from a cited source in
+the pipeline, never from this baseline.
+
 ## Error classes observed when reading model output against the sources
 
 This baseline exists to show **what an LLM without retrieval gets wrong**, so the
@@ -31,11 +35,6 @@ Status: **not run with `--real` in this commit**. This section records the error
 classes observed when reading model output against the sources, as requested by
 M1; it does not store the model's text and does not present model output as a
 drug fact.
-
-This file records
-only whether the model answered, refused, errored, or was served from cache,
-and the number of calls used. Any real answer must come from a cited source in
-the pipeline, never from this baseline.
 
 - Calls used (network): 10
 - Calls served from cache: 0
