@@ -52,3 +52,11 @@ A page is relevant if its main content is at least one of:
 ## Known limits (to repeat in the report)
 - Samples come mostly from one source (Pharm'Net leaflets), so most pages will be relevant: precision alone is weakly informative.
 - Small sample: results are indicative, not general.
+
+## Filter v1 (`convert/relevance.py`), added 2026-11-22
+
+- Rule: an empty page is `unreadable`; a page with a French section-title word is `relevant`; otherwise a page of at least 450 characters is `relevant` and a shorter one is `not relevant`.
+- Hand labels: 64 pages from 10 Pharm'Net documents (at most 10 pages per document, fixed seed): 62 relevant, 2 not relevant. Results and limits: `docs/report/relevance_results.md`.
+- Scan pages (DOLIPRANE, DOLYC) were evaluated on the text layer embedded in the PDF; OCR was not tested.
+- The pharmacology edge case (section 8) was not annotated in this sample: no label carries the note `out of scope: pharmacology`.
+- A file without a manifest row (for example ALDACTONE) is not eligible for labelling.
