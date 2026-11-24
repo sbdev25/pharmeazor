@@ -1,0 +1,12 @@
+Source URL: https://www.miph.gov.dz/
+Checked on: 2026-11-22
+Method: manual browser (no script, no tool)
+Checked by: M2
+
+Terms page URL:
+[Not found]
+
+What was checked:
+
+The main navigation menus and the footer of the ministry website were checked for links labelled "Mentions légales", "Conditions d'utilisation", "Terms of use", "Politique de confidentialité" or similar legal-information pages. No general legal-terms page was identified. The site search box was not used.
+The same check was repeated on https://miph.gov.dz/ (without www) on 2026-11-22: no general legal-terms page was identified.
