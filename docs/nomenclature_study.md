@@ -24,7 +24,7 @@ The difference between 5430 non-empty rows and 5425 csv rows is not explained he
 
 All rows come from one sheet: Nomenclature Aout 2026 (5425).
 
-The 23 columns of configs/nomenclature.csv are 19 columns read from the first sheet (8 required, 11 optional) plus 4 added by the parser (source_sheet_row, source_file, source_sha256, source_sheet). Source: src/pharmeazor/convert/nomenclature.py, lines 21-30 (required), 44-56 (optional), 100-104 (added), as seen on develop 620dabd. The first sheet has 36 columns in total (max_column); the parser keeps these 19. The 19 of the sheet "Non Renouvelés" (max_column) is a different number and is unrelated.
+The 23 columns of configs/nomenclature.csv are 19 columns read from the first sheet (8 required, 11 optional) plus 4 added by the parser (source_sheet_row, source_file, source_sha256, source_sheet). Source: src/pharmeazor/convert/nomenclature.py: the list EXPECTED (required), the dictionary OPTIONAL_RENAME (optional) and the four df[...] assignments for source_sheet_row, source_file, source_sha256 and source_sheet (added), as read on develop 620dabd. The first sheet has 36 columns in total (max_column); the parser keeps these 19. The 19 of the sheet "Non Renouvelés" (max_column) is a different number and is unrelated. The sheet header row was not compared with the names in EXPECTED character by character; the parser raises an error if a required column is missing.
 
 type (4 distinct values): GE 4362; RE 958; BIO 58; empty 47.
 
