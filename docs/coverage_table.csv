@@ -1,7 +1,7 @@
 drug,source,status,n_docs,evidence
 paracétamol,anpp,ingested (2),2,
 paracétamol,ministry,ingested (1; plain DCI),1,
-paracétamol,pharmnet,found; excluded (OCR),0,docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md
+paracétamol,pharmnet,ingested (1),1,docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md
 paracétamol,ansm,ingested; interactions only; 2 distinct pairs under this name,0,
 paracétamol,dailymed,found by hand; not ingested (on hold),0,docs/evidence/dailymed_search_tests_2026-11-20.txt
 paracétamol,ema,source absente (no document recorded),0,
