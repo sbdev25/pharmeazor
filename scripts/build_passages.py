@@ -7,7 +7,12 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from pharmeazor.retrieve.passages import anpp_passages, ansm_passages, ministry_passages
+from pharmeazor.retrieve.passages import (
+    anpp_passages,
+    ansm_passages,
+    ministry_passages,
+    pharmnet_passages,
+)
 
 
 def build(db_path: str, out_path: str) -> int:
@@ -27,8 +32,10 @@ def build(db_path: str, out_path: str) -> int:
                 passages = ministry_passages(text, r["doc_id"])
             elif r["source_name"] == "ansm":
                 passages = ansm_passages(text, r["doc_id"])
+            elif r["source_name"] == "pharmnet":
+                passages = pharmnet_passages(text, r["doc_id"])
             else:
-                continue  # pharmnet and others: not cut yet
+                continue  # other sources: not cut yet
             for p in passages:
                 record = p.model_dump()
                 record.update(

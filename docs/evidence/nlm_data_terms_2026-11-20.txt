@@ -1,0 +1,21 @@
+URL: https://www.nlm.nih.gov/databases/download/terms_and_conditions.html
+DATE: 2026-11-20
+SOURCE: U.S. National Library of Medicine, terms for downloaded NLM data (FTP/download)
+TYPE: Reading note by M2. This is NOT a copy of the page text.
+IMPORTANT: This is a different page from the DailyMed web policies. It is kept for context only. M2 did not download any NLM data file.
+
+WHAT M2 READ ON 2026-11-20
+- Data must be acknowledged as "Courtesy of the U.S. National Library of Medicine".
+- No endorsement by the NLM may be implied.
+- No charges, usage fees or royalties are paid to NLM for this data.
+- Users who republish or redistribute NLM data must maintain the most current version, or clearly state that their distributed data may not reflect the most current or accurate NLM data.
+- NLM provides no express or implied warranties regarding the accuracy or completeness of the data.
+- Users agree to hold NLM and the U.S. Government harmless from liability resulting from errors in the data.
+- NLM disclaims liability for consequences resulting from the use, misuse or interpretation of information contained or not contained in the data.
+- NLM does not provide legal advice regarding copyright, fair use or other intellectual property rights.
+- NLM reserves the right to change the type and format of its machine-readable data. It will take reasonable steps to announce format changes before distribution.
+
+PAGE INFORMATION
+- The page shows "Last Reviewed: May 21, 2019".
+- These terms concern data downloaded from NLM FTP servers.
+- M2 did not download any NLM data file; these terms are recorded for context only.

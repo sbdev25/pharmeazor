@@ -151,6 +151,9 @@ Nomenclature sheets: the file clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx has th
 - **Case 3 (conditions unclear).** No standard robots.txt at the root, an unexplained non-standard robots file, terms say third-party content may be protected, and labels come from companies. Decision: MANUAL, small sample only. Level 3, complement only, never a substitute for the Algerian source. May become case 2 if the teacher confirms the reuse of company labels.
 - `license_notes`: NLM/DailyMed; US government works not copyrighted per NLM Web Policies but third-party (company) content may be protected; no standard robots.txt (root redirects); non-standard file disallows /archives/; manual sample only 2026-11-10.
 - Open question for the teacher (via M1): DailyMed labels are submitted by companies and NLM says non-government content may be protected. May we use a small manual sample of labels, citing source and date?
+- Manual sample of 2026-11-20 (M2): 14 US labels (`doc_type` leaflet, format pdf-text, level 3) listed in `data/manual/manifest_dailymed.csv`, `source_version` = date printed in each PDF. Search by hand on https://dailymed.nlm.nih.gov/dailymed/ with the filter "Human Drugs" (log: `dailymed_search_tests_2026-11-20.txt`). The four OTC labels (paracetamol, aspirin x2, ibuprofen) are marked "US OTC Drug Facts label" in `notes`. Scratch-DB dry run: `new=14 duplicate=0 failed=0`, then `new=0 duplicate=14 failed=0`.
+- Robots re-check of 2026-11-20: `https://dailymed.nlm.nih.gov/robots.txt` returned an HTML page, not a plain robots.txt (see `dailymed_terms_2026-11-20.txt`). Classification unchanged: case 3, manual, study only.
+- Out of scope, not ingested: the two topical metronidazole gels, and the labels removed from the first list of 28.
 
 ### 7b. EMA (EU)
 - Teacher's claim: EU official leaflets; check reuse conditions. **Partly confirmed on 2026-11-10:** an example page https://www.ema.europa.eu/en/medicines/human/EPAR/ozempic (HTML, product information PDF 1.34 MB, public summary PDF) and an Excel data download page exist; nothing downloaded.
@@ -212,6 +215,8 @@ Nomenclature sheets: the file clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx has th
 | dailymed_note_2026-11-10.txt | M2 observation note on DailyMed | 2026-11-10 |
 | dailymed_page_2026-11-10.png | Screenshot of DailyMed page | 2026-11-10 |
 | dailymed_terms_2026-11-10.png | Screenshot of NLM terms | 2026-11-10 |
+| dailymed_search_tests_2026-11-20.txt | Manual DailyMed search log (filter Human Drugs), selection and save notes | 2026-11-20 |
+| dailymed_terms_2026-11-20.txt | Reading note of NLM web policies and robots.txt re-check | 2026-11-20 |
 | nlm_robots_2026-11-10.txt | robots.txt of www.nlm.nih.gov (HTTP 200) | 2026-11-10 |
 | ema_robots_2026-11-10.txt | robots.txt of ema.europa.eu (HTTP 200) | 2026-11-10 |
 | ema_www_robots_2026-11-10.txt | robots.txt of www.ema.europa.eu (HTTP 200, same rules) | 2026-11-10 |

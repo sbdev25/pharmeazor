@@ -7,7 +7,7 @@ Purpose: describe the file as it is. No value is interpreted. Fields such as lis
 ## 1. File
 
 - File: clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx (data/raw/nomenclature/, not in Git).
-- SHA-256 (confirmed by M1): 950617AAF9FC1417BE4FD9624A7F880C6AA753D91CBFA8D903A9646969C65DEE
+- SHA-256 independently verified by M1 on 2026-11-24 on the copy received through the private folder: 950617AAF9FC1417BE4FD9624A7F880C6AA753D91CBFA8D903A9646969C65DEE
 - The older file liste-des-medicaments-enrgistres-2025.xlsx is superseded and is not described here.
 
 ## 2. Sheets (counted by script on 2026-11-24)
@@ -18,7 +18,7 @@ Purpose: describe the file as it is. No value is interpreted. Fields such as lis
 | Non Renouvelés (the sheet name ends with a space) | 1503 | 1496 | 19 | no |
 | Retraits | 2690 | 2684 | 21 | no |
 
-The difference between 5430 non-empty rows and 5425 csv rows is not explained here.
+Two gaps are not explained here: raw rows 5441 minus 5425 csv rows = 16, and non-empty rows 5430 (header included) minus 5425 csv rows = 5.
 
 ## 3. configs/nomenclature.csv (5425 rows)
 
