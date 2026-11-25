@@ -164,3 +164,27 @@ def anpp_passages(text: str, doc_id: str) -> tuple[list[Passage], list[str]]:
                     )
                 )
     return passages, list(result.not_found)
+
+
+def pharmnet_passages(text: str, doc_id: str) -> list[Passage]:
+    # Pharm'Net leaflets (level 4): cut per page, no section detection.
+    # Text is copied from the page, characters are never changed.
+    from pharmeazor.convert.pdf import split_pages
+
+    passages: list[Passage] = []
+    index = 0
+    for page_no, page_text in sorted(split_pages(text).items()):
+        for chunk in _split_text(page_text):
+            index += 1
+            passages.append(
+                Passage(
+                    passage_id=passage_id(doc_id, index),
+                    doc_id=doc_id,
+                    kind="section",
+                    section=None,
+                    page=page_no if page_no >= 1 else None,
+                    locator=f"page={page_no}; no section detection (pharmnet)",
+                    text=chunk,
+                )
+            )
+    return passages

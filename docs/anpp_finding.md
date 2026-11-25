@@ -1,5 +1,7 @@
 # ANPP finding (M2, Week 2)
 
+Note (2026-11-24): the hand tests of 2026-11-15 were not repeated. They were built on the superseded 560-row nomenclature file. Searches were by DCI and by brand name. A script check on 2026-11-24 against configs/nomenclature.csv (5425 rows, first sheet of clean_NOMENCLATURE.VERSION.AOUT_.2026-.xlsx only; class and dates are not interpreted) found: all 10 DCI used appear in the dci column (7 as an exact match after removing accents; amoxicilline, bisoprolol and amlodipine only inside a longer DCI string). Of the brand names used as queries and checked, 11 match the brand column exactly (ADFEN, ASPEGIC, CLARITHROMYCINE NS, BIOPAMOX, TANATRIL, TRIATEC, RAMIPRIL BEKER, AZITHROMYCINE BEKER, ZITROMICINE, ZOTRIX, DOLIPRANE) and XYDOL, ROVIL, AMODEX, PANADOL have no exact match, though each appears inside a longer brand name. "No exact match" is not a statement about registration.
+
 Date of hand tests: 2026-11-15. Author: M2. Status: ready for review.
 
 ## 1. Decision
@@ -90,7 +92,8 @@ Documents opened on 2026-11-10 (docs/evidence/anpp_sample_2026-11-10.txt): DOLIP
 
 ## 6. Open points
 
-- Teacher (via M1): may we automate a limited, polite collection (about 10 drugs, 1-3 s delay, cached) or collect by hand only? Is ANPP the official validating source meant? Is a 10-drug pilot acceptable for the requirement "3 sources including 1 official"?
+- Automation question (answered): the three-case rule received from the teacher via M1 (reply dated 2026-11-14, as relayed by M1) covers it. ANPP is classed as case 3 (conditions unclear: manual, minimal, study only); this is M2's reading, not a teacher confirmation.
+- Teacher (via M1): is ANPP the official validating source meant? Is a 10-drug pilot acceptable for the requirement "3 sources including 1 official"?
 - M1: decide what to do with the 3 pilot drugs not found. Both reserves were tested: azithromycine not found, ketoprofene found.
 - Collection limit used: 2 to 3 documents per drug was the intended ceiling. It was exceeded for paracetamol (5), metronidazole (4) and amlodipine (4 results, 2 already counted), because the result lists were short. M1 to confirm this is acceptable.
 - The PDFs are kept outside Git. Manifest rows are committed once M1 publishes the ingest_manual format.
