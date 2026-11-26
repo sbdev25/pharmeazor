@@ -52,7 +52,7 @@ Based on what we saw in the sources (see docs/source_audit.md):
 | Interactions (existence) | ANPP vs ANSM | A pair present in one and absent in the other is an omission, not a conflict |
 | Adverse effects | Optional, later | Only if time allows |
 
-A difference in the first row (names, strengths, forms) is an identity mismatch, not a clinical disagreement. Decision of 2026-11-22 (M1, section 8): identity mismatches are recorded separately and do not count toward the 10 annotated disagreements
+A difference in the first row (names, strengths, forms) is an identity mismatch, not a clinical disagreement. Decision of 2026-11-22 (M1, section 8): identity mismatches are recorded separately and do not count toward the 10 annotated disagreements.
 
 ## 5. How the hierarchy decides
 
@@ -63,7 +63,7 @@ Rules:
 2. Foreign sources (level 3) complement the Algerian source and never replace it, because a leaflet can differ by country.
 3. Same level: no winner. Both are shown, with the sources and the dates.
 4. A lower-trust value is never shown alone. It always carries its level, source and collection date.
-5. The ANSM Thésaurus always shows its version date (September 2023) and is never presented as current. M2's reading (2026-11-22, not a quote, not confirmed by the teacher): ANSM itself says up-to-date interaction information is in each RCP and leaflet, which would support ranking the ANPP RCP higher on interactions. ANSM wording is never altered (legal notice).
+5. The ANSM Thésaurus always shows its version date (15 Sept 2023) and is never presented as current. M2's reading (2026-11-22, not a quote, not confirmed by the teacher): ANSM itself says up-to-date interaction information is in each RCP and leaflet, which would support ranking the ANPP RCP higher on interactions. ANSM wording is never altered (legal notice).
 6. Every number in an answer must appear word for word in the cited passage (number check). A number that cannot be found is blocked.
 
 ## 6. How a disagreement is recorded
@@ -121,7 +121,7 @@ Dependencies: name normalization (M5), section extraction (M3, M4), passages and
 - Q1: Yes. Two level 1 documents that differ on the same DCI, strength and form count as a disagreement.
 - Q2: Yes. ANPP vs ANSM on an interaction level counts, always with the ANSM version date ("15 Sept 2023").
 - Q3: No. Identity mismatches between ANPP and the ministry are recorded separately and do not count toward the 10.
-- Q4 (pilot size), reported by M1 as the teacher's answer: a 10-drug pilot is accepted, with at least 3 sources including 1 official, a full coverage table, and "source absente" for what is not found, never filled from memory. This is no longer an open question.
+- Q4 (pilot size), teacher reply of 2026-11-21, per M1: a 10-drug pilot is accepted, with at least 3 sources including 1 official, a full coverage table, and "source absente" for what is not found, never filled from memory. This is no longer an open question.
 - No disagreement is ever written from memory.
 
 ### 8.2 Data available (counts given by M1 from the database, 2026-11-22)
