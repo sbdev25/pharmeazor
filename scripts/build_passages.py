@@ -10,6 +10,7 @@ from pathlib import Path
 from pharmeazor.retrieve.passages import (
     anpp_passages,
     ansm_passages,
+    dailymed_passages,
     ministry_passages,
     pharmnet_passages,
 )
@@ -34,6 +35,8 @@ def build(db_path: str, out_path: str) -> int:
                 passages = ansm_passages(text, r["doc_id"])
             elif r["source_name"] == "pharmnet":
                 passages = pharmnet_passages(text, r["doc_id"])
+            elif r["source_name"] == "dailymed":
+                passages = dailymed_passages(text, r["doc_id"])
             else:
                 continue  # other sources: not cut yet
             for p in passages:
