@@ -75,3 +75,17 @@ The Aldactone document filename is `pharmnet_spironolactone_aldactone.pdf`.
 - Nothing is filled from memory. Missing values are "source absente".
 
 **HOLD vs exclusion rule:** The BIOCLAV RCP is marked `HOLD (combination convention not merged)` because the combination convention has not been merged. The 2026-11-22 DOLIPRANE scan is marked `HOLD (scan, digit check not done)` pending digit verification. These are manifest HOLD states and must not be confused with OCR quality exclusions documented above. The 2026-11-15 DOLIPRANE and TRIATEC documents, and the AUGMENTIN enfant scan, are documented separately as excluded from ingestion because of OCR quality.
+
+## Excluded page list
+
+The exclusions below are at document level. Every page belonging to each excluded PDF was excluded from ingestion.
+
+| Document | Excluded pages | Page count | Basis |
+|---|---:|---:|---|
+| DOLIPRANE 2-4 | 1 | 1 | Dosing table structure destroyed; values cannot be matched reliably to weight ranges |
+| TRIATEC (ramipril) | 1 | 1 | OCR confidence 58.7, below threshold 60; dosing section unreadable |
+| AUGMENTIN enfant | 1-2 | 2 | Scanned notice with poor OCR quality; document excluded as a whole |
+
+Page counts were checked directly from the original PDFs using PyMuPDF on 2026-11-26.
+
+Important: this is a list of pages excluded because their entire source documents were excluded. It does not claim that each page received an independent OCR error-rate measurement.
