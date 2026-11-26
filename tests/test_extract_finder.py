@@ -187,3 +187,30 @@ def test_split_number_line_is_not_left_in_the_previous_section() -> None:
     assert indications is not None and indications.text == "A\n"
     assert posology is not None and posology.text == "B\n"
     assert posology.matched_heading == "Posologie et mode d'administration"
+
+
+def test_body_without_digits_is_cut_exactly_and_no_number_is_added() -> None:
+    body = "Se conformer \u00e0 l'avis du m\u00e9decin.\n"
+    text = doc("4.2 Posologie et mode d'administration\n" + body + "4.3 Contre-indications\nC\n")
+    result = find_sections(text, names=("posology",))
+    section = result.get("posology")
+    assert section is not None
+    assert section.text == body
+    assert not any(char.isdigit() for char in section.text)
+    assert result.not_found == []
+
+
+def test_repeated_non_target_heading_still_ends_the_target_section() -> None:
+    heading = "4.8 Effets ind\u00e9sirables\n"
+    text = doc(
+        "4.2 Posologie et mode d'administration\nPosology body.\n"
+        + heading
+        + "x\n"
+        + heading
+        + "y\n"
+    )
+    result = find_sections(text, names=("posology",))
+    section = result.get("posology")
+    assert section is not None
+    assert section.text == "Posology body.\n"
+    assert result.not_found == []
