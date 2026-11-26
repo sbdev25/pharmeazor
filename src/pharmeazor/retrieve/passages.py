@@ -188,3 +188,28 @@ def pharmnet_passages(text: str, doc_id: str) -> list[Passage]:
                 )
             )
     return passages
+
+
+def dailymed_passages(text: str, doc_id: str) -> list[Passage]:
+    # DailyMed labels (level 3, English): cut per page, no section detection.
+    # find_sections has French headings, so it is not used here.
+    # Text is copied from the page, characters are never changed.
+    from pharmeazor.convert.pdf import split_pages
+
+    passages: list[Passage] = []
+    index = 0
+    for page_no, page_text in sorted(split_pages(text).items()):
+        for chunk in _split_text(page_text):
+            index += 1
+            passages.append(
+                Passage(
+                    passage_id=passage_id(doc_id, index),
+                    doc_id=doc_id,
+                    kind="section",
+                    section=None,
+                    page=page_no if page_no >= 1 else None,
+                    locator=f"page={page_no}; no section detection (dailymed)",
+                    text=chunk,
+                )
+            )
+    return passages
