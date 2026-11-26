@@ -124,26 +124,31 @@ Dependencies: name normalization (M5), section extraction (M3, M4), passages and
 - Q4 (pilot size), teacher reply of 2026-11-21, per M1: a 10-drug pilot is accepted, with at least 3 sources including 1 official, a full coverage table, and "source absente" for what is not found, never filled from memory. This is no longer an open question.
 - No disagreement is ever written from memory.
 
-### 8.2 Data available (counts given by M1 from the database, 2026-11-22)
+### 8.2 Data available (counts from docs/coverage_table.md, generated 2026-11-25 from the database of 23 documents; updated by M2 on 2026-11-27)
 
-| Source | Level | Format | Documents |
+| Source | Level | Format | Documents (as in the coverage table) |
 |---|---|---|---|
 | ANPP | 1 | pdf-text | 10 documents on 6 DCI: paracétamol 2, ibuprofène 1, acide acétylsalicylique 1, métronidazole 2, bisoprolol 2, amlodipine 2 |
-| Ministry nomenclature | 2 | table | 10 documents, one per pilot drug (7 plain DCI, 3 salt form for amoxicilline, bisoprolol, amlodipine) |
-| Pharm'Net | 4 | leaflet | amoxicilline 1 (BIOPAMOX, 32 pages) |
-| ANSM, DailyMed | 3 | | nothing ingested at this date |
+| Ministry nomenclature | 2 | table | 10 documents, one per pilot drug (plain DCI for 7, salt form for amoxicilline, bisoprolol, amlodipine) |
+| Pharm'Net | 4 | leaflet | paracétamol 1, amoxicilline 1 (BIOPAMOX). Ramipril: found, excluded (OCR) |
+| ANSM Thésaurus (15 Sept 2023) | 3 | table | 1 document, interactions only. Distinct pairs under the drug name: clarithromycine 17, acide acétylsalicylique 17, métronidazole 6, paracétamol 2, amlodipine 1 |
+| DailyMed | 3 | leaflet | "Found by hand; not ingested (on hold)" in the table of 2026-11-25. A verified manifest (#105) and a passage cutter (#106) exist on develop since; the current ingestion status is to be confirmed by M1 |
+| EMA | 3 | leaflet | Nothing ingested |
 
-- Replay of manifest_anpp.csv: new=0 duplicate=10 failed=0.
+- 23 documents in total at the table's date: 10 ANPP, 10 ministry, 2 Pharm'Net, 1 ANSM.
+- Replay of manifest_anpp.csv on 2026-11-22: new=0 duplicate=10 failed=0.
 - Pharm'Net DOLIPRANE and TRIATEC scans: found, excluded (OCR), tested by M1 on 2026-11-22 (TRIATEC confidence 58.7; DOLIPRANE dosing table corrupted).
 - Not found on ANPP with our queries: clarithromycine, amoxicilline, ramipril ("not found" means no result for those queries, not "unregistered"). Valsartan appears only in combination documents, which are not ingested.
-- EMA and DailyMed files are not in the database. The two EMA ibuprofen documents (IV, premature newborns) are out of scope and are never compared with ANPP.
+- The ANSM pair count is a name match, not class membership.
+- The two EMA ibuprofen documents (IV, premature newborns) are out of scope and are never compared with ANPP.
 
 ### 8.3 Pairs this data allows
 
 - Two ANPP documents on the same DCI: paracétamol, métronidazole, bisoprolol, amlodipine. They are candidates under Q1 only if strength and form are the same; otherwise they are a scope_difference and are not compared.
-- ANPP vs ANSM (Q2): not possible yet, no ANSM data in the database.
+- ANPP vs ANSM (Q2): now possible by name for four drugs that have both an ANPP document and ANSM rows: paracétamol, acide acétylsalicylique, métronidazole, amlodipine. These are candidates only. No disagreement is claimed until both passages are read in the saved documents.
 - ANPP vs Pharm'Net: not possible, BIOPAMOX (amoxicilline) has no ANPP counterpart.
 - ANPP vs ministry: identity only; recorded separately and not counted (Q3).
+- DailyMed pairs: possible only once M1 confirms which rows are ingested.
 
 No pair is recorded yet. A pair is added to eval/disagreements.csv only after both passages are read in the saved documents and the pair is derived from the database.
 
