@@ -1,5 +1,5 @@
 # Retrieval results: BM25 baseline (embeddings not run yet)
-
+Pool: 4,536 passages (3,764 old + 772 DailyMed). n = 21 annotated questions (9 earlier + 12 new q22-q33). Not comparable with the earlier 3 of 9 (n and pool differ).
 Date of run: 2026-11-27. Code: `src/pharmeazor/retrieve/evaluate.py` (develop 1cea8a3).
 Passages: `data/cache/passages.jsonl` (4,536 passages, built 2026-11-26 by M1 from
 develop 1cea8a3, SHA-256 512a40cd3772798a1be52f273902bb35e4f70e8813e17a3c2ad64677cad0797d;
