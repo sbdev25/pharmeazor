@@ -156,6 +156,24 @@ No pair is recorded yet. A pair is added to eval/disagreements.csv only after bo
 
 The corpus is small and collected by hand, so finding 10 real disagreements remains a risk. Q1 widens what counts, but the pairs above depend on strength and form, which we have not read yet.
 
+### 8.5 Two worked examples (decision not to record)
+
+Source of the quotes: the extraction pairs_for_m2.txt (built 2026-11-26, per M1). The sentences below are copied by script and checked as identical after whitespace normalisation only.
+
+**Example 1: metronidazole + busulfan, field interactions.**
+
+- ANPP (doc_53b8d726b64e, passage doc_53b8d726b64e-00007, page 5): "Avec le busulfan à fortes doses : doublement des concentrations de busulfan par le métronidazole."
+- ANSM Thesaurus (doc_de429fd7decd, csv_row 525, version 15 Sept 2023, level "Association DECONSEILLEE"): same sentence.
+- Decision: not recorded, no disagreement. The wording is identical.
+
+**Example 2: metronidazole + disulfirame, field interactions.**
+
+- ANPP (doc_53b8d726b64e, passage doc_53b8d726b64e-00007, page 5): "Risque d’épisodes de psychose aiguë ou d’état confusionnel, réversibles à l’arrêt de l’association."
+- ANSM Thesaurus (doc_de429fd7decd, csv_row 966, version 15 Sept 2023, level "Association DECONSEILLEE"): same sentence.
+- Decision: not recorded, no disagreement. The wording is identical.
+
+**Limits of both examples.** Only the description was compared. The ANSM level is stated in the row. The ANPP level is not stated in the passage that holds the pair: the heading "Associations déconseillées" is in passage doc_53b8d726b64e-00005 (page 4), the pair is in -00007 (page 5), and a page-header passage (-00006) lies between them. "Same level" is therefore an inference from heading order, not a verified fact. Only one of the two ANPP métronidazole documents (doc_53b8d726b64e) was read for these pairs; doc_662b313ac9f2 was not compared. These examples are not counted among the 10 disagreements.
+
 ## 9. Out of scope
 
 - Any code (this is a design note).
