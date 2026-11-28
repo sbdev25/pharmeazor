@@ -132,10 +132,10 @@ Dependencies: name normalization (M5), section extraction (M3, M4), passages and
 | Ministry nomenclature | 2 | table | 10 documents, one per pilot drug (plain DCI for 7, salt form for amoxicilline, bisoprolol, amlodipine) |
 | Pharm'Net | 4 | leaflet | paracétamol 1, amoxicilline 1 (BIOPAMOX). Ramipril: found, excluded (OCR) |
 | ANSM Thésaurus (15 Sept 2023) | 3 | table | 1 document, interactions only. Distinct pairs under the drug name: clarithromycine 17, acide acétylsalicylique 17, métronidazole 6, paracétamol 2, amlodipine 1 |
-| DailyMed | 3 | leaflet | "Found by hand; not ingested (on hold)" in the table of 2026-11-25. A verified manifest (#105) and a passage cutter (#106) exist on develop since; the current ingestion status is to be confirmed by M1 |
+| DailyMed | 3 | leaflet | Ingested (US labels, level 3, English): 14 documents, per M1 on 2026-11-28 (manifest #105, passage cutter #106) |
 | EMA | 3 | leaflet | Nothing ingested |
 
-- 23 documents in total at the table's date: 10 ANPP, 10 ministry, 2 Pharm'Net, 1 ANSM.
+- 23 documents in the table of 2026-11-25 (10 ANPP, 10 ministry, 2 Pharm'Net, 1 ANSM). Per M1 (2026-11-28) the real database now has 37 documents (the same plus 14 DailyMed); M1 is regenerating the coverage table.
 - Replay of manifest_anpp.csv on 2026-11-22: new=0 duplicate=10 failed=0.
 - Pharm'Net DOLIPRANE and TRIATEC scans: found, excluded (OCR), tested by M1 on 2026-11-22 (TRIATEC confidence 58.7; DOLIPRANE dosing table corrupted).
 - Not found on ANPP with our queries: clarithromycine, amoxicilline, ramipril ("not found" means no result for those queries, not "unregistered"). Valsartan appears only in combination documents, which are not ingested.
@@ -148,7 +148,7 @@ Dependencies: name normalization (M5), section extraction (M3, M4), passages and
 - ANPP vs ANSM (Q2): now possible by name for four drugs that have both an ANPP document and ANSM rows: paracétamol, acide acétylsalicylique, métronidazole, amlodipine. These are candidates only. No disagreement is claimed until both passages are read in the saved documents.
 - ANPP vs Pharm'Net: not possible, BIOPAMOX (amoxicilline) has no ANPP counterpart.
 - ANPP vs ministry: identity only; recorded separately and not counted (Q3).
-- DailyMed pairs: possible only once M1 confirms which rows are ingested.
+- DailyMed pairs (US labels, English): now possible; none recorded yet.
 
 No pair is recorded yet. A pair is added to eval/disagreements.csv only after both passages are read in the saved documents and the pair is derived from the database.
 
