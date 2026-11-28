@@ -3,29 +3,24 @@
 
 Passage and question vectors are encoded elsewhere (Colab) with a local model and
 saved as .npy files. Vectors are L2-normalised, so cosine similarity is a dot product.
-Only questions that were already encoded can be searched.
+A question that was not encoded can be searched only if a `query_encoder` is given;
+otherwise a KeyError is raised.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
 
+from pharmeazor.retrieve.base import Hit
 from pharmeazor.retrieve.bm25 import in_scope, load_passages, matches_drug
 from pharmeazor.retrieve.evaluate import CATEGORY_SCOPE
 
-
-@dataclass(frozen=True)
-class Hit:
-    passage_id: str
-    doc_id: str
-    page: int | None
-    score: float
-    text: str
+QUERY_PREFIX = "query: "
 
 
 class EmbeddingIndex:
@@ -37,6 +32,7 @@ class EmbeddingIndex:
         vectors: np.ndarray,
         query_vectors: dict[str, np.ndarray],
         name: str = "multilingual-e5-small",
+        query_encoder: Callable[[str], np.ndarray] | None = None,
     ):
         if vectors.shape[0] != len(passages):
             raise ValueError(f"{vectors.shape[0]} vectors for {len(passages)} passages")
@@ -44,6 +40,7 @@ class EmbeddingIndex:
         self.vectors = vectors
         self.query_vectors = query_vectors
         self.name = name
+        self.query_encoder = query_encoder
 
     @classmethod
     def from_files(
@@ -56,6 +53,7 @@ class EmbeddingIndex:
         questions_path: str | Path,
         meta_path: str | Path | None = None,
         name: str = "multilingual-e5-small",
+        query_encoder: Callable[[str], np.ndarray] | None = None,
     ) -> EmbeddingIndex:
         """Load everything and check that vectors match passages and questions."""
         passages = load_passages(passages_path)
@@ -78,7 +76,19 @@ class EmbeddingIndex:
                 q = json.loads(line)
                 if q["id"] in by_id:
                     query_vectors[q["question"]] = by_id[q["id"]]
-        return cls(passages, np.load(vectors_path), query_vectors, name)
+        return cls(passages, np.load(vectors_path), query_vectors, name, query_encoder)
+
+    def _query_vector(self, query: str) -> np.ndarray:
+        qvec = self.query_vectors.get(query)
+        if qvec is not None:
+            return qvec
+        if self.query_encoder is None:
+            raise KeyError(f"no precomputed vector for query: {query[:60]!r}")
+        vec = np.asarray(self.query_encoder(QUERY_PREFIX + query), dtype=np.float32)
+        norm = float(np.linalg.norm(vec))
+        if norm == 0.0:
+            raise ValueError("query encoder returned a zero vector")
+        return vec / norm
 
     def search(
         self,
@@ -88,10 +98,8 @@ class EmbeddingIndex:
         drug: str | None = None,
         category: str | None = None,
     ) -> list[Hit]:
-        """`query` is a question id or the exact question text that was encoded."""
-        qvec = self.query_vectors.get(query)
-        if qvec is None:
-            raise KeyError(f"no precomputed vector for query: {query[:60]!r}")
+        """`query` is an encoded question id or text, or any text if a query_encoder is set."""
+        qvec = self._query_vector(query)
         drugs = [drug] if drug else []
         scope = CATEGORY_SCOPE.get(category, []) if category else []
         scores = self.vectors @ qvec

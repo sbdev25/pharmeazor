@@ -53,3 +53,28 @@ def test_from_files_rejects_id_mismatch(tmp_path) -> None:
             p, tmp_path / "pv.npy", tmp_path / "pids.json",
             tmp_path / "qv.npy", tmp_path / "qids.json", tmp_path / "q.jsonl",
         )  # fmt: skip
+
+
+def test_encoder_used_for_unknown_query_with_prefix() -> None:
+    seen: list[str] = []
+
+    def fake_encoder(text: str) -> np.ndarray:
+        seen.append(text)
+        return np.array([0.0, 5.0], dtype=np.float32)  # not normalised on purpose
+
+    vectors = np.array([[1.0, 0.0], [0.0, 1.0], [0.8, 0.6]], dtype=np.float32)
+    idx = EmbeddingIndex(_passages(), vectors, {}, query_encoder=fake_encoder)
+    hits = idx.search("new question", k=1)
+    assert seen == ["query: new question"]
+    assert hits[0].passage_id == "p1"
+    assert hits[0].score == pytest.approx(1.0)
+
+
+def test_precomputed_vector_wins_over_encoder() -> None:
+    def boom(_: str) -> np.ndarray:
+        raise AssertionError("encoder must not be called")
+
+    vectors = np.array([[1.0, 0.0], [0.0, 1.0], [0.8, 0.6]], dtype=np.float32)
+    queries = {"q1": np.array([1.0, 0.0], dtype=np.float32)}
+    idx = EmbeddingIndex(_passages(), vectors, queries, query_encoder=boom)
+    assert idx.search("q1", k=1)[0].passage_id == "p0"
