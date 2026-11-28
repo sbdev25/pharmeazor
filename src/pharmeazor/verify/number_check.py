@@ -28,8 +28,13 @@ _CITATION_MARKER = re.compile(r"\[\d+\]")
 _WHITESPACE = re.compile(r"\s+")
 
 _NUM = r"\d{1,3}(?: \d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?"
+_BASE = (
+    r"(?:microgrammes?|milligrammes?|grammes?|µg|mcg|mg|kg|g|ml|l|%|"
+    r"heures?|h|jours?|j|semaines?|mois|ans?)"
+)
 _UNIT = (
     r"mg/kg/j(?:ours?)?|mg/kg|mg/j(?:ours?)?|g/j(?:ours?)?|ml/kg|"
+    rf"{_BASE}\s*/\s*(?:\d+(?:[.,]\d+)?\s*)?[A-Za-zÀ-ÿ]+|"
     r"fois\s+par\s+jour|fois\s*/\s*jour|fois|"
     r"microgrammes?|milligrammes?|grammes?|µg|mcg|mg|kg|g|ml|l|%|"
     r"heures?|h|jours?|j|semaines?|mois|ans?"
@@ -40,6 +45,32 @@ _TOKEN = re.compile(
 )
 _RANGE_SEP = re.compile(r"^\s*(?:à|-|–|—)\s*$")
 
+_THOUSANDS_LOOKALIKE = re.compile(r"^[1-9]\d{0,2}(?:[.,]\d{3})+$")
+_NUMBER_WORDS = {
+    "deux": "2",
+    "trois": "3",
+    "quatre": "4",
+    "cinq": "5",
+    "six": "6",
+    "sept": "7",
+    "huit": "8",
+    "neuf": "9",
+    "dix": "10",
+    "onze": "11",
+    "douze": "12",
+    "quinze": "15",
+    "vingt": "20",
+    "trente": "30",
+}
+_NUMBER_WORD_RE = re.compile(
+    r"\b(" + "|".join(_NUMBER_WORDS) + r")\b",
+    re.IGNORECASE,
+)
+_ONE_WORD_RE = re.compile(
+    r"\b(?:un|une)\b(?=\s+(?:fois|jours?|semaines?|mois|ans?|heures?|mg|g|ml|µg|mcg)\b"
+    r"|\s*(?:à|-|–)\s*\d)",
+    re.IGNORECASE,
+)
 _UNIT_WORDS = {
     "j": "jour",
     "jour": "jour",
@@ -77,6 +108,8 @@ class _Item:
 def _normalize_text(text: str) -> str:
     text = _SPACES.sub(" ", text)
     text = text.replace("μ", "µ")
+    text = _NUMBER_WORD_RE.sub(lambda m: _NUMBER_WORDS[m.group(1).lower()], text)
+    text = _ONE_WORD_RE.sub("1", text)
     return text
 
 
@@ -95,7 +128,10 @@ def _canon_unit(unit: str | None) -> str | None:
 
 
 def _canon_value(raw: str) -> str:
-    cleaned = raw.replace(" ", "").replace(",", ".")
+    compact = raw.replace(" ", "")
+    if _THOUSANDS_LOOKALIKE.match(compact):
+        return "amb:" + compact  # 1.000 may mean 1 or 1000: never equals another value
+    cleaned = compact.replace(",", ".")
     try:
         value = Decimal(cleaned)
     except InvalidOperation as exc:  # fail closed: caller catches
@@ -177,7 +213,7 @@ def check_numbers(answer: str, passages: list[str]) -> CheckResult:
             if item.second is not None:
                 found = (item.first, item.second) in ranges
             elif item.first[1] is None:
-                found = item.first[0] in values
+                found = item.first in quantities
             else:
                 found = item.first in quantities
             if not found:
