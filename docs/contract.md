@@ -185,3 +185,33 @@ The header is `docs/manifest_template.csv`. One row per file. Files stay out of 
 | `notes` | Optional; appended to `license_notes` |
 
 `robots_status` is always `manual`. Behaviour: a bad row (missing file, invalid value) is reported and skipped; the run continues. Duplicates are skipped by the storage layer, so a second run reports `new=0`. Exit code: 0 if no row failed, 1 if any failed, 2 if the manifest is unusable. Rows are ingested in manifest order.
+
+## 8. Retriever interface and answer JSON
+
+Proposed. Called "10.1" in PROJECT_CONTEXT; the number is 8 here because this file
+ends at section 7. The signature is the one announced to M3 and M5.
+
+### 8.1 Retriever
+
+Code: `src/pharmeazor/retrieve/base.py` (`Hit`, `Retriever`). BM25 adapter:
+`retrieve/bm25_retriever.py`.
+
+- `Hit`: `passage_id`, `doc_id`, `page`, `score`, `text`.
+- `Retriever.search(query, k=3, *, drug=None, category=None) -> list[Hit]`, plus a `name` attribute.
+- Results are sorted by score, best first, at most `k`.
+- `Hit.text` is the passage text, copied and never rewritten.
+- `drug` and `category` are optional filters. A retriever does not know where they
+  came from; the evaluation harness records whether they were annotated (oracle) or
+  detected from the raw question (`normalize.query_names`).
+- A category with no scope mapping means no restriction, never an error.
+
+### 8.2 Answer JSON
+
+Produced by the model, then checked by code. Fields: `answer`, `citations` (each with `doc_id`, `page`, `quote`) and `refusal`.
+
+- Each `quote` must be a substring of the cited passage. If not, the citation is rejected.
+- A refusal sets `refusal` to a reason and leaves `answer` empty.
+- Numbers in `answer` go through `verify.number_check.check_numbers` against the cited
+  passages. A failed check blocks the answer.
+- The final answer shown to the user follows the (a) to (d) format and is built by
+  code from this JSON.
