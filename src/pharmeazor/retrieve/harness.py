@@ -133,18 +133,32 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--passages", default="data/cache/passages.jsonl")
     ap.add_argument("--set-type", default="development")
     ap.add_argument("--k", type=int, default=3)
+    ap.add_argument("--detected", action="store_true")
+    ap.add_argument("--dictionary", default="configs/drug_dictionary.csv")
+    ap.add_argument("--pilot", default="configs/pilot_set.csv")
     args = ap.parse_args(argv)
 
     from pharmeazor.retrieve.bm25_retriever import Bm25Retriever
 
     retriever = Bm25Retriever.from_file(args.passages)
     questions = load_annotated(args.questions)
-    modes = ("no_filter", "oracle_drug", "oracle_category", "oracle_both")
-    results = {m: run_mode(retriever, questions, m, args.k) for m in modes}
+    modes = ["no_filter", "oracle_drug", "oracle_category", "oracle_both"]
+    detector = None
+    if args.detected:
+        from pharmeazor.retrieve.detected import Detector, load_known, load_matcher
+
+        detector = Detector(load_matcher(args.dictionary), load_known(args.pilot))
+        modes.insert(1, "detected")
+    results = {m: run_mode(retriever, questions, m, args.k, detector) for m in modes}
     for line in format_table(retriever.name, results, args.set_type, args.k):
         print(line)
     for line in format_per_question(results):
         print(line)
+    if detector is not None:
+        print(
+            f"detected: ran without a drug filter on {detector.n_unfiltered} of "
+            f"{detector.n_calls} questions (none or 2+ clean drugs)"
+        )
 
 
 if __name__ == "__main__":
