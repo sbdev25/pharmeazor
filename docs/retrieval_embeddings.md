@@ -18,7 +18,7 @@ The BM25 baseline and its limits are in `docs/retrieval_results.md` (PR for q22-
   encoded can be evaluated. A live chain needs query encoding at run time or cached vectors
   (to be decided with M1).
 - Truncation: the model keeps at most 512 tokens. 106 of 4,536 passages are longer
-  (longest 945 tokens) and are cut. We did not check whether any reference passage is among them.
+  (longest 945 tokens) and are cut. None of the reference passages of the 21 annotated questions is among them (checked by script on 2026-11-30).
 - Hybrid = reciprocal rank fusion of the BM25 and embedding rankings, constant 60. The
   constant was chosen once and not tuned.
 - Metric: a reference passage is among the top 3. Same filters as BM25 (`matches_drug`,
