@@ -80,7 +80,30 @@ Remarks (facts from the table only):
   label (cross-language cases). q24 and q25 are misspelled on purpose. Only q25 is a hit
   without scope; q24 needs both oracles. Not enough cases to conclude anything.
 
+## How to rerun the comparison (BM25, embeddings, hybrid, detected)
+
+Results of the embeddings and hybrid runs are in `docs/retrieval_embeddings.md`
+(branch eval/retrieval-embeddings). One command, run by M3: the 5 vector files are only on
+M3's machine, in `data/cache/`. Embeddings use PRECOMPUTED query vectors, so the questions
+file must be the 33-line file. Set type of every row: development (n = 21 annotated questions).
+
+Linux / macOS:
+
+    git show eval/questions-q22-q33:eval/questions.jsonl > /tmp/questions_33.jsonl
+    PYTHONPATH=src python scripts/compare_harness.py --questions /tmp/questions_33.jsonl --set-type development
+
+PowerShell (NOT tested on Windows):
+
+    git show eval/questions-q22-q33:eval/questions.jsonl | Out-File -Encoding utf8 questions_33.jsonl
+    $env:PYTHONPATH = "src"
+    python scripts/compare_harness.py --questions questions_33.jsonl --set-type development
+
+BOM risk: in Windows PowerShell 5, `Out-File -Encoding utf8` writes a BOM, and the first JSON
+line may then fail to parse. PowerShell 7 writes UTF-8 without a BOM. Check with
+`Get-Content questions_33.jsonl -TotalCount 1`; if the first line fails to load, rewrite the
+file without a BOM. `questions_33.jsonl` must stay out of Git.
+
 ## Not done yet
 
-- Embeddings and hybrid runs (due Dec 4): columns above stay "not run" until they exist.
+- Embeddings and hybrid: run, see `docs/retrieval_embeddings.md` (branch eval/retrieval-embeddings). The "not run" rows of the summary table above are not filled in this file; the held-out row is still missing.
 - Unannotated questions (12) are not scored.
