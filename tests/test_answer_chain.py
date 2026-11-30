@@ -87,3 +87,16 @@ def test_number_not_in_passage_blocked():
     r = run_chain("q ?", FakeRetriever([HIT]), _detector(), llm)
     assert r.status == "blocked"
     assert r.unsupported_numbers
+
+
+def test_chat_gets_larger_output_budget():
+    seen = {}
+
+    class RecordingLLM(FakeLLM):
+        def chat(self, prompt, system=None, max_tokens=800, temperature=0.0):
+            seen["max_tokens"] = max_tokens
+            return super().chat(prompt, system, max_tokens, temperature)
+
+    llm = RecordingLLM(_reply("La dose maximale est de 3 g par jour.", "3 g par jour"))
+    run_chain("q ?", FakeRetriever([HIT]), _detector(), llm)
+    assert seen["max_tokens"] == 1500

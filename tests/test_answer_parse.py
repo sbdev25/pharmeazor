@@ -67,4 +67,4 @@ def test_prompt_contains_ids_and_truncates():
     long_hit = Hit(passage_id="p3", doc_id="d3", page=1, score=0.1, text="z" * 5000)
     prompt = build_prompt("Question fictive ?", [long_hit])
     assert "doc_id=d3 page=1" in prompt
-    assert prompt.count("z") == 2500
+    assert prompt.count("z") == 2000
