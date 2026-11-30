@@ -28,6 +28,9 @@ from pharmeazor.verify.number_check import check_numbers
 
 Detector = Callable[[str], tuple[str | None, str | None]]
 
+# gpt-oss spends part of the budget on hidden reasoning: 800 cut the JSON.
+MAX_OUTPUT_TOKENS = 1500
+
 
 class LLM(Protocol):
     def chat(
@@ -75,7 +78,7 @@ def run_chain(
     if not hits:
         return ChainResult(status="refused", reason="aucun passage trouve", hits=ids, **base)
 
-    reply = llm.chat(build_prompt(question, hits), system=SYSTEM)
+    reply = llm.chat(build_prompt(question, hits), system=SYSTEM, max_tokens=MAX_OUTPUT_TOKENS)
     cached = bool(reply.get("cached"))
     parsed: ParsedAnswer = parse_answer(reply["text"])
     common = {"hits": ids, "cached": cached, **base}
