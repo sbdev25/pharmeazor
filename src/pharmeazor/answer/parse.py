@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 from pharmeazor.retrieve.base import Hit
 
-MAX_PASSAGE_CHARS = 2500
+MAX_PASSAGE_CHARS = 2000
 
 SYSTEM = (
     "Tu es un assistant de verification d'information sur les medicaments pour "
