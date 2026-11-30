@@ -52,7 +52,7 @@ Based on what we saw in the sources (see docs/source_audit.md):
 | Interactions (existence) | ANPP vs ANSM | A pair present in one and absent in the other is an omission, not a conflict |
 | Adverse effects | Optional, later | Only if time allows |
 
-A difference in the first row (names, strengths, forms) is an identity mismatch, not a clinical disagreement. Decision of 2026-11-22 (M1, section 8): identity mismatches are recorded separately and do not count toward the 10 annotated disagreements
+A difference in the first row (names, strengths, forms) is an identity mismatch, not a clinical disagreement. Decision of 2026-11-22 (M1, section 8): identity mismatches are recorded separately and do not count toward the 10 annotated disagreements.
 
 ## 5. How the hierarchy decides
 
@@ -63,7 +63,7 @@ Rules:
 2. Foreign sources (level 3) complement the Algerian source and never replace it, because a leaflet can differ by country.
 3. Same level: no winner. Both are shown, with the sources and the dates.
 4. A lower-trust value is never shown alone. It always carries its level, source and collection date.
-5. The ANSM Thésaurus always shows its version date (September 2023) and is never presented as current. M2's reading (2026-11-22, not a quote, not confirmed by the teacher): ANSM itself says up-to-date interaction information is in each RCP and leaflet, which would support ranking the ANPP RCP higher on interactions. ANSM wording is never altered (legal notice).
+5. The ANSM Thésaurus always shows its version date (15 Sept 2023) and is never presented as current. M2's reading (2026-11-22, not a quote, not confirmed by the teacher): ANSM itself says up-to-date interaction information is in each RCP and leaflet, which would support ranking the ANPP RCP higher on interactions. ANSM wording is never altered (legal notice).
 6. Every number in an answer must appear word for word in the cited passage (number check). A number that cannot be found is blocked.
 
 ## 6. How a disagreement is recorded
@@ -121,35 +121,58 @@ Dependencies: name normalization (M5), section extraction (M3, M4), passages and
 - Q1: Yes. Two level 1 documents that differ on the same DCI, strength and form count as a disagreement.
 - Q2: Yes. ANPP vs ANSM on an interaction level counts, always with the ANSM version date ("15 Sept 2023").
 - Q3: No. Identity mismatches between ANPP and the ministry are recorded separately and do not count toward the 10.
-- Q4 (pilot size), reported by M1 as the teacher's answer: a 10-drug pilot is accepted, with at least 3 sources including 1 official, a full coverage table, and "source absente" for what is not found, never filled from memory. This is no longer an open question.
+- Q4 (pilot size), teacher reply of 2026-11-21, per M1: a 10-drug pilot is accepted, with at least 3 sources including 1 official, a full coverage table, and "source absente" for what is not found, never filled from memory. This is no longer an open question.
 - No disagreement is ever written from memory.
 
-### 8.2 Data available (counts given by M1 from the database, 2026-11-22)
+### 8.2 Data available (counts from docs/coverage_table.md, generated 2026-11-25 from the database of 23 documents; updated by M2 on 2026-11-27)
 
-| Source | Level | Format | Documents |
+| Source | Level | Format | Documents (as in the coverage table) |
 |---|---|---|---|
 | ANPP | 1 | pdf-text | 10 documents on 6 DCI: paracétamol 2, ibuprofène 1, acide acétylsalicylique 1, métronidazole 2, bisoprolol 2, amlodipine 2 |
-| Ministry nomenclature | 2 | table | 10 documents, one per pilot drug (7 plain DCI, 3 salt form for amoxicilline, bisoprolol, amlodipine) |
-| Pharm'Net | 4 | leaflet | amoxicilline 1 (BIOPAMOX, 32 pages) |
-| ANSM, DailyMed | 3 | | nothing ingested at this date |
+| Ministry nomenclature | 2 | table | 10 documents, one per pilot drug (plain DCI for 7, salt form for amoxicilline, bisoprolol, amlodipine) |
+| Pharm'Net | 4 | leaflet | paracétamol 1, amoxicilline 1 (BIOPAMOX). Ramipril: found, excluded (OCR) |
+| ANSM Thésaurus (15 Sept 2023) | 3 | table | 1 document, interactions only. Distinct pairs under the drug name: clarithromycine 17, acide acétylsalicylique 17, métronidazole 6, paracétamol 2, amlodipine 1 |
+| DailyMed | 3 | leaflet | Ingested (US labels, level 3, English): 14 documents, per M1 on 2026-11-28 (manifest #105, passage cutter #106) |
+| EMA | 3 | leaflet | Nothing ingested |
 
-- Replay of manifest_anpp.csv: new=0 duplicate=10 failed=0.
+- 23 documents in the table of 2026-11-25 (10 ANPP, 10 ministry, 2 Pharm'Net, 1 ANSM). Per M1 (2026-11-28) the real database now has 37 documents (the same plus 14 DailyMed); M1 is regenerating the coverage table.
+- Replay of manifest_anpp.csv on 2026-11-22: new=0 duplicate=10 failed=0.
 - Pharm'Net DOLIPRANE and TRIATEC scans: found, excluded (OCR), tested by M1 on 2026-11-22 (TRIATEC confidence 58.7; DOLIPRANE dosing table corrupted).
 - Not found on ANPP with our queries: clarithromycine, amoxicilline, ramipril ("not found" means no result for those queries, not "unregistered"). Valsartan appears only in combination documents, which are not ingested.
-- EMA and DailyMed files are not in the database. The two EMA ibuprofen documents (IV, premature newborns) are out of scope and are never compared with ANPP.
+- The ANSM pair count is a name match, not class membership.
+- The two EMA ibuprofen documents (IV, premature newborns) are out of scope and are never compared with ANPP.
 
 ### 8.3 Pairs this data allows
 
 - Two ANPP documents on the same DCI: paracétamol, métronidazole, bisoprolol, amlodipine. They are candidates under Q1 only if strength and form are the same; otherwise they are a scope_difference and are not compared.
-- ANPP vs ANSM (Q2): not possible yet, no ANSM data in the database.
+- ANPP vs ANSM (Q2): now possible by name for four drugs that have both an ANPP document and ANSM rows: paracétamol, acide acétylsalicylique, métronidazole, amlodipine. These are candidates only. No disagreement is claimed until both passages are read in the saved documents.
 - ANPP vs Pharm'Net: not possible, BIOPAMOX (amoxicilline) has no ANPP counterpart.
 - ANPP vs ministry: identity only; recorded separately and not counted (Q3).
+- DailyMed pairs (US labels, English): now possible; none recorded yet.
 
 No pair is recorded yet. A pair is added to eval/disagreements.csv only after both passages are read in the saved documents and the pair is derived from the database.
 
 ### 8.4 Risk
 
 The corpus is small and collected by hand, so finding 10 real disagreements remains a risk. Q1 widens what counts, but the pairs above depend on strength and form, which we have not read yet.
+
+### 8.5 Two worked examples (decision not to record)
+
+Source of the quotes: the extraction pairs_for_m2.txt (built 2026-11-26, per M1). The sentences below are copied by script and checked as identical after whitespace normalisation only.
+
+**Example 1: metronidazole + busulfan, field interactions.**
+
+- ANPP (doc_53b8d726b64e, passage doc_53b8d726b64e-00007, page 5): "Avec le busulfan à fortes doses : doublement des concentrations de busulfan par le métronidazole."
+- ANSM Thesaurus (doc_de429fd7decd, csv_row 525, version 15 Sept 2023, level "Association DECONSEILLEE"): same sentence.
+- Decision: not recorded, no disagreement. The wording is identical.
+
+**Example 2: metronidazole + disulfirame, field interactions.**
+
+- ANPP (doc_53b8d726b64e, passage doc_53b8d726b64e-00007, page 5): "Risque d’épisodes de psychose aiguë ou d’état confusionnel, réversibles à l’arrêt de l’association."
+- ANSM Thesaurus (doc_de429fd7decd, csv_row 966, version 15 Sept 2023, level "Association DECONSEILLEE"): same sentence.
+- Decision: not recorded, no disagreement. The wording is identical.
+
+**Limits of both examples.** Only the description was compared. The ANSM level is stated in the row. The ANPP level is not stated in the passage that holds the pair: the heading "Associations déconseillées" is in passage doc_53b8d726b64e-00005 (page 4), the pair is in -00007 (page 5), and a page-header passage (-00006) lies between them. "Same level" is therefore an inference from heading order, not a verified fact. Only one of the two ANPP métronidazole documents (doc_53b8d726b64e) was read for these pairs; doc_662b313ac9f2 was not compared. These examples are not counted among the 10 disagreements.
 
 ## 9. Out of scope
 
