@@ -17,6 +17,12 @@ from pharmeazor.retrieve.base import Hit
 
 MAX_PASSAGE_CHARS = 2000
 
+
+def _squash(text: str) -> str:
+    """Collapse whitespace (incl. non-breaking) so line breaks do not fail a quote."""
+    return re.sub(r"\s+", " ", text.replace("\u00a0", " ")).strip()
+
+
 SYSTEM = (
     "Tu es un assistant de verification d'information sur les medicaments pour "
     "des pharmaciens. Reponds en francais, UNIQUEMENT a partir des passages "
@@ -86,7 +92,7 @@ def check_quotes(parsed: ParsedAnswer, hits: list[Hit]) -> list[str]:
             problems.append("citation without quote")
             continue
         ok = any(
-            quote in h.text
+            _squash(quote) in _squash(h.text)
             and h.doc_id == doc_id
             and (c.get("page") is None or c.get("page") == h.page)
             for h in hits
