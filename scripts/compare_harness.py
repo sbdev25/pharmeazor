@@ -1,8 +1,9 @@
 # scripts/compare_harness.py
 """One command: Hit@3 for BM25, embeddings and hybrid on the harness (contract section 8).
 
-Modes: no_filter, oracle_drug, oracle_category, oracle_both (always) and detected
-(only when a detector is available). Every row shows n and the set type.
+Modes: no_filter, oracle_drug, oracle_category, oracle_both and detected (drug and
+category found from the raw question by retrieve/detected.py). Every row shows n and
+the set type. The detected rows print how many questions ran without a drug filter.
 Embeddings use PRECOMPUTED query vectors: only questions encoded on Colab can be run.
 
 Usage (repo root):
@@ -16,8 +17,10 @@ import argparse
 from pathlib import Path
 
 from pharmeazor.retrieve.bm25_retriever import Bm25Retriever
+from pharmeazor.retrieve.detected import Detector as DrugDetector
+from pharmeazor.retrieve.detected import load_known, load_matcher
 from pharmeazor.retrieve.embed import EmbeddingIndex
-from pharmeazor.retrieve.harness import Detector, load_annotated, run_mode
+from pharmeazor.retrieve.harness import load_annotated, run_mode
 from pharmeazor.retrieve.hybrid import HybridRetriever
 
 TAG = "multilingual-e5-small_2026-11-27"
@@ -39,8 +42,11 @@ def build_retrievers(passages_path: str, questions_path: str, cache: Path) -> li
 
 
 def print_table(retriever, questions, set_type, k, detector) -> None:
-    modes = list(BASE_MODES) + (["detected"] if detector else [])
+    modes = list(BASE_MODES) + (["detected"] if detector is not None else [])
     for mode in modes:
+        if mode == "detected":
+            detector.n_calls = 0
+            detector.n_unfiltered = 0
         rows = run_mode(retriever, questions, mode, k, detector)
         n = len(rows)
         oracle = mode.startswith("oracle")
@@ -50,19 +56,26 @@ def print_table(retriever, questions, set_type, k, detector) -> None:
             f"{label} | n={n} | top-1 {sum(r.hit1 for r in rows)} of {n} | "
             f"top-{k} {sum(r.hitk for r in rows)} of {n}"
         )
+        if mode == "detected":
+            print(
+                f"  ran without a drug filter on {detector.n_unfiltered} "
+                f"of {detector.n_calls} questions"
+            )
 
 
-def main(argv: list[str] | None = None, detector: Detector | None = None) -> None:
+def main(argv: list[str] | None = None, detector: DrugDetector | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--questions", required=True)
     ap.add_argument("--passages", default="data/cache/passages.jsonl")
     ap.add_argument("--cache", default="data/cache")
+    ap.add_argument("--dictionary", default="configs/drug_dictionary.csv")
+    ap.add_argument("--pilot", default="configs/pilot_set.csv")
     ap.add_argument("--set-type", default="development")
     ap.add_argument("--k", type=int, default=3)
     args = ap.parse_args(argv)
     questions = load_annotated(args.questions)
     if detector is None:
-        print("detected mode: SKIPPED (no detector yet; waiting for PR #110 and M1's adapter)")
+        detector = DrugDetector(load_matcher(args.dictionary), load_known(args.pilot))
     for retriever in build_retrievers(args.passages, args.questions, Path(args.cache)):
         print_table(retriever, questions, args.set_type, args.k, detector)
 
