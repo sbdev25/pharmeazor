@@ -56,3 +56,42 @@ def test_compound_with_unknown_part_blocked():
 )
 def test_extended_words(w, n):
     assert check_numbers(f"{w} mg", [f"{n} mg"]).ok
+
+
+@pytest.mark.parametrize(
+    ("phrase", "right"),
+    [
+        ("soixante-dix mg", "70 mg"),
+        ("quatre-vingts mg", "80 mg"),
+        ("quatre-vingt-dix mg", "90 mg"),
+        ("vingt et un mg", "21 mg"),
+        ("cinq cents mg", "500 mg"),
+        ("deux mille mg", "2000 mg"),
+        ("mille cinq cents mg", "1500 mg"),
+    ],
+)
+def test_m1_cases_pass_with_right_number(phrase, right):
+    assert check_numbers(f"Prendre {phrase} par jour.", [f"Dose: {right} par jour."]).ok
+
+
+@pytest.mark.parametrize(
+    ("phrase", "wrong"),
+    [
+        ("soixante-dix mg", "7 mg"),
+        ("soixante-dix mg", "60 mg"),
+        ("quatre-vingts mg", "4 mg"),
+        ("quatre-vingts mg", "20 mg"),
+        ("quatre-vingt-dix mg", "4 mg"),
+        ("quatre-vingt-dix mg", "80 mg"),
+        ("vingt et un mg", "20 mg"),
+        ("vingt et un mg", "1 mg"),
+        ("cinq cents mg", "5 mg"),
+        ("cinq cents mg", "100 mg"),
+        ("deux mille mg", "2 mg"),
+        ("deux mille mg", "1000 mg"),
+        ("mille cinq cents mg", "1000 mg"),
+        ("mille cinq cents mg", "500 mg"),
+    ],
+)
+def test_m1_cases_blocked_with_wrong_number(phrase, wrong):
+    assert not check_numbers(f"Prendre {phrase} par jour.", [f"Dose: {wrong} par jour."]).ok
