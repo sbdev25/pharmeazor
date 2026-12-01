@@ -68,3 +68,15 @@ def test_prompt_contains_ids_and_truncates():
     prompt = build_prompt("Question fictive ?", [long_hit])
     assert "doc_id=d3 page=1" in prompt
     assert prompt.count("z") == 2000
+
+
+def test_quote_ignores_whitespace_differences_only():
+    hit = Hit(passage_id="p9", doc_id="d9", page=1, score=1.0, text="Dose max\n 3 g\u00a0par jour.")
+    ok = ParsedAnswer(
+        answer="a", citations=[{"doc_id": "d9", "page": 1, "quote": "Dose max 3 g par jour."}]
+    )
+    bad = ParsedAnswer(
+        answer="a", citations=[{"doc_id": "d9", "page": 1, "quote": "Dose max 4 g par jour."}]
+    )
+    assert check_quotes(ok, [hit]) == []
+    assert check_quotes(bad, [hit])

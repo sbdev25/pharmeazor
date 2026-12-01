@@ -19,6 +19,7 @@ from typing import Any, Protocol
 from pharmeazor.answer.parse import (
     SYSTEM,
     ParsedAnswer,
+    _squash,
     build_prompt,
     check_quotes,
     parse_answer,
@@ -98,7 +99,8 @@ def run_chain(
         h.text
         for h in hits
         if any(
-            c.get("doc_id") == h.doc_id and c.get("quote", "") in h.text for c in parsed.citations
+            c.get("doc_id") == h.doc_id and _squash(c.get("quote", "")) in _squash(h.text)
+            for c in parsed.citations
         )
     ]
     check = check_numbers(parsed.answer, cited_texts)
