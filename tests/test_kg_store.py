@@ -4,8 +4,14 @@ import pytest
 
 from pharmeazor.kg.store import GraphStore, ProvenanceError
 
-GOOD = {"doc_id": "d1", "page": 2, "quote": "text copied from the document"}
-ROW = {"doc_id": "ansm", "page": 0, "row_ref": "row 17"}
+GOOD = {
+    "doc_id": "d1",
+    "page": 2,
+    "page_base": 1,
+    "quote": "text copied from the document",
+}
+ROW = {"doc_id": "ansm", "page": 0, "page_base": 0, "row_ref": "row 17"}
+TABLE_ROW = {"doc_id": "nomenclature", "row_ref": "row_number=12"}
 
 
 def make_store() -> GraphStore:
@@ -29,21 +35,29 @@ def test_edge_with_row_reference_and_page_zero_is_accepted() -> None:
     assert store.edges()[0]["provenance"]["page"] == 0
 
 
+def test_table_row_edge_without_page_is_accepted() -> None:
+    store = make_store()
+    store.add_edge("brand:b", "BRAND_OF", "drug:a", TABLE_ROW)
+    assert "page" not in store.edges()[0]["provenance"]
+
+
 @pytest.mark.parametrize(
     "bad",
     [
         None,
         {},
         "d1",
-        {"page": 1, "quote": "q"},
+        {"page": 1, "page_base": 1, "quote": "q"},
         {"doc_id": "d1"},
         {"doc_id": "d1", "quote": "   "},
         {"doc_id": "", "quote": "q"},
         {"doc_id": "d1", "quote": "q", "page": -1},
         {"doc_id": "d1", "quote": "q", "page": True},
         {"doc_id": "d1", "quote": "q", "confidence": 0.9},
-        {"doc_id": "d1", "quote": "q"},  # missing page
-        {"doc_id": "d1", "row_ref": "r"},  # missing page
+        {"doc_id": "d1", "quote": "q", "page": 2},
+        {"doc_id": "d1", "quote": "q", "page_base": 1},
+        {"doc_id": "d1", "quote": "q", "page": 0, "page_base": 1},
+        {"doc_id": "d1", "quote": "q", "page": 2, "page_base": 2},
     ],
 )
 def test_edge_without_valid_provenance_is_rejected(bad: object) -> None:
@@ -104,6 +118,7 @@ def test_edge_attributes_are_stored() -> None:
 def test_json_round_trip_keeps_nodes_edges_and_provenance(tmp_path: Path) -> None:
     store = make_store()
     store.add_edge("brand:b", "BRAND_OF", "drug:a", GOOD, note="é")
+    store.add_edge("doc:d1", "DOCUMENTS", "drug:a", TABLE_ROW)
     target = tmp_path / "graph.json"
     store.to_json(target)
     loaded = GraphStore.from_json(target)
