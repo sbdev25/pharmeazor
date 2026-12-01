@@ -1,0 +1,16 @@
+page_id,source,file_sha256_prefix,page_no,label,note,labelled_at
+pharmnet-bioclav-p05,pharmnet,232376ebb37c,5,relevant,,2026-11-25
+pharmnet-bioclav-p06,pharmnet,232376ebb37c,6,relevant,,2026-11-25
+pharmnet-bioclav-p08,pharmnet,232376ebb37c,8,relevant,,2026-11-25
+pharmnet-bioclav-p12,pharmnet,232376ebb37c,12,relevant,,2026-11-25
+pharmnet-bioclav-p17,pharmnet,232376ebb37c,17,relevant,,2026-11-25
+pharmnet-bioclav-p19,pharmnet,232376ebb37c,19,relevant,,2026-11-25
+pharmnet-biopamox-p03,pharmnet,e7c7d04d016f,3,relevant,,2026-11-25
+pharmnet-biopamox-p05,pharmnet,e7c7d04d016f,5,relevant,,2026-11-25
+pharmnet-biopamox-p06,pharmnet,e7c7d04d016f,6,relevant,,2026-11-25
+pharmnet-biopamox-p07,pharmnet,e7c7d04d016f,7,relevant,,2026-11-25
+pharmnet-biopamox-p08,pharmnet,e7c7d04d016f,8,relevant,,2026-11-25
+pharmnet-biopamox-p12,pharmnet,e7c7d04d016f,12,relevant,,2026-11-25
+pharmnet-biopamox-p13,pharmnet,e7c7d04d016f,13,relevant,,2026-11-25
+pharmnet-biopamox-p14,pharmnet,e7c7d04d016f,14,relevant,,2026-11-25
+pharmnet-biopamox-p24,pharmnet,e7c7d04d016f,24,relevant,,2026-11-25
