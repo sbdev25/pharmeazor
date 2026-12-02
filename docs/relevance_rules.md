@@ -1,7 +1,7 @@
 # docs/relevance_rules.md
 # Relevance filter: labelling rules (M3)
 
-Status: DRAFT v2. Last updated: 2026-11-14. Written before any measurement. No numbers here are results.
+Status: labelling rules DRAFT v2, written 2026-11-14 before any measurement (the rules sections below are unchanged). Filter v1 and its hand-label results were added on 2026-11-22: see the section Filter v1 and docs/report/relevance_results.md. Numbers appear only in that section.
 Scope: decides which pages of collected documents are kept for the knowledge base. Offline only, on hand-saved samples.
 
 ## What "relevant" means (and does not mean)

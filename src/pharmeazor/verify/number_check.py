@@ -28,8 +28,13 @@ _CITATION_MARKER = re.compile(r"\[\d+\]")
 _WHITESPACE = re.compile(r"\s+")
 
 _NUM = r"\d{1,3}(?: \d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?"
+_BASE = (
+    r"(?:microgrammes?|milligrammes?|grammes?|µg|mcg|mg|kg|g|ml|l|%|"
+    r"heures?|h|jours?|j|semaines?|mois|ans?)"
+)
 _UNIT = (
     r"mg/kg/j(?:ours?)?|mg/kg|mg/j(?:ours?)?|g/j(?:ours?)?|ml/kg|"
+    rf"{_BASE}\s*/\s*(?:\d+(?:[.,]\d+)?\s*)?[A-Za-zÀ-ÿ]+|"
     r"fois\s+par\s+jour|fois\s*/\s*jour|fois|"
     r"microgrammes?|milligrammes?|grammes?|µg|mcg|mg|kg|g|ml|l|%|"
     r"heures?|h|jours?|j|semaines?|mois|ans?"
@@ -39,6 +44,128 @@ _TOKEN = re.compile(
     rf"(?:(?P<frac>\d+/\d+)|(?P<num>{_NUM})(?:\s*(?P<unit>{_UNIT})(?![A-Za-zÀ-ÿ]))?)"
 )
 _RANGE_SEP = re.compile(r"^\s*(?:à|-|–|—)\s*$")
+
+_THOUSANDS_LOOKALIKE = re.compile(r"^[1-9]\d{0,2}(?:[.,]\d{3})+$")
+
+
+class SpelledNumberError(ValueError):
+    """A spelled number next to a unit/range that we cannot convert safely."""
+
+
+_WORDS = {
+    "zéro": 0,
+    "zero": 0,
+    "un": 1,
+    "une": 1,
+    "deux": 2,
+    "trois": 3,
+    "quatre": 4,
+    "cinq": 5,
+    "six": 6,
+    "sept": 7,
+    "huit": 8,
+    "neuf": 9,
+    "dix": 10,
+    "onze": 11,
+    "douze": 12,
+    "treize": 13,
+    "quatorze": 14,
+    "quinze": 15,
+    "seize": 16,
+    "vingt": 20,
+    "vingts": 20,
+    "trente": 30,
+    "quarante": 40,
+    "cinquante": 50,
+    "soixante": 60,
+    "cent": 100,
+    "cents": 100,
+    "mille": 1000,
+}
+# Recognised but not supported: block (fail closed) when next to a unit/range.
+_UNMAPPED = {
+    "septante",
+    "huitante",
+    "nonante",
+    "million",
+    "millions",
+    "milliard",
+    "milliards",
+    "millier",
+    "milliers",
+}
+_ALL_WORDS = set(_WORDS) | _UNMAPPED
+_W = "(?:" + "|".join(sorted(_ALL_WORDS, key=len, reverse=True)) + ")"
+_L = r"A-Za-zÀ-ÿ"
+
+_HYPHEN = re.compile(rf"(?<![\w-])[{_L}]+(?:-[{_L}]+)+(?![\w-])")
+_PHRASE = re.compile(rf"(?<![\w-])({_W}(?:(?:-|\s+et\s+|\s+){_W})*)(?![\w-])", re.IGNORECASE)
+_NEAR_UNIT = re.compile(
+    rf"\s*(?:{_UNIT}|comprim[ée]s?|g[ée]lules?|gouttes?|ampoules?|sachets?|"
+    rf"doses?|minutes?|min)(?![{_L}])",
+    re.IGNORECASE,
+)
+_RANGE_AFTER = re.compile(
+    rf"(?:\s*(?:à|-|–|—)\s*|\s+(?:a|to)\s+)(?:\d|{_W}(?![{_L}]))", re.IGNORECASE
+)
+_RANGE_BEFORE = re.compile(rf"(?:\d|{_W})(?:\s*(?:à|-|–|—)\s*|\s+(?:a|to)\s+)$", re.IGNORECASE)
+
+
+def _parse_words(tokens: list[str]) -> int | None:
+    """French number words -> int, or None if the sequence is invalid."""
+    total = cur = 0
+    prev: int | None = None
+    for t in tokens:
+        if t == "et":
+            continue
+        if t in _UNMAPPED or t not in _WORDS:
+            return None
+        v = _WORDS[t]
+        if v == 100:
+            cur = (cur or 1) * 100
+            prev = v
+        elif v == 1000:
+            total += (cur or 1) * 1000
+            cur, prev = 0, v
+        else:
+            if t in ("vingt", "vingts") and prev == 4 and cur % 100 == 4:
+                cur += 76  # quatre-vingt = 80
+                prev = 20
+                continue
+            if prev is not None and prev not in (100, 1000) and v >= prev:
+                return None  # vingt-vingt, deux-trois ...
+            cur += v
+            prev = v
+    return total + cur
+
+
+def _spelled_to_digits(text: str) -> str:
+    # 1) hyphenated compounds FIRST, so "vingt-quatre" never becomes "20-4"
+    def hyphen(m: re.Match) -> str:
+        parts = m.group(0).lower().split("-")
+        if not any(p in _ALL_WORDS for p in parts):
+            return m.group(0)  # "peut-être", "mg-kg"...
+        value = _parse_words(parts)
+        if value is None:
+            raise SpelledNumberError(m.group(0))
+        return str(value)
+
+    text = _HYPHEN.sub(hyphen, text)
+
+    # 2) spelled numbers next to a unit or in a range
+    def phrase(m: re.Match) -> str:
+        before, after = m.string[: m.start()], m.string[m.end() :]
+        if not (
+            _NEAR_UNIT.match(after) or _RANGE_AFTER.match(after) or _RANGE_BEFORE.search(before)
+        ):
+            return m.group(0)  # "les deux medicaments": ignored
+        value = _parse_words(re.split(r"[\s-]+", m.group(1).lower()))
+        if value is None:
+            raise SpelledNumberError(m.group(1))
+        return str(value)
+
+    return _PHRASE.sub(phrase, text)
+
 
 _UNIT_WORDS = {
     "j": "jour",
@@ -77,6 +204,7 @@ class _Item:
 def _normalize_text(text: str) -> str:
     text = _SPACES.sub(" ", text)
     text = text.replace("μ", "µ")
+    text = _spelled_to_digits(text)
     return text
 
 
@@ -95,7 +223,10 @@ def _canon_unit(unit: str | None) -> str | None:
 
 
 def _canon_value(raw: str) -> str:
-    cleaned = raw.replace(" ", "").replace(",", ".")
+    compact = raw.replace(" ", "")
+    if _THOUSANDS_LOOKALIKE.match(compact):
+        return "amb:" + compact  # 1.000 may mean 1 or 1000: never equals another value
+    cleaned = compact.replace(",", ".")
     try:
         value = Decimal(cleaned)
     except InvalidOperation as exc:  # fail closed: caller catches
@@ -177,12 +308,15 @@ def check_numbers(answer: str, passages: list[str]) -> CheckResult:
             if item.second is not None:
                 found = (item.first, item.second) in ranges
             elif item.first[1] is None:
-                found = item.first[0] in values
+                found = item.first in quantities
             else:
                 found = item.first in quantities
             if not found:
                 unsupported.append(item.raw)
         return CheckResult(ok=not unsupported, unsupported=unsupported)
+    except SpelledNumberError as exc:
+        logger.warning("unconvertible spelled number: %s", exc)
+        return CheckResult(ok=False, unsupported=[str(exc)])
     except Exception as exc:  # noqa: BLE001 - fail closed on anything unexpected
         logger.warning("number check failed closed: %s", exc)
         return CheckResult(ok=False, unsupported=["<unparseable input>"])
