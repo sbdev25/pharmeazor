@@ -17,7 +17,17 @@ import networkx as nx
 
 logger = logging.getLogger(__name__)
 
-NODE_TYPES = frozenset({"Drug", "Brand", "Document", "Section", "InteractionClass", "Disagreement"})
+NODE_TYPES = frozenset(
+    {
+        "Drug",
+        "Brand",
+        "Document",
+        "Section",
+        "InteractionClass",
+        "InteractionPartner",
+        "Disagreement",
+    }
+)
 RELATIONS = frozenset(
     {
         "BRAND_OF",

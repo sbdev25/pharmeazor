@@ -136,3 +136,14 @@ def test_loading_a_file_with_an_edge_without_provenance_fails(tmp_path: Path) ->
     )
     with pytest.raises(ProvenanceError):
         GraphStore.from_json(target)
+
+
+def test_interaction_partner_node_type_is_accepted() -> None:
+    store = GraphStore()
+    store.add_node(
+        "partner:x",
+        "InteractionPartner",
+        name="X",
+        match_status="unmatched",
+    )
+    assert store.get_node("partner:x")["attrs"]["match_status"] == "unmatched"
