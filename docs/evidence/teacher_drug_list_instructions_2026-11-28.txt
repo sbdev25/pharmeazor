@@ -1,0 +1,12 @@
+Source: sheet "Mode d'emploi" of the teacher file Projet2_Liste_40_medicaments.xlsx (platform Ressources tab). Copied by script on 2026-11-28, no edit. The file itself carries no date.
+
+Projet 2 (Pharmeazor) : liste de départ de 40 médicaments
+
+Ces médicaments forment le cœur de votre système : 12 antalgiques et anti-inflammatoires, 14 antibiotiques, 14 antihypertenseurs.
+
+À faire par votre équipe :
+1. Pour chaque ligne, vérifiez si la substance (DCI) figure dans la nomenclature algérienne des produits pharmaceutiques, puis choisissez oui, non ou à vérifier dans la colonne E.
+2. Notez dans « Remarques » ce qui est utile : forme ou dosage absent, nom commercial rencontré, source consultée.
+3. Les codes ATC sont indicatifs : confirmez-les auprès d'une source officielle avant de les utiliser.
+
+Ce fichier est un point de départ, pas une source de vérité médicale. Citez toujours vos sources dans le rapport.

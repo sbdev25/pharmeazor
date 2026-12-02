@@ -1,0 +1,47 @@
+Teacher replies, copied word for word from the RCR platform (tab "Mon avancement"), by M5 on 2026-11-28.
+Source: platform of the module, account of M1. No edit, no translation, no summary.
+The platform shows no timestamp for the week 1 reply (report filed 13/11/2026 22:38).
+
+=== WEEK 1 (report of Friday 13/11/2026) - status: OK ===
+
+HI, Thank you for the clear report and the careful audit of the sources. The key incident was handled correctly; I am informed. METHOD 1. robots.txt or terms FORBID automation: collect manually (few documents), keep source, URL and date. 2. NOTHING forbids it: limited, respectful automation is accepted (cache, delays, no heavy crawling). Keep a dated copy of the robots.txt and terms. 3. Conditions UNCLEAR: manual, minimal, for study only; never republish; always show source and date. OTHER POINTS - Demo data (Pharm'Net): right to exclude it. - Outdated data (ANSM 2023): usable, but the version date must stay visible in the provenance and the answers. - Small manual samples are accepted to build and test your parsers and OCR. - The requirement stays: at least 3 sources, including one official. Automate where allowed. - The backup corpus is not prepared yet; if it becomes available, I will announce it. Please complete the placeholders in your report ([pytest line], [dates]). Best
+
+=== WEEK 2 (report of Friday 20/11/2026) - status: Conforme - feedback dated 21/11/2026 12:13 ===
+
+Conforme
+21/11/2026 12:13
+Validé
+Les règles sont appliquées avec une rigueur exemplaire : ANPP en collecte manuelle, données de démonstration de Pharm’Net exclues, preuves datées, empreintes SHA-256, rejeu d’ingestion vérifié (new=0, duplicate=10, failed=0).
+Le rapport est honnête et précis : écart au calendrier assumé, problèmes chiffrés (OCR de TRIATEC à 58 % de confiance), et la distinction « non trouvé » contre « non enregistré » est bien faite.
+À corriger avant la semaine 3
+Atteindre les 3 sources ingérées pour les 10 médicaments pilotes. Ingérez la nomenclature d’août 2026, le Thésaurus ANSM et les notices DailyMed une fois les preuves corrigées. Le tableau de couverture distingue « trouvé » et « ingéré ». Priorité haute
+Preuve attendue : le décompte par source et par médicament.
+Avancer la baseline BM25. Construisez les passages, annotez les 21 questions (réponse et passage de référence) et mesurez BM25 (le bon passage est-il dans les 3 premiers ?). La comparaison avec les embeddings peut suivre en semaine 4, au plus tard le 04/12. Priorité haute
+Preuve attendue : les passages, les questions annotées et le résultat de BM25.
+Mesurer l’OCR sur les pages scannées : transcrivez une page à la main et calculez le taux d’erreur, surtout sur les chiffres. Excluez les pages inexploitables plutôt que de les utiliser. Priorité moyenne
+Preuve attendue : la mesure et la liste des pages exclues.
+Réponse à votre question
+1. Pilote de 10 médicaments : oui, accepté en raison de la collecte manuelle, à condition d’avoir au moins 3 sources dont une officielle (ANPP et nomenclature comptent), un tableau de couverture complet, et un statut « source absente » pour ce qui n’est pas trouvé, jamais complété de mémoire. 2. Stockage des RCP : gardez les passages utiles aux questions du jeu de test (sections concernées : indications, contre-indications, posologie, interactions) avec source, URL et date, pas les RCP complets. Le manifeste versionné avec empreinte reste le bon principe.
+Pour la semaine suivante
+Les 10 pilotes avec 3 sources ingérées et le tableau de couverture, puis les passages et la baseline BM25 sur les questions annotées. Le graphe est repoussé. Échéance : vendredi 27/11/2026.
+
+=== WEEK 3 (report of Friday 27/11/2026) - status: À corriger - feedback dated 28/11/2026 13:38 ===
+
+À corriger
+28/11/2026 13:38
+Validé
+Base réelle passée de 22 à 37 documents, ingestion DailyMed vérifiée (SHA-256 des 14 fichiers, new=14 duplicate=0 failed=0), passages conservés (3 764 à 4 536, identifiants stables, 133 références intactes). Vous écrivez que la porte n'est pas atteinte : 7 médicaments sur 10 ont 3 sources, 3 restent à 2.
+Résultats présentés sans excès : BM25 7/21 sans filtre (réaliste), les oracles étiquetés comme tels, pas de « meilleur » sur 21 questions de développement ; OCR : CER 11,28 %, DER 38,71 %, annoncé comme non validé (n = 1). Le vérificateur de nombres échoue en fermé.
+À corriger avant la semaine 4
+Rendre la recherche mesurable sans oracle. Branchez la détection médicament/catégorie (query_names) à la place des filtres oracles, relancez BM25 et embeddings sur le pool de 4 536 passages, et écrivez au moins 10 nouvelles questions avant de lire les passages (jeu tenu à l'écart). Priorité haute
+Preuve attendue : tableau Hit@3 reproductible (commande dans le dépôt) : sans filtre, filtre détecté, et résultat sur les questions tenues à l'écart.
+Fermer la couverture. Versez dans docs/ le tableau à 37 documents, et indiquez pour chaque médicament ce que la source contient vraiment (ibuprofène : ANPP = gel topique ; nomenclature = noms, formes, dosages seulement). Clarithromycine, ramipril, valsartan : « source absente » si la dernière recherche échoue. Priorité haute
+Preuve attendue : tableau de couverture dans docs/, « trouvé » distinct de « ingéré » et de « contenu utile ».
+Refaire la mesure OCR avec une référence transcrite à la main, sans IA, par un membre qui n'a pas préparé la première, sur au moins 3 pages scannées dont des pages à chiffres. Listez les pages exclues et la raison. Priorité moyenne
+Preuve attendue : les transcriptions, le CER et le DER par page, la liste des pages exclues.
+Conformité
+Mesure OCR : la consigne était de transcrire une page à la main ; la référence a été préparée avec l'IA puis relue, ce n'est pas une transcription indépendante. 2. Rapport déposé le 28/11 à 02:25, après l'échéance du vendredi 27/11. 3. Étiquettes DailyMed : le fabricant du manifeste diffère de celui du document (paracétamol, métronidazole) ; la provenance doit correspondre au fichier. 4. Outils d'IA : la ligne de M4 manque encore dans AI_USAGE.md.
+Réponse à votre question
+ANPP : une dernière recherche, limitée dans le temps, avec les noms commerciaux de la nomenclature d'août 2026 ; sinon acceptez « source absente » pour ces trois médicaments, sans jamais compléter de mémoire. L'exigence (3 sources dont une officielle) porte sur le corpus, elle est atteinte ; le tableau montre le nombre réel par médicament. 2. Nomenclature : oui, réutilisez les lignes utiles (noms, formes, dosages) comme passages cités, avec source et date ; gardez le manifeste et les extraits des médicaments pilotes, sans republier le fichier complet.
+Pour la semaine suivante
+La chaîne de réponse sur 5 questions (passage retrouvé, réponse citée, nombres vérifiés), comparée au LLM seul sur les mêmes questions ; le Hit@3 sans oracle ; le tableau de couverture à 37 documents. Le graphe seulement si la chaîne tourne. Échéance : vendredi 04/12/2026.
