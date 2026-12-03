@@ -52,3 +52,5 @@ data/manual/*
 .~lock.*
 configs/drug_dictionary.csv
 docs/ambiguity_nomenclature.csv
+
+data/kg/graph.json
