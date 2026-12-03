@@ -282,3 +282,19 @@ def test_dailymed_row_with_holdings_in_the_notes_is_kept_and_linked(tmp_path: Pa
     }
     with manifest_path.open(encoding="utf-8", newline="") as handle:
         assert [row["notes"] for row in csv.DictReader(handle)] == [notes]
+
+
+def test_load_pilot_rejects_a_file_without_the_role_column(tmp_path: Path) -> None:
+    path = tmp_path / "pilot_set.csv"
+    fields = ["dci_drug_list", "status_match"]
+    write_csv(path, fields, [{"dci_drug_list": "x", "status_match": "yes"}])
+    with pytest.raises(ValueError, match="lacks columns"):
+        load_pilot(path)
+
+
+def test_load_pilot_rejects_a_file_with_no_pilot_rows(tmp_path: Path) -> None:
+    path = tmp_path / "pilot_set.csv"
+    fields = ["dci_drug_list", "status_match", "role"]
+    write_csv(path, fields, [{"dci_drug_list": "x", "status_match": "yes", "role": "reserve"}])
+    with pytest.raises(ValueError, match="no row with role"):
+        load_pilot(path)

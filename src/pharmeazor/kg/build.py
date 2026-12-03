@@ -48,14 +48,25 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+REQUIRED_PILOT_COLUMNS = ("dci_drug_list", "status_match", "role")
+
+
 def load_pilot(path: Path) -> dict[str, str]:
     """Return {drug name: "confirmed" | "to_verify"} for rows with role "pilot".
 
     Reserve drugs are ignored. Any other status text raises, so a typo in
-    configs/pilot_set.csv is never read as a confirmed match.
+    configs/pilot_set.csv is never read as a confirmed match. A file without
+    the required columns, or without any pilot row, raises instead of
+    giving an empty graph.
     """
+    with Path(path).open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        missing = [c for c in REQUIRED_PILOT_COLUMNS if c not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"pilot file {Path(path).name} lacks columns: {missing}")
+        rows = list(reader)
     pilot: dict[str, str] = {}
-    for row in read_csv(path):
+    for row in rows:
         if row.get("role") != "pilot":
             continue
         name = (row.get("dci_drug_list") or "").strip()
@@ -63,6 +74,8 @@ def load_pilot(path: Path) -> dict[str, str]:
         if not name or status not in PILOT_STATUS:
             raise ValueError(f"unexpected pilot row: {name!r} status {status!r}")
         pilot[name] = PILOT_STATUS[status]
+    if not pilot:
+        raise ValueError(f"pilot file {Path(path).name} has no row with role 'pilot'")
     return pilot
 
 
