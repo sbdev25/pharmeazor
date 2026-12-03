@@ -6,9 +6,9 @@ DECLARE
     tests TEXT[][];
     i INT;
 BEGIN
-    -- valid baseline data
-    INSERT INTO users(username,email,password_hash) VALUES ('alice','alice@test.dz','x') RETURNING user_id INTO a;
-    INSERT INTO users(username,email,password_hash) VALUES ('bob','bob@test.dz','x')     RETURNING user_id INTO b;
+    -- valid baseline data (s2_ prefix: never collides with the reference seed)
+    INSERT INTO users(username,email,password_hash) VALUES ('s2_alice','s2_alice@test.dz','x') RETURNING user_id INTO a;
+    INSERT INTO users(username,email,password_hash) VALUES ('s2_bob','s2_bob@test.dz','x')     RETURNING user_id INTO b;
     INSERT INTO profiles(user_id,full_name,location,interests)
         VALUES (a,'Alice',ROW('Constantine','Algeria',36.365,6.6147)::geo_location,ARRAY['photography','databases']);
     INSERT INTO posts(author_id,content,visibility) VALUES (a,'hello','public') RETURNING post_id INTO p;
@@ -16,15 +16,15 @@ BEGIN
 
     tests := ARRAY[
       ARRAY['invalid users.status',
-            $q$INSERT INTO users(username,email,password_hash,status) VALUES ('c1','c1@t.dz','x','banned')$q$],
+            $q$INSERT INTO users(username,email,password_hash,status) VALUES ('s2_c1','s2_c1@t.dz','x','banned')$q$],
       ARRAY['invalid posts.visibility',
             format($q$INSERT INTO posts(author_id,content,visibility) VALUES (%s,'x','secret')$q$, a)],
       ARRAY['self-follow',
             format($q$INSERT INTO follows(follower_id,followed_id) VALUES (%s,%s)$q$, a, a)],
       ARRAY['duplicate username',
-            $q$INSERT INTO users(username,email,password_hash) VALUES ('alice','other@t.dz','x')$q$],
+            $q$INSERT INTO users(username,email,password_hash) VALUES ('s2_alice','s2_other@t.dz','x')$q$],
       ARRAY['duplicate email',
-            $q$INSERT INTO users(username,email,password_hash) VALUES ('other','alice@test.dz','x')$q$],
+            $q$INSERT INTO users(username,email,password_hash) VALUES ('s2_other','s2_alice@test.dz','x')$q$],
       ARRAY['second profile for same user',
             format($q$INSERT INTO profiles(user_id,full_name) VALUES (%s,'Again')$q$, a)],
       ARRAY['duplicate follow pair',
@@ -38,7 +38,7 @@ BEGIN
       ARRAY['comment with NULL content',
             format($q$INSERT INTO comments(post_id,user_id,content) VALUES (%s,%s,NULL)$q$, p, a)],
       ARRAY['manual identity value',
-            $q$INSERT INTO users(user_id,username,email,password_hash) VALUES (999,'z','z@t.dz','x')$q$]
+            $q$INSERT INTO users(user_id,username,email,password_hash) VALUES (999999,'s2_z','s2_z@t.dz','x')$q$]
     ];
 
     FOR i IN 1..array_length(tests,1) LOOP
@@ -61,9 +61,10 @@ BEGIN
     END IF;
 END $$;
 
--- composite type and array containment
+-- composite type and array containment (restricted to this test's own user)
 SELECT u.username, (pr.location).city AS city
 FROM profiles pr JOIN users u USING (user_id)
-WHERE pr.interests @> ARRAY['photography']::text[];
+WHERE pr.interests @> ARRAY['photography']::text[]
+  AND u.username LIKE 's2\_%';
 
 ROLLBACK;
