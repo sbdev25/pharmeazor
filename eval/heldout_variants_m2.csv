@@ -1,0 +1,31 @@
+variant,type,drug,expected_dci,expected_behavior,source_row,seed
+PANADOL 1G,brand,paracétamol,paracétamol,resolve,291,1795991462
+AZITHROMYCINE BEKER,brand,azithromycine,,resolve,3043,1795991462
+CLARIDAR 125,brand,clarithromycine,clarithromycine,resolve,3063,1795991462
+IBUFEN,brand,ibuprofène,ibuprofène,resolve,511,1795991462
+MIGRAMOL,brand,paracétamol,paracétamol,resolve,290,1795991462
+METRONIDQZAZOLE MM,brand,métronidazole,métronidazole,resolve,3075,1795991462
+RITOCINE,brand,clarithromycine,clarithromycine,resolve,3030,1795991462
+HUBIFEN,brand,ibuprofène,ibuprofène,resolve,520,1795991462
+TANATRIL,brand,ramipril,ramipril,resolve,1119,1795991462
+VALACLOR 40,brand,valsartan,valsartan,resolve,1135,1795991462
+IBUPROFENE LYSINE,dci_form,ibuprofène,ibuprofène,resolve,562,1795991462
+AMOXICILLINE SODIQUE,dci_form,amoxicilline,amoxicilline,resolve,3097,1795991462
+AZITHROMYCINE DIHYDRATE,dci_form,azithromycine,,resolve,3013,1795991462
+AZITHROMYCINE DIHYDRATEE EXPRIMEE EN AZITHROMYCINE,dci_form,azithromycine,,resolve,3051,1795991462
+AMOXICILLINE SOUS FORME TRIHYDRATEE,dci_form,amoxicilline,amoxicilline,resolve,3099,1795991462
+METRONIDAZOLE BENZOATE EXPRIME EN METRONIDAZOLE,dci_form,métronidazole,métronidazole,resolve,3079,1795991462
+IBUPROFENE SOUS FORME DE LYSINATE D'IBUPROFENE,dci_form,ibuprofène,ibuprofène,resolve,570,1795991462
+AMLODIPINE SOUS  FORME BESYLATE,dci_form,amlodipine,amlodipine,resolve,1043,1795991462
+PANADOL-1G,other,paracétamol,paracétamol,resolve,,
+HUBIFFEN,typo,ibuprofène,ibuprofène,resolve,,
+VALACLORe 40,typo,valsartan,valsartan,resolve,,
+METRONIDQZAZOLE-MM,typo,métronidazole,métronidazole,resolve,,
+TANNATRIL,typo,ramipril,ramipril,flag,,
+AMOXICILLINNE SOUS FORME TRIHYDRATEE,typo,amoxicilline,amoxicilline,resolve,,
+AMLODIPINNE SOUS  FORME BESSYLATE,typo,amlodipine,amlodipine,resolve,,
+TANATRIL 200,other,ramipril,ramipril,flag,,
+VALACLOR 50,other,valsartan,valsartan,flag,,
+ASPICAL,typo,acide acétylsalicylique,acide acétylsalicylique,flag,,
+BONACCOR,typo,bisoprolol,bisoprolol,resolve,,
+BISOTABE,typo,bisoprolol,bisoprolol,resolve,,
