@@ -246,3 +246,39 @@ def test_every_edge_has_provenance(tmp_path: Path) -> None:
     store = GraphStore()
     build_graph(store, load_pilot(pilot), lookup, manifests, ansm_csv)
     assert store.edges() and all(e["provenance"].get("doc_id") for e in store.edges())
+
+
+def test_dailymed_row_with_holdings_in_the_notes_is_kept_and_linked(tmp_path: Path) -> None:
+    # Regression guard: "Holdings" is part of a company name, not a HOLD status.
+    # HOLD is decided only by which manifest file is read, never by note text.
+    url = (
+        "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm"
+        "?setid=055bb582-67cd-425a-8823-d543c14305ce&type=pdf"
+    )
+    notes = (
+        "Ramipril capsules; Rising Pharma Holdings; sha256 "
+        "7fd45289fa920defcb9b695d4d03a901d81d3e7d72bee44699c6f7a8d7e3bc3f; "
+        "printed company: Rising Pharma Holdings; the file name does not match "
+        "the printed company (file name is wrong); M1 opened the same URL and "
+        "found the same company; also Revised: 09/2026; no Patient Information section"
+    )
+    manifests = tmp_path / "manual"
+    manifests.mkdir()
+    manifest_path = manifests / "manifest_dailymed_verified.csv"
+    write_csv(manifest_path, MANIFEST_FIELDS, [manifest_row("ramipril", url=url, notes=notes)])
+    lookup = [lookup_row("doc_32a3b1715277", "ramipril", "dailymed", "7fd45289fa920def", url=url)]
+
+    store = GraphStore()
+    report = build_graph(store, {"ramipril": "confirmed"}, lookup, manifests)
+
+    assert report.skipped == []
+    assert report.documents == 1 and report.documents_edges == 1
+    assert store.get_node("doc_32a3b1715277")["attrs"]["source_url"] == url
+    edge = store.edges("DOCUMENTS")[0]
+    assert (edge["src"], edge["dst"]) == ("doc_32a3b1715277", "drug:ramipril")
+    assert edge["provenance"] == {
+        "doc_id": "doc_32a3b1715277",
+        "row_ref": "manifest_dailymed_verified.csv data_row=1",
+    }
+    with manifest_path.open(encoding="utf-8", newline="") as handle:
+        assert [row["notes"] for row in csv.DictReader(handle)] == [notes]
