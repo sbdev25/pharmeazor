@@ -1,0 +1,40 @@
+pages: 263
+heading source: font
+front matter pages: [0, 1]
+rows: 3218
+headings (drug A): 616
+level simple: 3083
+level composite: 133
+level missing: 2
+blank lines skipped: 314
+orphan lines: 30
+suspect all-caps lines: 6
+empty descriptions: 0
+descriptions without final punctuation: 26
+blocks without heading: 0
+unexpected first lines: 2
+adjacent heading lines: 1
+headings not all caps: 0
+pages where font text != plain text: 1
+  missing level: BlockRef(page=19, drug_a='ANTICHOLINEST\xc9RASIQUES', drug_b='MEDICAMENTS ATROPINIQUES', level_raw='')
+  missing level: BlockRef(page=19, drug_a='ANTICHOLINEST\xc9RASIQUES', drug_b='AUTRES MEDICAMENTS ANTICHOLINESTERASIQUES', level_raw='')
+  unfinished description: BlockRef(page=12, drug_a='AMIODARONE', drug_b='DOCETAXEL', level_raw="Pr\xe9caution d'emploi")
+  unfinished description: BlockRef(page=13, drug_a='AMIODARONE', drug_b='OLAPARIB', level_raw='Association DECONSEILLEE')
+  unfinished description: BlockRef(page=21, drug_a='ANTICOAGULANTS ORAUX', drug_b='TRAMADOL', level_raw='A prendre en compte')
+  unfinished description: BlockRef(page=30, drug_a='ANTIVITAMINES K', drug_b='LEVOCARNITINE', level_raw="Pr\xe9caution d'emploi")
+  unfinished description: BlockRef(page=42, drug_a='BOSENTAN', drug_b='INDUCTEURS ENZYMATIQUES PUISSANTS', level_raw='Association DECONSEILLEE')
+  suspect caps: (27, 'CYP3A4.')
+  suspect caps: (96, 'CYP3A4.')
+  suspect caps: (135, 'CYP3A4.')
+  suspect caps: (138, 'CYP3A4.')
+  suspect caps: (139, 'CYP3A4.')
+  orphan: (0, 'THESAURUS')
+  orphan: (0, 'DES INTERACTIONS M\xc9DICAMENTEUSES ')
+  orphan: (0, 'SEPTEMBRE 2023')
+  orphan: (1, '143/147 boulevard Anatole France - F-93285 Saint-Denis Cedex - T\xe9l.: +33 (0)1 55 87 30 00 - www.ansm.sante.fr ')
+  orphan: (1, '15 septembre 2023 ')
+  unexpected first line: (0, 'THESAURUS')
+  unexpected first line: (1, ' ')
+  adjacent heading: (227, 'ADSORBANTS')
+  text mismatch page: 1
+wrote 3218 rows to C:\dev\pharmeazor-scratch\interactions_ansm_rerun_2026-11-26.csv
