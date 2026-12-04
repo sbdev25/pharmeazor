@@ -2,7 +2,7 @@
 
 - Run date: 2026-12-03 (run once, nothing tuned after)
 - Command: `python scripts/eval_normalizer_heldout.py`
-- Variants: eval/heldout_variants_m2.csv, 30 rows, sha256 97db4f0f67a4a85283aeef30609c97ba6bca82ee903c5bee80ce21d185150f6e
+- Variants: eval/heldout_variants_m2.csv, 30 rows, sha256 97db4f0f67a4a85283aeef30609c97ba6bca82ee903c5bee80ce21d185150f6e. File kept local, not in Git.
   File kept local, not in Git.
 - Set type: held-out (written by M2; 18 random rows passed through an AI tool; not fully independent). n scored = 27, n unscored = 3 (empty expected_dci).
 - Rule: resolve = status match and expected DCI in matched DCIs; flag = status ambiguous.
