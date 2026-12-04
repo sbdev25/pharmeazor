@@ -1,7 +1,9 @@
 # Normalizer results
 
 - Run date: 2026-11-22
+- Dataset status: development set (no held-out test set).
 - Command: `python scripts/eval_normalizer.py`
+- Prerequisite: run `python scripts/build_dictionary.py` first; eval_normalizer.py reads configs/drug_dictionary.csv, which is regenerated.
 - Matcher: cutoff 85, margin 5; rules: exact text, longer forms (`salt_or_longer_form`), equal digits (`digit_mismatch`), fuzzy.
 - Dictionary: configs/drug_dictionary.csv, 5425 rows; nomenclature Nomenclature Aout 2026, source sha256 (first 12) 950617aaf9fc.
 - Variants: eval/name_variants.csv, 91 rows (55 pilot rows), sha256 fd6b5b5f41575a7c1c99744a12bba3f5c83e89b766c27a170d9803f7728cab85.

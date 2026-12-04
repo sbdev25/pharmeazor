@@ -1,0 +1,3 @@
+# requirements-embed.txt
+# Only needed to ENCODE vectors (Colab). Running embed.py needs numpy only.
+sentence-transformers==5.7.0

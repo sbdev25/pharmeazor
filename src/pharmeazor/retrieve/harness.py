@@ -44,6 +44,12 @@ def load_annotated(path: str | Path) -> list[dict]:
     return out
 
 
+def count_questions(path: str | Path) -> int:
+    """Number of non-blank lines in a questions file (annotated or not)."""
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    return sum(1 for line in lines if line.strip())
+
+
 def _refs(q: dict) -> set[str]:
     refs = q.get("reference_passage") or []
     if isinstance(refs, str):
@@ -142,6 +148,11 @@ def main(argv: list[str] | None = None) -> None:
 
     retriever = Bm25Retriever.from_file(args.passages)
     questions = load_annotated(args.questions)
+    total = count_questions(args.questions)
+    print(
+        f"questions file {args.questions}: {total} lines, {len(questions)} annotated "
+        f"(used), {total - len(questions)} not annotated (not used)"
+    )
     modes = ["no_filter", "oracle_drug", "oracle_category", "oracle_both"]
     detector = None
     if args.detected:
