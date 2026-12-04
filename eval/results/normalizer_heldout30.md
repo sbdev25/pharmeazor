@@ -21,34 +21,34 @@
 
 | variant                                            | type     | wanted   | expected_dci            | got                        | matched                                                | outcome       |
 |:---------------------------------------------------|:---------|:---------|:------------------------|:---------------------------|:-------------------------------------------------------|:--------------|
-| PANADOL 1G                                         | brand    | resolve  | parac├®tamol             | match (exact)              | PARACETAMOL                                            | correct       |
+| PANADOL 1G                                         | brand    | resolve  | paracétamol             | match (exact)              | PARACETAMOL                                            | correct       |
 | AZITHROMYCINE BEKER                                | brand    | resolve  | (empty)                 | match (exact)              | AZITHROMYCINE DIHYDRATEE EXPRIMEE EN AZITHROMYCINE     | unscored      |
 | CLARIDAR 125                                       | brand    | resolve  | clarithromycine         | match (exact)              | CLARITHROMYCINE                                        | correct       |
-| IBUFEN                                             | brand    | resolve  | ibuprof├¿ne              | match (exact)              | IBUPROFENE                                             | correct       |
-| MIGRAMOL                                           | brand    | resolve  | parac├®tamol             | match (exact)              | PARACETAMOL                                            | correct       |
-| METRONIDQZAZOLE MM                                 | brand    | resolve  | m├®tronidazole           | match (exact)              | METRONIDAZOLE                                          | correct       |
+| IBUFEN                                             | brand    | resolve  | ibuprofène              | match (exact)              | IBUPROFENE                                             | correct       |
+| MIGRAMOL                                           | brand    | resolve  | paracétamol             | match (exact)              | PARACETAMOL                                            | correct       |
+| METRONIDQZAZOLE MM                                 | brand    | resolve  | métronidazole           | match (exact)              | METRONIDAZOLE                                          | correct       |
 | RITOCINE                                           | brand    | resolve  | clarithromycine         | match (exact)              | CLARITHROMYCINE                                        | correct       |
-| HUBIFEN                                            | brand    | resolve  | ibuprof├¿ne              | match (exact)              | IBUPROFENE                                             | correct       |
+| HUBIFEN                                            | brand    | resolve  | ibuprofène              | match (exact)              | IBUPROFENE                                             | correct       |
 | TANATRIL                                           | brand    | resolve  | ramipril                | match (exact)              | RAMIPRIL                                               | correct       |
 | VALACLOR 40                                        | brand    | resolve  | valsartan               | match (exact)              | VALSARTAN                                              | correct       |
-| IBUPROFENE LYSINE                                  | dci_form | resolve  | ibuprof├¿ne              | match (exact)              | IBUPROFENE LYSINE                                      | silent_errors |
+| IBUPROFENE LYSINE                                  | dci_form | resolve  | ibuprofène              | match (exact)              | IBUPROFENE LYSINE                                      | silent_errors |
 | AMOXICILLINE SODIQUE                               | dci_form | resolve  | amoxicilline            | match (exact)              | AMOXICILLINE SODIQUE                                   | silent_errors |
 | AZITHROMYCINE DIHYDRATE                            | dci_form | resolve  | (empty)                 | match (exact)              | AZITHROMYCINE DIHYDRATE                                | unscored      |
 | AZITHROMYCINE DIHYDRATEE EXPRIMEE EN AZITHROMYCINE | dci_form | resolve  | (empty)                 | match (exact)              | AZITHROMYCINE DIHYDRATEE EXPRIMEE EN AZITHROMYCINE     | unscored      |
 | AMOXICILLINE SOUS FORME TRIHYDRATEE                | dci_form | resolve  | amoxicilline            | match (exact)              | AMOXICILLINE SOUS FORME TRIHYDRATEE                    | silent_errors |
-| METRONIDAZOLE BENZOATE EXPRIME EN METRONIDAZOLE    | dci_form | resolve  | m├®tronidazole           | match (exact)              | METRONIDAZOLE BENZOATE EXPRIME EN METRONIDAZOLE        | silent_errors |
-| IBUPROFENE SOUS FORME DE LYSINATE D'IBUPROFENE     | dci_form | resolve  | ibuprof├¿ne              | match (exact)              | IBUPROFENE SOUS FORME DE LYSINATE D IBUPROFENE         | silent_errors |
+| METRONIDAZOLE BENZOATE EXPRIME EN METRONIDAZOLE    | dci_form | resolve  | métronidazole           | match (exact)              | METRONIDAZOLE BENZOATE EXPRIME EN METRONIDAZOLE        | silent_errors |
+| IBUPROFENE SOUS FORME DE LYSINATE D'IBUPROFENE     | dci_form | resolve  | ibuprofène              | match (exact)              | IBUPROFENE SOUS FORME DE LYSINATE D IBUPROFENE         | silent_errors |
 | AMLODIPINE SOUS  FORME BESYLATE                    | dci_form | resolve  | amlodipine              | match (exact)              | AMLODIPINE SOUS FORME BESYLATE                         | silent_errors |
-| PANADOL-1G                                         | other    | resolve  | parac├®tamol             | match (exact)              | PARACETAMOL                                            | correct       |
-| HUBIFFEN                                           | typo     | resolve  | ibuprof├¿ne              | match (fuzzy)              | IBUPROFENE                                             | correct       |
+| PANADOL-1G                                         | other    | resolve  | paracétamol             | match (exact)              | PARACETAMOL                                            | correct       |
+| HUBIFFEN                                           | typo     | resolve  | ibuprofène              | match (fuzzy)              | IBUPROFENE                                             | correct       |
 | VALACLORe 40                                       | typo     | resolve  | valsartan               | match (fuzzy)              | VALSARTAN                                              | correct       |
-| METRONIDQZAZOLE-MM                                 | typo     | resolve  | m├®tronidazole           | match (exact)              | METRONIDAZOLE                                          | correct       |
+| METRONIDQZAZOLE-MM                                 | typo     | resolve  | métronidazole           | match (exact)              | METRONIDAZOLE                                          | correct       |
 | TANNATRIL                                          | typo     | flag     | ramipril                | match (fuzzy)              | RAMIPRIL                                               | silent_errors |
 | AMOXICILLINNE SOUS FORME TRIHYDRATEE               | typo     | resolve  | amoxicilline            | match (fuzzy)              | AMOXICILLINE SOUS FORME TRIHYDRATEE                    | silent_errors |
 | AMLODIPINNE SOUS  FORME BESSYLATE                  | typo     | resolve  | amlodipine              | match (fuzzy)              | AMLODIPINE SOUS FORME BESYLATE                         | silent_errors |
 | TANATRIL 200                                       | other    | flag     | ramipril                | not_found                  |                                                        | flagged       |
 | VALACLOR 50                                        | other    | flag     | valsartan               | ambiguous (digit_mismatch) | VALSARTAN                                              | correct       |
-| ASPICAL                                            | typo     | flag     | acide ac├®tylsalicylique | match (fuzzy)              | ACETYLSALICYLATE DE DL LYSINE/ ACIDE ACETYLSALICYLIQUE | silent_errors |
+| ASPICAL                                            | typo     | flag     | acide acétylsalicylique | match (fuzzy)              | ACETYLSALICYLATE DE DL LYSINE/ ACIDE ACETYLSALICYLIQUE | silent_errors |
 | BONACCOR                                           | typo     | resolve  | bisoprolol              | match (fuzzy)              | BISOPROLOL FUMARATE                                    | silent_errors |
 | BISOTABE                                           | typo     | resolve  | bisoprolol              | match (fuzzy)              | BISOPROLOL FUMARATE                                    | silent_errors |
 
