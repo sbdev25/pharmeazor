@@ -1,4 +1,4 @@
-﻿"""Coverage table: pilot drugs x sources.
+"""Coverage table: pilot drugs x sources.
 
 Facts come from the database (read-only), configs/coverage_facts.csv (hand facts
 with evidence) and, for ANSM, the CSV (path given, kept outside Git).
@@ -16,7 +16,14 @@ from datetime import date
 from pathlib import Path
 
 SOURCES = ["anpp", "ministry", "pharmnet", "ansm", "dailymed", "ema"]
-NO_RECORD = "source absente (no document recorded)"
+NO_RECORD = "not searched (no record)"
+MANIFEST = {
+    "anpp": "data/manual/manifest_anpp.csv",
+    "ministry": "data/manual/manifest_nomenclature.csv",
+    "pharmnet": "data/manual/manifest_pharmnet.csv",
+    "ansm": "data/manual/manifest_ansm.csv",
+    "dailymed": "data/manual/manifest_dailymed_verified.csv",
+}
 NO_ANSM_NAME = "no entry under this name (not 'no interaction'; not counted as a source)"
 
 
@@ -69,7 +76,13 @@ def build(pilot, db, facts, ansm_rows, ansm_in_db):
         for source in SOURCES:
             docs = db.get((fold(drug), source), [])
             fact = facts.get((fold(drug), source))
-            evidence = fact["evidence"] if fact else ""
+            evidence_parts = []
+            if docs and source in MANIFEST:
+                evidence_parts.append(MANIFEST[source])
+            if fact and fact["evidence"]:
+                evidence_parts.append(fact["evidence"])
+            evidence = "; ".join(evidence_parts)
+            checked_on = fact.get("checked_on", "") if fact else ""
             if source == "ansm":
                 if not ansm_in_db:
                     status = NO_RECORD
@@ -78,7 +91,8 @@ def build(pilot, db, facts, ansm_rows, ansm_in_db):
                 else:
                     n = ansm_pairs(ansm_rows, drug)
                     status = (
-                        f"ingested; interactions only; {n} distinct pairs under this name"
+                        f"ingested; interactions only; {n} distinct "
+                        f"pair{'s' if n != 1 else ''} under this name"
                         if n
                         else NO_ANSM_NAME
                     )
@@ -93,8 +107,9 @@ def build(pilot, db, facts, ansm_rows, ansm_in_db):
                     "drug": drug,
                     "source": source,
                     "status": status,
-                    "n_docs": len(docs),
+                    "n_docs": len(docs) if source != "ansm" else "shared doc",
                     "evidence": evidence,
+                    "checked_on": checked_on,
                 }
             )
     return rows
@@ -141,7 +156,8 @@ def main() -> int:
     lines += [
         "",
         "Legend: ingested = in the database; found; not ingested = collected by hand, not in",
-        "the database; source absente = nothing recorded. ANSM covers interactions only and",
+        "the database; not searched = no search note, no manifest row. ANSM covers",
+        "interactions only and",
         "the pair count is a name match, not class membership. Never filled from memory.",
         "",
     ]
