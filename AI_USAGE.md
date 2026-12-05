@@ -141,3 +141,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-03 | M5 | Claude | Runner script for the normalizer on M2's 30 held-out variants; draft of the post-run note | Fixed the scoring rule before the run, ran it once, read the table myself, changed nothing in the matcher |
 | 2026-12-05 | M1 | Claude | Guided fix of coverage table wording, evidence and checked_on | Ran the script, checked pair counts and tests, wrote facts rows from manifests |
 | 2026-12-05 | M1 | Claude | Reworded pending ANPP search sentence in coverage notes | Checked the match with a regex and the diff |
+| 2026-12-05 | M1 | Claude | Extracted M3 replacement questions into a separate development file | Kept the sealed v2 file untouched, renamed ids with d2_ prefix, checked count and hash |
