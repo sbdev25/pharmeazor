@@ -1,61 +1,61 @@
-drug,source,status,n_docs,evidence
-paracétamol,anpp,ingested (2),2,
-paracétamol,ministry,ingested (1; plain DCI),1,
-paracétamol,pharmnet,ingested (1),1,docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md
-paracétamol,ansm,ingested; interactions only; 2 distinct pairs under this name,0,
-paracétamol,dailymed,ingested (1),1,docs/evidence/dailymed_search_tests_2026-11-20.txt
-paracétamol,ema,source absente (no document recorded),0,
-ibuprofène,anpp,ingested (1),1,
-ibuprofène,ministry,ingested (1; plain DCI),1,
-ibuprofène,pharmnet,source absente (no document recorded),0,
-ibuprofène,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
-ibuprofène,dailymed,ingested (1),1,docs/evidence/dailymed_search_tests_2026-11-20.txt
-ibuprofène,ema,present in EMA search (Vlustozik; Pedea; INN ibuprofen; Authorised); IV; premature newborns; patent ductus arteriosus,0,docs/evidence/ema_search_tests_2026-11-21.txt
-acide acétylsalicylique,anpp,ingested (1),1,
-acide acétylsalicylique,ministry,ingested (1; plain DCI),1,
-acide acétylsalicylique,pharmnet,source absente (no document recorded),0,
-acide acétylsalicylique,ansm,ingested; interactions only; 17 distinct pairs under this name,0,
-acide acétylsalicylique,dailymed,ingested (2),2,docs/evidence/dailymed_search_tests_2026-11-20.txt
-acide acétylsalicylique,ema,source absente (no document recorded),0,
-clarithromycine,anpp,not found by hand,0,M2 queries 2026-11-15
-clarithromycine,ministry,ingested (1; plain DCI),1,
-clarithromycine,pharmnet,source absente (no document recorded),0,
-clarithromycine,ansm,ingested; interactions only; 17 distinct pairs under this name,0,
-clarithromycine,dailymed,ingested (2),2,docs/evidence/dailymed_search_tests_2026-11-20.txt
-clarithromycine,ema,source absente (no document recorded),0,
-métronidazole,anpp,ingested (2),2,
-métronidazole,ministry,ingested (1; plain DCI),1,
-métronidazole,pharmnet,source absente (no document recorded),0,
-métronidazole,ansm,ingested; interactions only; 6 distinct pairs under this name,0,
-métronidazole,dailymed,ingested (1),1,docs/evidence/dailymed_search_tests_2026-11-20.txt
-métronidazole,ema,source absente (no document recorded),0,
-amoxicilline,anpp,not found by hand,0,M2 queries 2026-11-15
-amoxicilline,ministry,ingested (1; salt form),1,
-amoxicilline,pharmnet,ingested (1),1,
-amoxicilline,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
-amoxicilline,dailymed,ingested (1),1,docs/evidence/dailymed_search_tests_2026-11-20.txt
-amoxicilline,ema,source absente (no document recorded),0,
-ramipril,anpp,not found by hand,0,M2 queries 2026-11-15
-ramipril,ministry,ingested (1; plain DCI),1,
-ramipril,pharmnet,found; excluded (OCR),0,docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md
-ramipril,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
-ramipril,dailymed,ingested (1),1,docs/evidence/dailymed_search_tests_2026-11-20.txt
-ramipril,ema,source absente (no document recorded),0,
-valsartan,anpp,no plain document (combinations only; not ingested),0,M2 queries 2026-11-15
-valsartan,ministry,ingested (1; plain DCI),1,
-valsartan,pharmnet,source absente (no document recorded),0,
-valsartan,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
-valsartan,dailymed,ingested (2),2,docs/evidence/dailymed_search_tests_2026-11-20.txt
-valsartan,ema,source absente (no document recorded),0,
-bisoprolol,anpp,ingested (2),2,
-bisoprolol,ministry,ingested (1; salt form),1,
-bisoprolol,pharmnet,source absente (no document recorded),0,
-bisoprolol,ansm,no entry under this name (not 'no interaction'; not counted as a source),0,
-bisoprolol,dailymed,ingested (2),2,docs/evidence/dailymed_search_tests_2026-11-20.txt
-bisoprolol,ema,source absente (no document recorded),0,
-amlodipine,anpp,ingested (2),2,
-amlodipine,ministry,ingested (1; salt form),1,
-amlodipine,pharmnet,source absente (no document recorded),0,
-amlodipine,ansm,ingested; interactions only; 1 distinct pairs under this name,0,
-amlodipine,dailymed,ingested (1),1,docs/evidence/dailymed_search_tests_2026-11-20.txt
-amlodipine,ema,source absente (no document recorded),0,
+drug,source,status,n_docs,evidence,checked_on
+paracétamol,anpp,ingested (2),2,data/manual/manifest_anpp.csv,
+paracétamol,ministry,ingested (1; plain DCI),1,data/manual/manifest_nomenclature.csv,
+paracétamol,pharmnet,ingested (1),1,data/manual/manifest_pharmnet.csv; docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md,2026-11-22
+paracétamol,ansm,ingested; interactions only; 2 distinct pairs under this name,shared doc,,
+paracétamol,dailymed,ingested (1),1,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+paracétamol,ema,not searched (no record),0,,
+ibuprofène,anpp,ingested (1),1,data/manual/manifest_anpp.csv,
+ibuprofène,ministry,ingested (1; plain DCI),1,data/manual/manifest_nomenclature.csv,
+ibuprofène,pharmnet,found; not ingested (HOLD: proof sheets BUTAFEN 200 mg and 600 mg; not final leaflets),0,data/manual/manifest_pharmnet.csv,2026-11-22
+ibuprofène,ansm,no entry under this name (not 'no interaction'; not counted as a source),shared doc,,
+ibuprofène,dailymed,ingested (1),1,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+ibuprofène,ema,present in EMA search (Vlustozik; Pedea; INN ibuprofen; Authorised); IV; premature newborns; patent ductus arteriosus,0,docs/evidence/ema_search_tests_2026-11-21.txt,2026-11-21
+acide acétylsalicylique,anpp,ingested (1),1,data/manual/manifest_anpp.csv,
+acide acétylsalicylique,ministry,ingested (1; plain DCI),1,data/manual/manifest_nomenclature.csv,
+acide acétylsalicylique,pharmnet,not searched (no record),0,,
+acide acétylsalicylique,ansm,ingested; interactions only; 17 distinct pairs under this name,shared doc,,
+acide acétylsalicylique,dailymed,ingested (2),2,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+acide acétylsalicylique,ema,not searched (no record),0,,
+clarithromycine,anpp,not found by hand,0,M2 queries 2026-11-15,2026-11-15
+clarithromycine,ministry,ingested (1; plain DCI),1,data/manual/manifest_nomenclature.csv,
+clarithromycine,pharmnet,not searched (no record),0,,
+clarithromycine,ansm,ingested; interactions only; 17 distinct pairs under this name,shared doc,,
+clarithromycine,dailymed,ingested (2),2,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+clarithromycine,ema,not searched (no record),0,,
+métronidazole,anpp,ingested (2),2,data/manual/manifest_anpp.csv,
+métronidazole,ministry,ingested (1; plain DCI),1,data/manual/manifest_nomenclature.csv,
+métronidazole,pharmnet,not searched (no record),0,,
+métronidazole,ansm,ingested; interactions only; 6 distinct pairs under this name,shared doc,,
+métronidazole,dailymed,ingested (1),1,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+métronidazole,ema,not searched (no record),0,,
+amoxicilline,anpp,not found by hand,0,M2 queries 2026-11-15,2026-11-15
+amoxicilline,ministry,ingested (1; salt form),1,data/manual/manifest_nomenclature.csv,
+amoxicilline,pharmnet,ingested (1),1,data/manual/manifest_pharmnet.csv,
+amoxicilline,ansm,no entry under this name (not 'no interaction'; not counted as a source),shared doc,,
+amoxicilline,dailymed,ingested (1),1,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+amoxicilline,ema,not searched (no record),0,,
+ramipril,anpp,not found by hand,0,M2 queries 2026-11-15,2026-11-15
+ramipril,ministry,ingested (1; plain DCI),1,data/manual/manifest_nomenclature.csv,
+ramipril,pharmnet,found; excluded (OCR),0,docs/evidence/pharmnet_ocr_exclusions_2026-11-22.md,2026-11-22
+ramipril,ansm,no entry under this name (not 'no interaction'; not counted as a source),shared doc,,
+ramipril,dailymed,ingested (1),1,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+ramipril,ema,not searched (no record),0,,
+valsartan,anpp,no plain document (combinations only; not ingested),0,M2 queries 2026-11-15,2026-11-15
+valsartan,ministry,ingested (1; plain DCI),1,data/manual/manifest_nomenclature.csv,
+valsartan,pharmnet,not searched (no record),0,,
+valsartan,ansm,no entry under this name (not 'no interaction'; not counted as a source),shared doc,,
+valsartan,dailymed,ingested (2),2,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+valsartan,ema,combination only (amlodipine + valsartan); not ingested (HOLD),0,data/manual/manifest_ema_hold.csv,
+bisoprolol,anpp,ingested (2),2,data/manual/manifest_anpp.csv,
+bisoprolol,ministry,ingested (1; salt form),1,data/manual/manifest_nomenclature.csv,
+bisoprolol,pharmnet,not searched (no record),0,,
+bisoprolol,ansm,no entry under this name (not 'no interaction'; not counted as a source),shared doc,,
+bisoprolol,dailymed,ingested (2),2,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+bisoprolol,ema,not searched (no record),0,,
+amlodipine,anpp,ingested (2),2,data/manual/manifest_anpp.csv,
+amlodipine,ministry,ingested (1; salt form),1,data/manual/manifest_nomenclature.csv,
+amlodipine,pharmnet,not searched (no record),0,,
+amlodipine,ansm,ingested; interactions only; 1 distinct pair under this name,shared doc,,
+amlodipine,dailymed,ingested (1),1,data/manual/manifest_dailymed_verified.csv; docs/evidence/dailymed_search_tests_2026-11-20.txt,2026-11-20
+amlodipine,ema,combination only (amlodipine + valsartan); not ingested (HOLD),0,data/manual/manifest_ema_hold.csv,
