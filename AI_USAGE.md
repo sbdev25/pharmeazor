@@ -142,3 +142,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-05 | M1 | Claude | Guided fix of coverage table wording, evidence and checked_on | Ran the script, checked pair counts and tests, wrote facts rows from manifests |
 | 2026-12-05 | M1 | Claude | Reworded pending ANPP search sentence in coverage notes | Checked the match with a regex and the diff |
 | 2026-12-05 | M1 | Claude | Extracted M3 replacement questions into a separate development file | Kept the sealed v2 file untouched, renamed ids with d2_ prefix, checked count and hash |
+| 2026-12-05 | M1 | Claude | Split M2 annotated file into held-out 2 and development files | Checked question text, counts, passage ids, sources and copied answers |
