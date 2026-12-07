@@ -21,4 +21,4 @@ def test_pair_stored_both_ways_counts_once() -> None:
 def test_status_says_distinct_pairs() -> None:
     rows = mod.build(["paracetamol"], {}, {}, ROWS[:2], True)
     ansm = next(r for r in rows if r["source"] == "ansm")
-    assert ansm["status"] == "ingested; interactions only; 1 distinct pairs under this name"
+    assert ansm["status"] == "ingested; interactions only; 1 distinct pair under this name"
