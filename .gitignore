@@ -54,3 +54,4 @@ configs/drug_dictionary.csv
 docs/ambiguity_nomenclature.csv
 
 data/kg/graph.json
+eval/heldout_variants_m2.csv

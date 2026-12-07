@@ -10,9 +10,7 @@ not mean the section is complete). Nothing here is a drug fact.
 
 - ANPP (level 1): RCPs with sections. Ibuprofene: the only ANPP document is a
   topical gel (GELFEN), so it does not cover oral ibuprofen.
-  Clarithromycine, amoxicilline, ramipril: not found so far. A last
-  time-limited search is planned (teacher, 2026-11-28); otherwise
-  "source absente". Valsartan: combinations only (HOLD, not ingested).
+  Clarithromycine, amoxicilline, ramipril: not found by hand on 2026-11-15 (M2 queries); final time-limited search pending (teacher, 2026-11-28), result not yet recorded. Valsartan: combinations only (HOLD, not ingested).
 - Ministry nomenclature (level 2): names, forms, dosages, holder, status.
   No clinical text (no indications, contraindications or interactions).
 - ANSM Thesaurus (level 3): interactions only, not counted as a content source.
