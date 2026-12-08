@@ -83,3 +83,45 @@ def test_out_of_scope_refusal_has_no_no_source_note() -> None:
     v = build_view(r, [])
     assert NO_SOURCE_NOTE not in v.notes
     assert v.answer == ""
+
+
+def _answered() -> ChainResult:
+    return ChainResult(
+        question="q",
+        status="answered",
+        answer="x",
+        hits=["p1"],
+        citations=[{"doc_id": "d1", "page": 2, "quote": TEXT}],
+    )
+
+
+def test_source_metadata_level_4_has_warning_and_short_date() -> None:
+    meta = {
+        "p1": {
+            "source_name": "Pharm'Net",
+            "authority_level": 4,
+            "collected_at": "2026-11-10T09:00:00",
+            "section": "posology",
+            "source_url": "https://example.org/x",
+        }
+    }
+    s = build_view(_answered(), [_hit()], meta).sources[0]
+    assert s.meta_found is True
+    assert s.authority_level == 4
+    assert "non officiel" in s.level_label
+    assert "non officielle" in s.level_warning
+    assert s.collected_at == "2026-11-10"
+
+
+def test_official_source_has_no_warning() -> None:
+    meta = {"p1": {"source_name": "ANPP", "authority_level": 1, "collected_at": "2026-11-09"}}
+    s = build_view(_answered(), [_hit()], meta).sources[0]
+    assert s.level_label.startswith("niveau 1")
+    assert s.level_warning == ""
+
+
+def test_missing_metadata_is_reported_not_guessed() -> None:
+    s = build_view(_answered(), [_hit()], {}).sources[0]
+    assert s.meta_found is False
+    assert s.source_name == ""
+    assert s.authority_level is None

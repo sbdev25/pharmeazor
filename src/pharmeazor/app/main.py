@@ -18,17 +18,31 @@ from pharmeazor.llm.client import GroqClient
 from pharmeazor.retrieve.bm25_retriever import Bm25Retriever
 from pharmeazor.retrieve.detected import Detector, load_known, load_matcher
 
+PASSAGES = "data/cache/passages.jsonl"
+META_FIELDS = ("source_name", "authority_level", "collected_at", "section", "source_url")
 DEMO_IDS = ("q03", "q07", "q08", "q14", "q15")  # development questions, cached answers
 K = 3
 
 
 @st.cache_resource
 def load_components():
-    retriever = Bm25Retriever.from_file("data/cache/passages.jsonl")
+    retriever = Bm25Retriever.from_file(PASSAGES)
     detector = Detector(
         load_matcher("configs/drug_dictionary.csv"), load_known("configs/pilot_set.csv")
     )
     return retriever, detector, GroqClient()
+
+
+@st.cache_resource
+def load_passage_meta() -> dict[str, dict]:
+    """passage_id -> source fields (no passage text kept here)."""
+    meta: dict[str, dict] = {}
+    with open(PASSAGES, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                rec = json.loads(line)
+                meta[rec["passage_id"]] = {k: rec.get(k) for k in META_FIELDS}
+    return meta
 
 
 @st.cache_data
@@ -61,6 +75,17 @@ def render(view: ResultView) -> None:
         st.markdown("**(c) Sources citées**")
         for s in view.sources:
             with st.expander(f"{s.doc_id}, page {s.page}"):
+                if s.meta_found:
+                    when = s.collected_at or "date inconnue"
+                    section = s.section or "non renseignée"
+                    st.write(f"Source: {s.source_name} | {s.level_label}")
+                    st.write(f"Collecté le: {when} | section: {section}")
+                    if s.source_url:
+                        st.write(f"URL: {s.source_url}")
+                    if s.level_warning:
+                        st.warning(s.level_warning)
+                else:
+                    st.write("Métadonnées de la source introuvables.")
                 st.write("Citation (mot pour mot):")
                 st.code(s.quote, language=None)
                 found = "oui" if s.quote_found else "NON"
@@ -89,6 +114,7 @@ question = st.text_area("Question", value=example).strip()
 if st.button("Poser la question") and question:
     try:
         retriever, detector, llm = load_components()
+        meta = load_passage_meta()
         with st.spinner("Recherche et vérification..."):
             result = run_chain(question, retriever, detector, llm, K)
             hits = (
@@ -99,5 +125,5 @@ if st.button("Poser la question") and question:
     except Exception as exc:  # shown without details: never echo keys or headers
         st.error(f"Échec technique ({type(exc).__name__}). Réessayez ou prévenez l'équipe.")
         st.stop()
-    render(build_view(result, hits))
+    render(build_view(result, hits, meta))
     st.sidebar.write("Appels au modèle:", str(llm.cache.stats()))
