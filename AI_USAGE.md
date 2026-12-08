@@ -143,3 +143,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-05 | M1 | Claude | Reworded pending ANPP search sentence in coverage notes | Checked the match with a regex and the diff |
 | 2026-12-05 | M1 | Claude | Extracted M3 replacement questions into a separate development file | Kept the sealed v2 file untouched, renamed ids with d2_ prefix, checked count and hash |
 | 2026-12-05 | M1 | Claude | Split M2 annotated file into held-out 2 and development files | Checked question text, counts, passage ids, sources and copied answers |
+| 2026-12-08 | M3 | Claude | Drafted a Streamlit page and a view-model module over answer/chain.py, with unit tests for the view model | I read chain.py and run_chain.py first, ran black, ruff and pytest, tried the page by hand on several questions (one was blocked for an unverified number, as designed), and changed nothing in the chain, the checker, retrieve or normalize |

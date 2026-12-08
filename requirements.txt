@@ -26,6 +26,7 @@ openpyxl>=3.1
 # --- Retrieval / LLM / UI (weeks 2-4, added early so installs happen once) ---
 rank-bm25>=0.2.2
 rapidfuzz>=3.5
+streamlit>=1.68.0
 
 
 # --- Dev tools ---
