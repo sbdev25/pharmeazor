@@ -82,7 +82,7 @@ def build_view(result: ChainResult, hits: list[Any]) -> ResultView:
             )
 
     notes: list[str] = []
-    if result.status == "refused" and not result.hits:
+    if result.status == "refused" and not result.hits and result.category != "out_of_scope":
         notes.append(NO_SOURCE_NOTE)
     if result.hits and len(used) != len(result.hits):
         notes.append("Certains passages utilisés n'ont pas pu être réaffichés.")

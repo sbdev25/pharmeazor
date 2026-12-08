@@ -71,3 +71,15 @@ def test_missing_passage_adds_a_note() -> None:
     v = build_view(r, [_hit()])
     assert any("réaffichés" in n for n in v.notes)
     assert v.sources[0].quote_found is False
+
+
+def test_out_of_scope_refusal_has_no_no_source_note() -> None:
+    r = ChainResult(
+        question="q",
+        status="refused",
+        reason="question hors perimetre",
+        category="out_of_scope",
+    )
+    v = build_view(r, [])
+    assert NO_SOURCE_NOTE not in v.notes
+    assert v.answer == ""
