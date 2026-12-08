@@ -143,3 +143,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-05 | M1 | Claude | Reworded pending ANPP search sentence in coverage notes | Checked the match with a regex and the diff |
 | 2026-12-05 | M1 | Claude | Extracted M3 replacement questions into a separate development file | Kept the sealed v2 file untouched, renamed ids with d2_ prefix, checked count and hash |
 | 2026-12-05 | M1 | Claude | Split M2 annotated file into held-out 2 and development files | Checked question text, counts, passage ids, sources and copied answers |
+| 2026-12-09 | M5 | Claude | Recheck two weak baseline quotes (q08, q15) against ingested passages | Verified passages by script; I decided q08 not_checkable, q15 kept correct; updated counts to 10/4/14 of 28 (development, one annotator) |
