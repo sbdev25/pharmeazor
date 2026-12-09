@@ -97,7 +97,9 @@ def main() -> None:
     detector = Detector(
         load_matcher("configs/drug_dictionary.csv"), load_known("configs/pilot_set.csv")
     )
-    llm = GroqClient(api_key=None if args.live else "")
+    if not args.live:
+        os.environ["GROQ_API_KEY"] = ""  # empty key blocks the .env fallback
+    llm = GroqClient()
     rows = []
     for q in load_questions("eval/questions.jsonl"):
         try:
