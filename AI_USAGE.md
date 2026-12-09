@@ -143,3 +143,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-05 | M1 | Claude | Reworded pending ANPP search sentence in coverage notes | Checked the match with a regex and the diff |
 | 2026-12-05 | M1 | Claude | Extracted M3 replacement questions into a separate development file | Kept the sealed v2 file untouched, renamed ids with d2_ prefix, checked count and hash |
 | 2026-12-05 | M1 | Claude | Split M2 annotated file into held-out 2 and development files | Checked question text, counts, passage ids, sources and copied answers |
+| 2026-12-09 | M3 | Claude | Drafted a read-only rank script (scripts/rank_missed.py) and the table of docs/missed_questions.md for six missed held-out questions | I ran the script on the real files, checked that the figures in the table are the printed ranks, marked every cause that the output does not prove as a hypothesis, and changed nothing under src/ |
