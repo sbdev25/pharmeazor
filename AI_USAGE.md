@@ -143,3 +143,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-05 | M1 | Claude | Reworded pending ANPP search sentence in coverage notes | Checked the match with a regex and the diff |
 | 2026-12-05 | M1 | Claude | Extracted M3 replacement questions into a separate development file | Kept the sealed v2 file untouched, renamed ids with d2_ prefix, checked count and hash |
 | 2026-12-05 | M1 | Claude | Split M2 annotated file into held-out 2 and development files | Checked question text, counts, passage ids, sources and copied answers |
+| 2026-12-09 | M2 | Claude | Help word the 8 reasoning rules in docs/reasoning_rules.md (no drug facts) | Ran git grep on develop 7792d91 to compare each rule with the real code; rewrote R1-R8 check column; marked trace and claim-level quotes as planned and rules without code as manual review |
