@@ -125,3 +125,12 @@ def test_missing_metadata_is_reported_not_guessed() -> None:
     assert s.meta_found is False
     assert s.source_name == ""
     assert s.authority_level is None
+
+
+def test_version_is_shown_when_recorded_and_flagged_when_not() -> None:
+    with_version = {"p1": {"source_name": "ANPP", "authority_level": 1, "source_version": "v2"}}
+    s = build_view(_answered(), [_hit()], with_version).sources[0]
+    assert s.version == "v2"
+    without = {"p1": {"source_name": "ANPP", "authority_level": 1}}
+    s = build_view(_answered(), [_hit()], without).sources[0]
+    assert s.version == "non enregistrée"
