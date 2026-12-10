@@ -147,3 +147,5 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-11 | M1 | Claude | Chain trace and stricter citation checks | Wrote trace, ellipsis gate, numbers checked on quotes; fixed one test; ran gates |
 
 | 2026-12-11 | M1 | Claude | Rule ids in chain trace | Mapped gates to R4, R5, R7, R8; updated rules doc by script; fixed a lost constant; ran gates |
+| 2026-12-09 | M2 | Claude | Aide procedurale et redaction de la note methode (Tache A); commandes PowerShell | Verifie les 14 hash par script, compare les branches, copie le manifeste a l'identique; texte de la note relu |
+| 2026-12-09 | M2 | aucun outil d'IA | Saisie manuelle de 2 pages de reference OCR (TRIATEC p1, ALDACTONE p1) | Saisie a la main depuis les images, sans OCR ni copier-coller; fichiers hors Git, SHA-256 envoyes a M4 |
