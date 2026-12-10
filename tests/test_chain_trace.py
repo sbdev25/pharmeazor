@@ -87,3 +87,35 @@ def test_out_of_scope_is_refused_with_trace():
     r = run_chain("q", FakeRetriever([]), lambda q: (None, "out_of_scope"), FakeLLM({}))
     assert r.status == "refused"
     assert r.trace[-1] == {"step": "final", "status": "refused"}
+
+
+def _rules(r):
+    return [s for s in r.trace if s["step"] == "rules"][0]["applied"]
+
+
+def test_rules_step_for_answered():
+    hits = [_hit("p1", "d1", "La dose est de 500 mg toutes les 6 heures.")]
+    quote = "La dose est de 500 mg toutes les 6 heures"
+    llm = FakeLLM(_answer("500 mg toutes les 6 heures", quote))
+    r = run_chain("q", FakeRetriever(hits), _detector, llm)
+    assert _rules(r) == ["R4", "R7"]
+    assert r.trace[-1]["step"] == "final"
+
+
+def test_rules_step_for_out_of_scope():
+    r = run_chain("q", FakeRetriever([]), lambda q: (None, "out_of_scope"), FakeLLM({}))
+    assert _rules(r) == ["R8"]
+
+
+def test_rules_step_for_two_documents():
+    hits = [_hit("p1", "d1", "Dose 500 mg."), _hit("p2", "d2", "Pause de 4 heures.")]
+    payload = {
+        "answer": "500 mg, pause de 4 heures",
+        "citations": [
+            {"doc_id": "d1", "page": 1, "quote": "Dose 500 mg."},
+            {"doc_id": "d2", "page": 1, "quote": "Pause de 4 heures."},
+        ],
+        "refusal": None,
+    }
+    r = run_chain("q", FakeRetriever(hits), _detector, FakeLLM(payload))
+    assert _rules(r) == ["R4", "R5", "R7"]

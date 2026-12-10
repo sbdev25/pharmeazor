@@ -146,3 +146,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-09 | M2 | Claude | Help word the 8 reasoning rules in docs/reasoning_rules.md (no drug facts) | Ran git grep on develop 7792d91 to compare each rule with the real code; rewrote R1-R8 check column; marked trace and claim-level quotes as planned and rules without code as manual review |
 | 2026-12-11 | M1 | Claude | Chain trace and stricter citation checks | Wrote trace, ellipsis gate, numbers checked on quotes; fixed one test; ran gates |
 
+| 2026-12-11 | M1 | Claude | Rule ids in chain trace | Mapped gates to R4, R5, R7, R8; updated rules doc by script; fixed a lost constant; ran gates |
