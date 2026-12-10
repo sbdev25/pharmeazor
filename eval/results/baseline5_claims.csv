@@ -12,7 +12,7 @@ q07	Insuffisance cardiaque chronique : dose maximale 10 mg/jour.	doc_d24a031e984
 q08	Douleurs inflammatoires (arthrose, rhumatismes, tendinites, bursites, entorses, contusions) : 400–600 mg toutes les 6–8 h, jusqu'à 2 400 mg/jour.			not_checkable
 q08	Enfants : ibuprofène en suspension ou comprimés à dose adaptée (ex. 5–10 mg/kg/jour en 2–3 prises), conforme aux recommandations pédiatriques (OMS, ANSM).			not_checkable
 q08	Fièvre : 200–400 mg par prise.	doc_1bc5adafa9da-00004	adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist … if pain or fever does not respond to 1 tablet, 2 tablets may be used	correct
-q08	Fièvre : max 1 200 mg/jour.	doc_1bc5adafa9da-00004	do not exceed 6 tablets in 24 hours, unless directed by a doctor	correct
+q08	Fièvre : max 1 200 mg/jour.	doc_1bc5adafa9da-00004	do not exceed 6 tablets in 24 hours, unless directed by a doctor	not_checkable
 q08	Fièvre : toutes les 6–8 h.	doc_1bc5adafa9da-00004	take 1 tablet every 4 to 6 hours while symptoms persist	wrong
 q14	Informer la patiente : ne pas dépasser la dose minimale efficace.	doc_1bc5adafa9da-00004	the smallest effective dose should be used	correct
 q14	Documenter : noter la question posée, les conseils donnés, la recommandation de consulter.			not_checkable

@@ -1,0 +1,11 @@
+file,doc_sha256,pages,product_as_printed,form_as_printed,strength_as_printed,read_by
+ANPP-ACIDE ACETYLSALICYLIQUE-ASPIRINE CARDIO-RCP.pdf,2330cef43ae7fd9de0f679e3c02e0b2f218f3085dea3cc6f3560ffbea3c3553f,17,ASPIRINE CARDIO® 100 mg en gélules,gélules,100 mg,"M2 (script anpp_section1.py, text as printed)"
+ANPP-AMLODIPINE-MIBRAL 10 mg-RCP.pdf,696ea726f43282a4ff8f574232d152bc45e844f1e0ae35416c79dbea5a388496,13,"MIBRAL® 10 mg, gélule",Gélule,"amlodipine 10,000 mg par gélule","M2 (read by eye on the PDF, page 1)"
+ANPP-AMLODIPINE-MIBRAL 5 mg-RCP.pdf,32c42dd29237302e4a7ab3c668e754c0bd44c9d02fc543228434cc15a98437f1,13,"MIBRAL® 5 mg, gélule",Gélule,"amlodipine 5,000 mg par gélule","M2 (read by eye on the PDF, page 1)"
+ANPP-BISOPROLOL-CARDENSIEL-RCP.pdf,0643af951684a85eb8342604f1c8d40ec6b4673c814aaf2e614e73997d4b1966,10,"CARDENSIEL 2,5 mg, comprimé pelliculé sécable",comprimé pelliculé sécable,"2,5 mg","M2 (script anpp_section1.py, text as printed)"
+ANPP-BISOPROLOL-DETENSIEL-RCP.pdf,cacef4c8633a5524c8b55f4fcb09359765f79605cfebeab26b8ad473047a0b85,9,"DETENSIEL 10 mg, comprimé pelliculé sécable",comprimé pelliculé sécable,10 mg,"M2 (script anpp_section1.py, text as printed)"
+ANPP-IBUPROFENE-GELFEN 5%-RCP.pdf,d94b90542d29b142d8d2ca15ad3a790c051e619dedf3d3a3d46880feecd8d23a,8,"GELFEN 5 %, Gel",Gel,"5 % (Ibuprofène 2,50 g pour 50 g de gel)","M2 (read by eye on the PDF, page 1)"
+ANPP-METRONIDAZOLE-BIODAZOLE-RCP.pdf,62594665f4edffcab9b39bab6615d2b498a71413b1618294cebfc0076490f5dc,11,"BIODAZOLE® 500mg, comprimé pelliculé",comprimé pelliculé,500mg,"M2 (script anpp_section1.py, text as printed)"
+ANPP-METRONIDAZOLE-FLAGYL-RCP.pdf,fb30c8776e94d1aabb9f002de998f38aec789854c21c205d9a564833bbd320af,10,"FLAGYL® 250mg, comprimé pelliculé",comprimé pelliculé,250mg,"M2 (script anpp_section1.py, text as printed)"
+"ANPP-PARACETAMOL-DOLIPRANE 2,4-RCP.pdf",44d7b7d0c5f3056d4dd4a89577a1ffc373e661452232921d6fbe01d76f49594a,9,"DOLIPRANE 2.4 POUR CENT SANS SUCRE, SUSPENSION BUVABLE A LA SACCHARINE SODIQUE ET AU SORBITOL",Suspension buvable,2.4% (paracétamol 120 mg dans chaque 5 ml),"M2 (read by eye on the PDF, page 1)"
+ANPP-PARACETAMOL-PANADOL 1G-RCP.pdf,cac0c4a9f0a240823026d08815c93306c0ded96a19f0af0985e69c1795aad756,7,PANADOL® 1g,Comprimé pelliculé sécable,1000 mg de paracétamol par comprimé,"M2 (read by eye on the PDF, page 1)"
