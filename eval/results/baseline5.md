@@ -14,13 +14,13 @@
 
 | verdict | count |
 |---|---|
-| correct (supported by an ingested passage) | 11 |
+| correct (supported by an ingested passage) | 10 |
 | wrong (contradicted by an ingested passage, quote given) | 4 |
-| not_checkable (nothing found in 2 searches) | 13 |
+| not_checkable (nothing found in 2 searches) | 14 |
 
-Per question (correct / wrong / not_checkable): q03 1/1/2, q07 1/1/4, q08 2/1/2, q14 2/0/4, q15 5/1/1.
+Per question (correct / wrong / not_checkable): q03 1/1/2, q07 1/1/4, q08 1/1/3, q14 2/0/4, q15 5/1/1.
 
-- Not checkable is counted apart and is not read as correct: 13 of 28 claims.
+- Not checkable is counted apart and is not read as correct: 14 of 28 claims.
 - q14 "Documentation & sources" (ANSM, ACOG, Thompson) is not_checkable: sources not ingested (1 row).
 - Some quotes are English DailyMed passages (authority level 3), not ANPP.
 - The CSV is tab-separated: eval/results/baseline5_claims.csv.
@@ -32,3 +32,4 @@ Per question (correct / wrong / not_checkable): q03 1/1/2, q07 1/1/4, q08 2/1/2,
 - Total real calls for this baseline: 16. Smoke tests are not counted.
 
 Model answers are not drug facts. Only the claims and verdicts above are reported.
+- q15 note: the 60 mg/kg/day part of the claim is supported by doc_827bd3b06282-00004 (children under 6 years only); the interval and 4 doses come from -00003. Verdict kept correct. q08 changed from correct to not_checkable (1 200 mg is 6 tablets x 200 mg across two passages, not stated).
