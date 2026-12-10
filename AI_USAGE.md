@@ -143,3 +143,5 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-05 | M1 | Claude | Reworded pending ANPP search sentence in coverage notes | Checked the match with a regex and the diff |
 | 2026-12-05 | M1 | Claude | Extracted M3 replacement questions into a separate development file | Kept the sealed v2 file untouched, renamed ids with d2_ prefix, checked count and hash |
 | 2026-12-05 | M1 | Claude | Split M2 annotated file into held-out 2 and development files | Checked question text, counts, passage ids, sources and copied answers |
+| 2026-12-09 | M2 | Claude | Aide procedurale et redaction de la note methode (Tache A); commandes PowerShell | Verifie les 14 hash par script, compare les branches, copie le manifeste a l'identique; texte de la note relu |
+| 2026-12-09 | M2 | aucun outil d'IA | Saisie manuelle de 2 pages de reference OCR (TRIATEC p1, ALDACTONE p1) | Saisie a la main depuis les images, sans OCR ni copier-coller; fichiers hors Git, SHA-256 envoyes a M4 |
