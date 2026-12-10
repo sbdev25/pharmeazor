@@ -35,6 +35,16 @@ MAX_OUTPUT_TOKENS = 1500
 
 ELLIPSES = ("...", "\u2026")
 
+# Gate or flag name -> rule id in docs/reasoning_rules.md. Only enforced rules are listed.
+GATE_RULES = {
+    "out_of_scope": "R8",
+    "model_refusal": "R8",
+    "continuous_quote": "R4",
+    "quote_in_passage": "R4",
+    "multiple_documents": "R5",
+    "tool:check_numbers": "R7",
+}
+
 
 class LLM(Protocol):
     def chat(
@@ -74,6 +84,10 @@ def run_chain(
     base = {"question": question, "drug": drug, "category": category}
 
     def finish(status: str, **kw: Any) -> ChainResult:
+        # "applied" = rules whose gate ran in this call, whether it passed or failed.
+        keys = [s.get("name") or s["step"] for s in trace]
+        rules = sorted({GATE_RULES[k] for k in keys if k in GATE_RULES})
+        trace.append({"step": "rules", "applied": rules})
         trace.append({"step": "final", "status": status})
         return ChainResult(status=status, trace=trace, **kw)
 
