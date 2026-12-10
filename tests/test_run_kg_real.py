@@ -27,7 +27,13 @@ def make_store() -> GraphStore:
 
 def test_counts_by_type_and_relation() -> None:
     store = make_store()
-    assert run_kg_real.count_nodes(store) == {"Drug": 1, "Document": 1, "Brand": 1, "other": 0}
+    assert run_kg_real.count_nodes(store) == {
+        "Drug": 1,
+        "Document": 1,
+        "Brand": 1,
+        "InteractionPartner": 0,
+        "other": 0,
+    }
     assert run_kg_real.count_edges(store.edges()) == {"DOCUMENTS": 1, "BRAND_OF": 1}
 
 
@@ -95,3 +101,19 @@ def test_missing_input_returns_2(tmp_path: Path) -> None:
         ]
     )
     assert code == 2
+
+
+def test_interaction_partner_is_counted_not_other() -> None:
+    store = make_store()
+    store.add_node("partner:x", "InteractionPartner", name="x")
+    counts = run_kg_real.count_nodes(store)
+    assert counts["InteractionPartner"] == 1
+    assert counts["other"] == 0
+
+
+def test_unknown_type_still_goes_to_other() -> None:
+    store = make_store()
+    store.add_node("section:x", "Section", name="x")
+    counts = run_kg_real.count_nodes(store)
+    assert counts["other"] == 1
+    assert counts["InteractionPartner"] == 0
