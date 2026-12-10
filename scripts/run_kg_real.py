@@ -25,7 +25,7 @@ from pharmeazor.kg.build_ansm import add_ansm_edges, read_ansm_rows
 from pharmeazor.kg.build_brand import add_brand_edges
 from pharmeazor.kg.store import GraphStore, ProvenanceError, check_provenance
 
-KNOWN_NODE_TYPES = ("Drug", "Document", "Brand")
+KNOWN_NODE_TYPES = ("Drug", "Document", "Brand", "InteractionPartner")
 
 
 def count_nodes(store: GraphStore) -> dict[str, int]:
