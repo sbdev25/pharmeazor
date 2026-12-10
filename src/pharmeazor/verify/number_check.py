@@ -8,6 +8,10 @@ same value, with the same unit, is present in the cited text.
 Matching is strict on purpose: "1 g" does not match "1000 mg", and a range
 ("500 mg à 1 g") must appear as a range in a passage, not as two loose numbers.
 Anything unclear returns ok=False.
+Limits: the checker does not check what a number refers to (a dose can be
+attached to the wrong drug or population). A bare number in the answer (no
+unit) matches the same value with any unit in a passage; a number with a unit
+never matches a bare number or another unit.
 """
 
 from __future__ import annotations
@@ -199,11 +203,19 @@ class _Item:
     raw: str
     first: Quantity
     second: Quantity | None = None  # set when the item is a range
+    loose_ok: bool = False  # bare number with no letters after it
+
+
+_PERCENT_WORDS = re.compile(
+    rf"(?<![{_L}])(?P<n>\d+(?:[.,]\d+)?|{_W})\s*(?:pour[\s-]?cent|pourcent)(?![{_L}])",
+    re.IGNORECASE,
+)
 
 
 def _normalize_text(text: str) -> str:
     text = _SPACES.sub(" ", text)
     text = text.replace("μ", "µ")
+    text = _PERCENT_WORDS.sub(r"\g<n> %", text)
     text = _spelled_to_digits(text)
     return text
 
@@ -260,7 +272,9 @@ def _extract(text: str) -> list[_Item]:
             items.append(_Item(raw, q1, q2))
             i += 2
             continue
-        items.append(_Item(text[m.start() : m.end()], q1))
+        tail = text[m.end() :]
+        loose = m.group("unit") is None and not re.match(r"\s*[A-Za-zÀ-ÿµ%]", tail)
+        items.append(_Item(text[m.start() : m.end()], q1, None, loose))
         i += 1
     return items
 
@@ -307,10 +321,8 @@ def check_numbers(answer: str, passages: list[str]) -> CheckResult:
         for item in items:
             if item.second is not None:
                 found = (item.first, item.second) in ranges
-            elif item.first[1] is None:
-                found = item.first in quantities
             else:
-                found = item.first in quantities
+                found = item.first in quantities or (item.loose_ok and item.first[0] in values)
             if not found:
                 unsupported.append(item.raw)
         return CheckResult(ok=not unsupported, unsupported=unsupported)
