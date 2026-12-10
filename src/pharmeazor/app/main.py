@@ -13,6 +13,7 @@ from pathlib import Path
 import streamlit as st
 
 from pharmeazor.answer.chain import run_chain
+from pharmeazor.app.trace_view import trace_lines
 from pharmeazor.app.view import ResultView, build_view
 from pharmeazor.llm.client import GroqClient
 from pharmeazor.retrieve.bm25_retriever import Bm25Retriever
@@ -126,4 +127,6 @@ if st.button("Poser la question") and question:
         st.error(f"Échec technique ({type(exc).__name__}). Réessayez ou prévenez l'équipe.")
         st.stop()
     render(build_view(result, hits, meta))
+    with st.expander("Trace (etapes, documents, regles)", expanded=True):
+        st.text("\n".join(trace_lines(result.trace)))
     st.sidebar.write("Appels au modèle:", str(llm.cache.stats()))
