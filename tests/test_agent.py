@@ -105,3 +105,45 @@ def test_graph_search_adds_the_resolved_names(store, monkeypatch):
     )
     assert seen == ["gamma et alpha alpha gamma"]
     assert "hop" in [s["step"] for s in result.trace]
+
+
+def test_cited_rows_come_first():
+    def row(number):
+        return {
+            "passage_id": f"r{number}",
+            "doc_id": "doc_a",
+            "locator": f"csv_row={number}; source_page=1",
+            "text": "t",
+        }
+
+    hop = {
+        "relation": "INTERACTS_WITH",
+        "provenance": {"doc_id": "doc_a", "row_ref": "x.csv data_rows=3,31 sha256_16=ab"},
+    }
+    pinned = agent.row_passages([hop], [row(1), row(3), row(31), row(310)])
+    assert [h.passage_id for h in pinned] == ["r3", "r31"]
+    retriever = agent.GraphRetriever(FakeBase(), [], [])
+    retriever.pinned = pinned
+    assert [h.passage_id for h in retriever.search("q", 3)] == ["r3", "r31", "b1"]
+
+
+def test_brand_fact_is_given_to_the_model_and_traced(store, monkeypatch):
+    store.add_node("brand:x", "Brand", name="xname")
+    ref = {"doc_id": "doc_a", "row_ref": "rows=2"}
+    store.add_edge("brand:x", "BRAND_OF", "drug:alpha", ref)
+    asked = []
+
+    def fake_chain(question, retriever, detector, llm, k):
+        asked.append(question)
+
+        class Result:
+            trace = [{"step": "detect"}]
+
+        return Result()
+
+    monkeypatch.setattr(agent, "run_chain", fake_chain)
+    result, _ = agent.run_agent(
+        "xname et gamma", FakeBase(), [], lambda _: (None, None), None, store
+    )
+    assert asked == ["xname et gamma (Nomenclature : xname = alpha.)"]
+    assert "graph_fact" in [s["step"] for s in result.trace]
