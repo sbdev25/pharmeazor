@@ -12,11 +12,15 @@ from pathlib import Path
 
 import streamlit as st
 
+from pharmeazor.answer.agent import run_agent
+from pharmeazor.answer.base_retriever import METHODS, build_base
 from pharmeazor.answer.chain import run_chain
+from pharmeazor.app.trace_hits import trace_hits
 from pharmeazor.app.trace_view import trace_lines
 from pharmeazor.app.view import ResultView, build_view
+from pharmeazor.kg.store import GraphStore
 from pharmeazor.llm.client import GroqClient
-from pharmeazor.retrieve.bm25_retriever import Bm25Retriever
+from pharmeazor.retrieve.bm25 import load_passages
 from pharmeazor.retrieve.detected import Detector, load_known, load_matcher
 
 PASSAGES = "data/cache/passages.jsonl"
@@ -34,16 +38,26 @@ DEMO_IDS = (
     "q25",
     "q15",
 )  # 3 pass the checks, q15 is blocked (see docs/demo_examples.md)
+GRAPH = "data/cache/graph.json"
 K = 3
 
 
 @st.cache_resource
 def load_components():
-    retriever = Bm25Retriever.from_file(PASSAGES)
     detector = Detector(
         load_matcher("configs/drug_dictionary.csv"), load_known("configs/pilot_set.csv")
     )
-    return retriever, detector, GroqClient()
+    return detector, GroqClient()
+
+
+@st.cache_resource
+def load_retriever(method: str):
+    return build_base(method, PASSAGES)
+
+
+@st.cache_resource
+def load_graph():
+    return GraphStore.from_json(GRAPH), load_passages(PASSAGES)
 
 
 @st.cache_resource
@@ -124,18 +138,26 @@ example = st.selectbox(
     [""] + demo_questions(),
 )
 question = st.text_area("Question", value=example).strip()
+method = st.sidebar.selectbox("Recherche", METHODS)
+use_graph = st.sidebar.checkbox("Utiliser le graphe (règles et outils)")
 
 if st.button("Poser la question") and question:
     try:
-        retriever, detector, llm = load_components()
+        detector, llm = load_components()
+        retriever = load_retriever(method)
         meta = load_passage_meta()
         with st.spinner("Recherche et vérification..."):
-            result = run_chain(question, retriever, detector, llm, K)
-            hits = (
-                retriever.search(question, K, drug=result.drug, category=result.category)
-                if result.hits
-                else []
-            )
+            if use_graph:
+                store, passages = load_graph()
+                result, _ = run_agent(question, retriever, passages, detector, llm, store, K)
+                hits = trace_hits(result.trace, {p["passage_id"]: p for p in passages})
+            else:
+                result = run_chain(question, retriever, detector, llm, K)
+                hits = (
+                    retriever.search(question, K, drug=result.drug, category=result.category)
+                    if result.hits
+                    else []
+                )
     except Exception as exc:  # shown without details: never echo keys or headers
         st.error(f"Échec technique ({type(exc).__name__}). Réessayez ou prévenez l'équipe.")
         st.stop()

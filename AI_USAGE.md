@@ -182,3 +182,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-11 | M1 | Claude | Local e5 encoding wrapper, test and comparison script | Code drafted by Claude; M1 ran the build and the search |
 | 2026-12-11 | M1 | Claude | Local e5 encoding wrapper and local rerun of the retrieval comparison | Code drafted by Claude; M1 ran the build, search and comparison |
 | 2026-12-11 | M1 | Claude | Retriever choice (bm25, embeddings, hybrid) for the orchestrator, with tests | Code drafted by Claude; M1 ran the tests and two live questions |
+| 2026-12-11 | M1 | Claude | Search method and graph option in the app, with tests | Code drafted by Claude; M1 ran the tests and both modes in the app |
