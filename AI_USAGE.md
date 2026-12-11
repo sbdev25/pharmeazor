@@ -192,3 +192,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-12 | M1 | Claude | Abstention demo note from three live app runs | Text drafted by Claude from M1's pasted app output; M1 ran the questions and read the note |
 | 2026-12-10 | M2 | Claude | Correction of my 2026-11-30 row on the 18 name variants | The 18 variants were random picks made by a script Claude wrote; I did not read them then. The old held-out file was later pasted in full into Claude, so the AI saw them (see my 2026-12-02 row). Old rows unchanged. |
 | 2026-12-10 | M2 | Claude | Git, hash and file-check commands for set-2 annotation closure; drafts of AI_USAGE rows and status message to M1 | I ran the commands and checked the diffs and SHA-256 output. |
+| 2026-12-11 | M4 | Claude | Improve KG brand mapping and real graph reporting | Improved brand mapping, handling of ambiguous brand rows, and real graph reporting; added tests. |
