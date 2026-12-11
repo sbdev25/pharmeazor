@@ -79,3 +79,29 @@ def test_trace_shows_route_and_hops(store, monkeypatch):
         "alpha et gamma", FakeBase(), [], lambda _: (None, None), None, store
     )
     assert [s["step"] for s in result.trace] == ["detect", "route", "hop", "final"]
+
+
+def test_graph_search_adds_the_resolved_names(store, monkeypatch):
+    seen = []
+
+    class Recording(FakeLinked):
+        def search(self, query, k=3, *, drug=None, category=None):
+            seen.append(query)
+            return super().search(query, k)
+
+    def fake_chain(question, retriever, detector, llm, k):
+        retriever.search(question, k)
+
+        class Result:
+            trace = [{"step": "detect"}]
+
+        return Result()
+
+    monkeypatch.setattr(agent, "Bm25Retriever", Recording)
+    monkeypatch.setattr(agent, "run_chain", fake_chain)
+    passages = [{"passage_id": "g1", "doc_id": "doc_a"}]
+    result, _ = agent.run_agent(
+        "gamma et alpha", FakeBase(), passages, lambda _: (None, None), None, store
+    )
+    assert seen == ["gamma et alpha alpha gamma"]
+    assert "hop" in [s["step"] for s in result.trace]
