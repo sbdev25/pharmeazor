@@ -134,6 +134,12 @@ st.caption(
     "Aide à la vérification d'informations sur les médicaments. "
     "Ne prescrit pas et ne diagnostique pas."
 )
+with st.expander("Résultats d'évaluation (limites incluses)"):
+    summary = Path("docs/evaluation_summary.md")
+    if summary.exists():
+        st.markdown(summary.read_text(encoding="utf-8"))
+    else:
+        st.info("Résumé introuvable : docs/evaluation_summary.md")
 example = st.selectbox(
     "Exemples (jeu de développement, réponses en cache)",
     [""] + demo_questions(),
