@@ -40,7 +40,8 @@ LIMITS = (
     "pas à quoi il se rapporte.",
     "Recherche par mots-clés (BM25) avec détection du médicament et de la catégorie.",
     "Réponses non validées par un pharmacien: vérifier chaque citation dans le passage.",
-    "La version du document source n'est pas affichée (absente des passages).",
+    "La version du document source n'est affichée que si elle est enregistrée.",
+    "Pas d'explication simple (b) ni de niveau de confiance: la chaîne ne les fournit pas.",
     "Aide à la vérification: la décision reste au professionnel de santé.",
 )
 
@@ -60,6 +61,7 @@ class SourceView:
     collected_at: str = ""
     section: str = ""
     source_url: str = ""
+    version: str = ""
 
 
 @dataclass
@@ -97,6 +99,7 @@ def _meta_fields(rec: Mapping[str, Any] | None) -> dict[str, Any]:
         "collected_at": str(rec.get("collected_at") or "")[:10],
         "section": str(rec.get("section") or ""),
         "source_url": str(rec.get("source_url") or ""),
+        "version": str(rec.get("source_version") or "") or "non enregistrée",
     }
 
 
