@@ -49,6 +49,7 @@ class GraphRetriever:
 
     def __init__(self, base: Retriever, passages: list[dict], doc_ids: list[str]):
         self.base = base
+        self.terms = ""
         subset = [p for p in passages if p["doc_id"] in set(doc_ids)]
         self.linked = Bm25Retriever(subset) if subset else None
         self.name = f"{base.name}+graph" if subset else base.name
@@ -62,7 +63,7 @@ class GraphRetriever:
         category: str | None = None,
     ) -> list[Hit]:
         base = self.base.search(query, k, drug=drug, category=category)
-        linked = self.linked.search(query, k) if self.linked else []
+        linked = self.linked.search(f"{query} {self.terms}".strip(), k) if self.linked else []
         merged: dict[str, Hit] = {}
         for rank in range(k):
             for hits in (linked, base):
@@ -90,9 +91,12 @@ def run_agent(
     if route == "graph":
         other = names[1] if len(names) > 1 else None
         looked = graph_lookup(store, names[0], other)
+        if not looked.found and other:
+            looked = graph_lookup(store, other, names[0])
         steps.extend(looked.hops)
         steps.extend({"step": "graph_note", "note": note} for note in looked.notes)
         used = GraphRetriever(retriever, passages, looked.doc_ids)
+        used.terms = " ".join(dict.fromkeys([*looked.drugs, *names]))
         if drug is None and looked.drugs:
             drug = looked.drugs[0]
         # The drug filter of one drug would hide the second drug's documents.
