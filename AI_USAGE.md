@@ -186,3 +186,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-11 | M1 | Claude | Fix for the patient-age false block in check_numbers (verify/patient_age.py, chain trace step, tests) | Fixed the fictif/fictive pattern, ran gates, reran q13 from cache; read the output myself |
 | 2026-12-11 | M1 | Claude | Generator script and structure for docs/end_to_end_example.md | Ran it on my own run files, read the generated doc, checked limits wording |
 | 2026-12-11 | M1 | Claude | Corrected docs/end_to_end_example.md: removed a mislabeled graph run presented as a plain run | Found that ask_agent.py always loads the graph and the plain run had replayed run 2 from cache; cut the section and reworded the limit |
+| 2026-12-11 | M1 | Claude | README quickstart rewrite | Text drafted by Claude; M1 ran the commands and read the README |
