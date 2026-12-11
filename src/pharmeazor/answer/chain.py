@@ -27,6 +27,7 @@ from pharmeazor.answer.parse import (
 )
 from pharmeazor.retrieve.base import Hit, Retriever
 from pharmeazor.verify.number_check import check_numbers
+from pharmeazor.verify.patient_age import without_patient_age
 
 Detector = Callable[[str], tuple[str | None, str | None]]
 
@@ -145,7 +146,11 @@ def run_chain(
     if len(doc_ids) > 1:
         trace.append({"step": "flag", "name": "multiple_documents", "doc_ids": doc_ids})
 
-    check = check_numbers(parsed.answer, quotes)
+    checked, ages = without_patient_age(parsed.answer, question)
+    if ages:
+        note = f"age du patient repris de la question, non controle : {ages[0]} ans"
+        trace.append({"step": "patient_age", "note": note})
+    check = check_numbers(checked, quotes)
     trace.append(
         {"step": "tool:check_numbers", "ok": check.ok, "unsupported": list(check.unsupported)}
     )
