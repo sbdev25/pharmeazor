@@ -189,3 +189,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-11 | M1 | Claude | README quickstart rewrite | Text drafted by Claude; M1 ran the commands and read the README |
 | 2026-12-11 | M1 | Claude | Model-alone comparison option in the app, with tests | Code drafted by Claude; M1 ran the tests and the app |
 | 2026-12-12 | M1 | Claude | Evaluation summary page and app panel, numbers taken from the repo result files | Text and patch drafted by Claude; M1 ran the app and checked the page |
+| 2026-12-12 | M1 | Claude | Abstention demo note from three live app runs | Text drafted by Claude from M1's pasted app output; M1 ran the questions and read the note |
