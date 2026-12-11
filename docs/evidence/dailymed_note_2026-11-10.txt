@@ -1,0 +1,10 @@
+﻿Observation by M2, 2026-11-10, no download made.
+Hosts: dailymed.nlm.nih.gov and www.dailymed.nlm.nih.gov, reached via homepage -> About / Web Services / footer Copyright.
+Search: https://dailymed.nlm.nih.gov/dailymed/
+API docs: https://dailymed.nlm.nih.gov/dailymed/app-support-web-services.cfm (v2, XML/JSON, GET, no login indicated; we do NOT use it).
+Example label (tramadol tablet): HTML page with PDF/XML links, update date Nov 3, 2026; nothing downloaded.
+Terms: NLM Web Policies https://www.nlm.nih.gov/web_policies.html : US government works are not copyrighted and may be freely used in the U.S.; non-government content may be protected; the user must determine and satisfy any restrictions.
+DailyMed states labels are submitted to the FDA by companies and the database is not a complete listing of FDA-regulated labeling.
+Root /robots.txt answers 302 to /dailymed/index.cfm (diagnostic 2026-11-10).
+A file at /dailymed/robots.txt (HTTP 200, no redirect) states: User-agent: * / Disallow: /archives/ (see dailymed_robots_subpath_2026-11-10.txt and .png).
+Screenshots: dailymed_page_2026-11-10.png, dailymed_terms_2026-11-10.png.

@@ -1,0 +1,41 @@
+N°,Classe,DCI (nom de la substance),Code ATC (indicatif),Présent dans la nomenclature algérienne ?,Remarques
+1,Antalgiques et anti-inflammatoires,paracétamol,N02BE01,yes,literal match; ATC not checked; also in 24 longer entries (not counted)
+2,Antalgiques et anti-inflammatoires,ibuprofène,M01AE01,yes,literal match; ATC not checked; also in 7 longer entries (not counted)
+3,Antalgiques et anti-inflammatoires,diclofénac,M01AB05,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+4,Antalgiques et anti-inflammatoires,kétoprofène,M01AE03,yes,literal match; ATC not checked
+5,Antalgiques et anti-inflammatoires,naproxène,M01AE02,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+6,Antalgiques et anti-inflammatoires,acide acétylsalicylique,N02BA01,yes,literal match; ATC not checked; also in 4 longer entries (not counted)
+7,Antalgiques et anti-inflammatoires,méloxicam,M01AC06,yes,literal match; ATC not checked
+8,Antalgiques et anti-inflammatoires,piroxicam,M01AC01,yes,literal match; ATC not checked; also in 1 longer entries (not counted)
+9,Antalgiques et anti-inflammatoires,célécoxib,M01AH01,yes,literal match; ATC not checked
+10,Antalgiques et anti-inflammatoires,tramadol,N02AX02,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+11,Antalgiques et anti-inflammatoires,paracétamol + codéine,N02AA59,to verify,combination in the list: never auto-matched; sheet entries containing all components are listed as candidates
+12,Antalgiques et anti-inflammatoires,néfopam,N02BG06,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+13,Antibiotiques,amoxicilline,J01CA04,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+14,Antibiotiques,amoxicilline + acide clavulanique,J01CR02,to verify,combination in the list: never auto-matched; sheet entries containing all components are listed as candidates
+15,Antibiotiques,céfixime,J01DD08,yes,literal match; ATC not checked; also in 1 longer entries (not counted)
+16,Antibiotiques,céfuroxime,J01DC02,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+17,Antibiotiques,ceftriaxone,J01DD04,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+18,Antibiotiques,azithromycine,J01FA10,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+19,Antibiotiques,clarithromycine,J01FA09,yes,literal match; ATC not checked
+20,Antibiotiques,ciprofloxacine,J01MA02,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+21,Antibiotiques,lévofloxacine,J01MA12,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+22,Antibiotiques,doxycycline,J01AA02,yes,literal match; ATC not checked; also in 1 longer entries (not counted)
+23,Antibiotiques,cotrimoxazole (sulfaméthoxazole + triméthoprime),J01EE01,to verify,combination in the list: never auto-matched; sheet entries containing all components are listed as candidates
+24,Antibiotiques,métronidazole,J01XD01,yes,literal match; ATC not checked; also in 6 longer entries (not counted)
+25,Antibiotiques,gentamicine,J01GB03,yes,literal match; ATC not checked; also in 7 longer entries (not counted)
+26,Antibiotiques,clindamycine,J01FF01,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+27,Antihypertenseurs,amlodipine,C08CA01,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+28,Antihypertenseurs,nifédipine,C08CA05,no,no literal match and no longer entry contains the name; synonyms or spelling variants are not excluded
+29,Antihypertenseurs,périndopril,C09AA04,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+30,Antihypertenseurs,ramipril,C09AA05,yes,literal match; ATC not checked; also in 1 longer entries (not counted)
+31,Antihypertenseurs,énalapril,C09AA02,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+32,Antihypertenseurs,losartan,C09CA01,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+33,Antihypertenseurs,valsartan,C09CA03,yes,literal match; ATC not checked; also in 6 longer entries (not counted)
+34,Antihypertenseurs,bisoprolol,C07AB07,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+35,Antihypertenseurs,aténolol,C07AB03,yes,literal match; ATC not checked
+36,Antihypertenseurs,nébivolol,C07AB12,yes,literal match; ATC not checked; also in 2 longer entries (not counted)
+37,Antihypertenseurs,hydrochlorothiazide,C03AA03,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+38,Antihypertenseurs,indapamide,C03BA11,yes,literal match; ATC not checked; also in 4 longer entries (not counted)
+39,Antihypertenseurs,spironolactone,C03DA01,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"
+40,Antihypertenseurs,méthyldopa,C02AB01,to verify,"no exact match; name appears inside longer entries (salt, combination or extra words): decide manually"

@@ -1,0 +1,29 @@
+qid	claim	passage_id	quote	verdict
+q03	Pas d'alcool pendant le traitement et au moins 48 h après la dernière prise.	doc_7edcb424b006-00015	Discontinue consumption of alcohol or products containing propylene glycol during and for at least three days after therapy with metronidazole	wrong
+q03	Utilisation concomitante de certains inhibiteurs de CYP2C9/2C19 (ex. fluconazole, amiodarone) à fortes doses : risque d'augmentation des concentrations plasmatiques de métronidazole.			not_checkable
+q03	Grossesse 1er trimestre : la métronidazole traverse le placenta et a été associée à un risque accru de malformations congénitales ; éviter sauf si le bénéfice l'emporte.	doc_7edcb424b006-00014	In patients with trichomoniasis, Metronidazole Tablets is contraindicated during the first trimester of pregnancy	correct
+q03	Prendre le médicament à jeun (30 min avant le repas ou 2 h après) pour optimiser l'absorption.			not_checkable
+q07	Angine de poitrine (prévention) : 5 mg 1 fois/jour puis 5–10 mg 1 fois/jour, max 10 mg/jour.			not_checkable
+q07	Ne pas interrompre brutalement le traitement ; réduire progressivement (ex. 2,5 mg tous les 2–3 jours) pour éviter un rebond de tachycardie ou d'angor.			not_checkable
+q07	Insuffisance hépatique (Child-Pugh B–C) : dose maximale 5 mg/jour, surveiller la fonction hépatique.			not_checkable
+q07	Inhibiteurs du CYP2D6 (ex. quinidine, fluoxétine) : augmenter le risque de bradycardie → surveiller la fréquence cardiaque.			not_checkable
+q07	Insuffisance cardiaque chronique (NYHA II–IV) : augmentation progressive 1,25 → 2,5 → 5 → 10 mg à intervalles de 2 semaines.	doc_d24a031e9845-00004	1,25 mg une fois par jour pendant 1 semaine ; si le médicament est bien toléré, augmenter à 2,5 mg une fois par jour pendant une autre semaine ; si le médicament est bien toléré, augmenter à 3,75 mg une fois par jour pendant une autre semaine ; si le médicament est bien toléré, augmenter à 5 mg une fois par jour pendant les 4 semaines suivantes	wrong
+q07	Insuffisance cardiaque chronique : dose maximale 10 mg/jour.	doc_d24a031e9845-00005	La posologie maximale recommandée est de 10 mg une fois par jour.	correct
+q08	Douleurs inflammatoires (arthrose, rhumatismes, tendinites, bursites, entorses, contusions) : 400–600 mg toutes les 6–8 h, jusqu'à 2 400 mg/jour.			not_checkable
+q08	Enfants : ibuprofène en suspension ou comprimés à dose adaptée (ex. 5–10 mg/kg/jour en 2–3 prises), conforme aux recommandations pédiatriques (OMS, ANSM).			not_checkable
+q08	Fièvre : 200–400 mg par prise.	doc_1bc5adafa9da-00004	adults and children 12 years and over: take 1 tablet every 4 to 6 hours while symptoms persist … if pain or fever does not respond to 1 tablet, 2 tablets may be used	correct
+q08	Fièvre : max 1 200 mg/jour.	doc_1bc5adafa9da-00004	do not exceed 6 tablets in 24 hours, unless directed by a doctor	not_checkable
+q08	Fièvre : toutes les 6–8 h.	doc_1bc5adafa9da-00004	take 1 tablet every 4 to 6 hours while symptoms persist	wrong
+q14	Informer la patiente : ne pas dépasser la dose minimale efficace.	doc_1bc5adafa9da-00004	the smallest effective dose should be used	correct
+q14	Documenter : noter la question posée, les conseils donnés, la recommandation de consulter.			not_checkable
+q14	Posologie (si autorisée) : pas plus de 600 mg/jour, durée la plus courte possible (souvent < 5 jours).			not_checkable
+q14	Évaluer les alternatives : proposer le paracétamol en première intention.			not_checkable
+q14	Documentation & sources : ANSM, ACOG, Thompson 2023.			not_checkable
+q14	Vérifier le trimestre : au 3e trimestre, l'ibuprofène est déconseillé.	doc_1bc5adafa9da-00004	It is especially important not to use ibuprofen at 20 weeks or later in pregnancy unless definitely directed to do so by a doctor because it may cause problems in the unborn child or complications during delivery	correct
+q15	Conservation : température ambiante, à l'abri de la lumière et de l'humidité ; tenir hors de portée des enfants ; vérifier la date de péremption.	doc_4a45643757d4-00027	A conserver à une température ne dépassant pas 30°C.	correct
+q15	Conseils : donner après les repas si estomac sensible ; ne pas écraser les comprimés sauf s'ils sont dispersibles ; hydratation en cas de fièvre.			not_checkable
+q15	Dosage : 15 mg/kg par prise.	doc_4a45643757d4-00002	soit environ 15 mg/kg toutes les 6 heures ou 10 mg/kg toutes les 4 heures	correct
+q15	Intervalle minimum 4 h ; maximum 4 prises/24 h (≤60 mg/kg/jour).	doc_827bd3b06282-00003	l'intervalle peut être raccourci, si nécessaire, à 4 heures	correct
+q15	Calcul pratique : 25 kg × 15 mg = 375 mg → 500 mg ou 1 ml de suspension 100 mg/5 ml.	doc_827bd3b06282-00005	21 – 25 kg … 13 ml de suspension   1,5 g de paracétamol	wrong
+q15	Interactions : médicaments hépatotoxiques (isoniazide, antiépileptiques) ; alcool à éviter.	doc_827bd3b06282-00008	certains antiépileptiques (par exemple, le glutéthimide, le phénobarbital, la phénytoïne, la carbamazépine, la primidone, le topiramate), la rifampicine	correct
+q15	Forme : suspension orale (ex. 100 mg/5 ml) ou comprimés dispersibles ; mesurer avec le doseur fourni.	doc_1051404f7e97-00012	ISOMOL … SOLUTION BUVABLE … 100MG/5ML	correct

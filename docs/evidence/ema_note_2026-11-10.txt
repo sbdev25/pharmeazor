@@ -1,0 +1,9 @@
+﻿Observation by M2, 2026-11-10, no download made.
+Hosts: www.ema.europa.eu and ema.europa.eu.
+API: api.pms.ema.europa.eu (OAuth2 registration required, beta; its terms say not for business use: we never use it, no account created).
+Medicines search: https://www.ema.europa.eu/en/medicines
+Example page: https://www.ema.europa.eu/en/medicines/human/EPAR/ozempic (HTML; product information PDF 1.34 MB; public summary PDF). An Excel data download page exists. Nothing downloaded.
+Legal notice: https://www.ema.europa.eu/en/about-us/about-website/legal-notice : reproduction allowed, commercial or not, if EMA is acknowledged as source; does not apply to third-party content.
+EMA covers only centrally evaluated medicines.
+robots.txt content identical on both hosts (compared 2026-11-10, header lines excluded).
+Screenshots: ema_page_2026-11-10.png, ema_terms_2026-11-10.png.

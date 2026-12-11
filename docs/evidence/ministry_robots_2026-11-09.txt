@@ -1,0 +1,12 @@
+URL: https://www.miph.gov.dz/robots.txt
+Checked on: 2026-11-09
+HTTP status: 200
+----------------------------------------
+# START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://miph.gov.dz/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK

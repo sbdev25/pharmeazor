@@ -1,0 +1,20 @@
+URL: https://www.nlm.nih.gov/web_policies.html
+DATE: 2026-11-20
+SOURCE: U.S. National Library of Medicine (NLM), web policies page that applies to DailyMed
+TYPE: Reading note by M2. This is NOT a copy of the page text.
+
+WHAT M2 READ ON 2026-11-20
+- The page shows "Last Reviewed: Dec 2, 2024".
+- US government works on the site are free to use, with acknowledgement of the NLM.
+- Non-government content may be protected by copyright. The user is responsible for respecting such restrictions.
+- M2 states that nothing seems to have changed compared with the reading of 2026-11-10. The two versions were not compared word by word.
+
+ROBOTS.TXT OF dailymed.nlm.nih.gov
+
+Re-checked on 2026-11-20, result: https://dailymed.nlm.nih.gov/robots.txt returned an HTML page instead of a plain robots.txt file.
+
+DECISION (rule of the teacher, 14/11)
+Nothing forbids manual use, but no automation was classified. DailyMed is case 3: manual, minimal sample, study only. No API, no account, never republished. Every answer that uses a DailyMed label shows the source, the label date and an NLM acknowledgement.
+
+SCREENSHOT
+web_policies_2026-11-20.png
