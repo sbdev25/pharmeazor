@@ -20,8 +20,20 @@ from pharmeazor.retrieve.bm25_retriever import Bm25Retriever
 from pharmeazor.retrieve.detected import Detector, load_known, load_matcher
 
 PASSAGES = "data/cache/passages.jsonl"
-META_FIELDS = ("source_name", "authority_level", "collected_at", "section", "source_url")
-DEMO_IDS = ("q03", "q07", "q08", "q14", "q15")  # development questions, cached answers
+META_FIELDS = (
+    "source_name",
+    "authority_level",
+    "collected_at",
+    "section",
+    "source_url",
+    "source_version",
+)
+DEMO_IDS = (
+    "q03",
+    "q09",
+    "q25",
+    "q15",
+)  # 3 pass the checks, q15 is blocked (see docs/demo_examples.md)
 K = 3
 
 
@@ -68,6 +80,7 @@ def render(view: ResultView) -> None:
     if view.status == "answered":
         st.markdown("**(a) Réponse**")
         st.success(view.answer)
+        st.caption("(b) Explication simple: non fournie par la chaîne (limite connue).")
     else:
         st.warning(view.reason or "Aucune raison fournie.")
     for note in view.notes:
@@ -80,7 +93,7 @@ def render(view: ResultView) -> None:
                     when = s.collected_at or "date inconnue"
                     section = s.section or "non renseignée"
                     st.write(f"Source: {s.source_name} | {s.level_label}")
-                    st.write(f"Collecté le: {when} | section: {section}")
+                    st.write(f"Collecté le: {when} | section: {section} | version: {s.version}")
                     if s.source_url:
                         st.write(f"URL: {s.source_url}")
                     if s.level_warning:
