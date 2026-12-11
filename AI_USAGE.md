@@ -190,3 +190,10 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-11 | M1 | Claude | Model-alone comparison option in the app, with tests | Code drafted by Claude; M1 ran the tests and the app |
 | 2026-12-12 | M1 | Claude | Evaluation summary page and app panel, numbers taken from the repo result files | Text and patch drafted by Claude; M1 ran the app and checked the page |
 | 2026-12-12 | M1 | Claude | Abstention demo note from three live app runs | Text drafted by Claude from M1's pasted app output; M1 ran the questions and read the note |
+| 2026-12-10 | M2 | Claude | Correction of my 2026-11-30 row on the 18 name variants | The 18 variants were random picks made by a script Claude wrote; I did not read them then. The old held-out file was later pasted in full into Claude, so the AI saw them (see my 2026-12-02 row). Old rows unchanged. |
+| 2026-12-10 | M2 | Claude | Git, hash and file-check commands for set-2 annotation closure; drafts of AI_USAGE rows and status message to M1 | I ran the commands and checked the diffs and SHA-256 output. |
+| 2026-12-11 | M4 | Claude | Improve KG brand mapping and real graph reporting | Improved brand mapping, handling of ambiguous brand rows, and real graph reporting; added tests. |
+| 2026-12-11 | M2 | Claude | Commands to run find_disagreement_candidates.py and triage of its 14 candidates | I ran the script and read the extracted lines; Claude proposed the exclusion reasons; 0 comparable, disagreements.csv unchanged. |
+| 2026-12-11 | M2 | Claude | Correction of my two 2026-12-03 rows on the held-out annotation q34-q43 | Both rows describe the same work. Both are kept. |
+| 2026-12-11 | M2 | Claude | Script and test to mark D002 and D004-D006 as note-only | I ran the test and the script and read the diff: 4 reason cells changed. |
+| 2026-12-11 | M2 | Claude | Commands and help to re-read q55/q63 passages and to check two ANSM pairs against the PDF | I read the passages and checked both pairs on the PDF pages: both match. Run file unchanged. |
