@@ -15,6 +15,7 @@ import streamlit as st
 from pharmeazor.answer.agent import run_agent
 from pharmeazor.answer.base_retriever import METHODS, build_base
 from pharmeazor.answer.chain import run_chain
+from pharmeazor.answer.llm_only import ask_model_alone
 from pharmeazor.app.trace_hits import trace_hits
 from pharmeazor.app.trace_view import trace_lines
 from pharmeazor.app.view import ResultView, build_view
@@ -139,6 +140,7 @@ example = st.selectbox(
 )
 question = st.text_area("Question", value=example).strip()
 method = st.sidebar.selectbox("Recherche", METHODS)
+compare = st.sidebar.checkbox("Comparer avec le modèle seul (1 appel de plus)")
 use_graph = st.sidebar.checkbox("Utiliser le graphe (règles et outils)")
 
 if st.button("Poser la question") and question:
@@ -164,4 +166,17 @@ if st.button("Poser la question") and question:
     render(build_view(result, hits, meta))
     with st.expander("Trace (etapes, documents, regles)", expanded=True):
         st.text("\n".join(trace_lines(result.trace)))
+    if compare:
+        try:
+            alone = ask_model_alone(question, llm)
+        except Exception as exc:  # shown without details
+            st.error(f"Modèle seul : échec technique ({type(exc).__name__}).")
+        else:
+            st.subheader("Comparaison : modèle seul, sans sources")
+            st.warning(
+                "Réponse du modèle seul : aucune source, aucune vérification des "
+                "citations ni des nombres. Ne pas la lire comme une information vérifiée."
+            )
+            st.write(alone["answer"])
+            st.caption(f"réponse en cache: {alone['cached']}")
     st.sidebar.write("Appels au modèle:", str(llm.cache.stats()))
