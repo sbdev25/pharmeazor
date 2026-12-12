@@ -197,3 +197,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-11 | M2 | Claude | Correction of my two 2026-12-03 rows on the held-out annotation q34-q43 | Both rows describe the same work. Both are kept. |
 | 2026-12-11 | M2 | Claude | Script and test to mark D002 and D004-D006 as note-only | I ran the test and the script and read the diff: 4 reason cells changed. |
 | 2026-12-11 | M2 | Claude | Commands and help to re-read q55/q63 passages and to check two ANSM pairs against the PDF | I read the passages and checked both pairs on the PDF pages: both match. Run file unchanged. |
+| 2026-12-12 | M1 | Claude | README verification sentence after a fresh clone test | Sentence drafted by Claude from M1's pasted output; M1 ran the clone, install and tests |

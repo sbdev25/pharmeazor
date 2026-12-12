@@ -18,7 +18,7 @@ The system collects drug documents from several sources, extracts their sections
 
 ## Setup (Windows PowerShell)
 
-Requires Python 3.11+. **This quickstart has not yet been tested on a fresh clone.**
+Requires Python 3.11+. **Setup and tests were verified from a fresh clone on 12/12/2026 (Windows, Python 3.11.0): `python -m pip install -r requirements.txt` then `pytest` gave 809 passed, 1 skipped. The steps that need the local corpus (graph, embeddings, app) were not tested from a fresh clone.**
 
 ```powershell
 git clone https://github.com/sbdev25/pharmeazor.git
