@@ -19,6 +19,15 @@ Les lignes « oracle » prennent le médicament et la catégorie dans l'annotati
 Un résultat avec 3 passages ou moins dans le pool est garanti par la taille du pool.
 Le rejeu local des embeddings (11/12/2026) donne les mêmes valeurs que ce tableau.
 
+**Option graphe, mêmes 21 questions** (`scripts/compare_graph.py`, recherche seule, sans appel au modèle) :
+
+| Mode | BM25 | Embeddings | Hybride | Graphe + BM25 | Graphe + embeddings | Graphe + hybride |
+|---|---|---|---|---|---|---|
+| Sans filtre | 7 sur 21 (33 %) | 9 sur 21 (43 %) | 8 sur 21 (38 %) | 8 sur 21 (38 %) | 9 sur 21 (43 %) | 8 sur 21 (38 %) |
+| Filtre détecté par le système (réaliste) | 13 sur 21 (62 %) | 17 sur 21 (81 %) | 14 sur 21 (67 %) | 14 sur 21 (67 %) | 17 sur 21 (81 %) | 14 sur 21 (67 %) |
+
+Le graphe n'agit que sur 3 questions sur 21 (q22, q30, q31). BM25 gagne 1 question sur 21 dans chaque mode (en filtre détecté : q31) ; embeddings et hybride ne changent pas.
+Pour les questions d'interaction, le graphe ajoute les lignes ANSM dont il est construit : ce n'est pas une preuve indépendante. Les lignes « oracle » ne sont pas mesurées avec le graphe. Un seul passage, jeu de développement.
 **Normaliseur de noms, 91 variantes** (`eval/results/normalizer_v1.md`) :
 82 sur 91 (90,1 %) corrects, 9 signalés, 0 erreur silencieuse. Sur les 55 variantes de médicaments pilotes : 49 sur 55 (89,1 %).
 
