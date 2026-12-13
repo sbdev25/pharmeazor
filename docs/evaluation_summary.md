@@ -55,7 +55,4 @@ Le jeu a été rédigé avec l'aide de Claude et n'est pas indépendant.
 
 - Le graphe ne couvre que les 10 médicaments pilotes et trois types de liens : marque, document, interaction.
 - Cinq médicaments pilotes n'ont aucune paire d'interaction ANSM sous leur nom exact : ce n'est pas « pas d'interaction ».
-- Les questions neuves ont été rédigées avec une IA et ne sont pas indépendantes du corpus (`docs/heldout_provenance.md`).
-- Une seule référence par question : un autre passage valable compte comme raté.
-- Le périmètre de catégorie ne regarde que l'ANPP (`docs/retrieval_results.md`).
 - Les réponses ne sont pas validées par un pharmacien.
