@@ -199,3 +199,4 @@ Course rules: **declare** how you used AI, **understand** everything you submit,
 | 2026-12-11 | M2 | Claude | Commands and help to re-read q55/q63 passages and to check two ANSM pairs against the PDF | I read the passages and checked both pairs on the PDF pages: both match. Run file unchanged. |
 | 2026-12-12 | M1 | Claude | README verification sentence after a fresh clone test | Sentence drafted by Claude from M1's pasted output; M1 ran the clone, install and tests |
 | 2026-12-13 | M1 | Claude | Graph option measured on the 21 development questions, script and summary update | Script and text drafted by Claude; M1 ran it and read the output |
+| 2026-12-13 | M1 | Claude | Edited the evaluation summary text | Chose the lines, ran the removal script |
